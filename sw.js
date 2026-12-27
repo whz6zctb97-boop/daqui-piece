@@ -20,19 +20,23 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.27.14';
+const SW_VERSION = '2026.12.27.16';
 const CACHE_NAME = 'daquipiece-shell-' + SW_VERSION;
 const RUNTIME_CACHE = 'daquipiece-runtime-v1';
 const INDEX_URL = new URL('./index.html', self.registration.scope).href;
 const SNAPSHOT_URL = new URL('./cardmochi-snapshot.json', self.registration.scope).href;
+const LATEST_REEL_URL = new URL('./latest-reel.json', self.registration.scope).href;
+const LATEST_REEL_COVER_URL = new URL('./latest-reel-cover.jpg', self.registration.scope).href;
 const SHELL_ASSETS = [
   './manifest.webmanifest',
   './apple-touch-icon.png',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './latest-reel-cover.jpg',
+  './partodaqui-profile.jpg'
 ];
 const SHELL_URLS = new Set(
-  ['./index.html', './cardmochi-snapshot.json', ...SHELL_ASSETS]
+  ['./index.html', './cardmochi-snapshot.json', './latest-reel.json', './latest-reel-cover.jpg', ...SHELL_ASSETS]
     .map((path) => new URL(path, self.registration.scope).href)
 );
 let runtimePuts = 0;
@@ -44,7 +48,7 @@ self.addEventListener('install', (event) => {
      * e verrà riprovata, invece di attivare una shell incompleta. */
     await cache.add(new Request('./index.html', { cache: 'reload' }));
     await Promise.allSettled(
-      ['./cardmochi-snapshot.json', ...SHELL_ASSETS]
+      ['./cardmochi-snapshot.json', './latest-reel.json', './latest-reel-cover.jpg', ...SHELL_ASSETS]
         .map((path) => cache.add(new Request(path, { cache: 'reload' })))
     );
     /* Niente skipWaiting forzato: la pagina decide il momento sicuro e
@@ -138,6 +142,20 @@ async function handleSnapshot(request, event) {
   return (await network) || Response.error();
 }
 
+/* Ultimo Reel: rete prima, così JSON/copertina aggiornati dal cron
+ * arrivano senza reinstallare l'app; cache solo come fallback offline. */
+async function handleLatestReel(request, keyUrl) {
+  const cache = await caches.open(CACHE_NAME);
+  try {
+    const response = await fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' });
+    if (response && response.ok) {
+      await cache.put(keyUrl, response.clone()).catch(() => {});
+      return response;
+    }
+  } catch (error) {}
+  return (await cache.match(keyUrl)) || Response.error();
+}
+
 async function trimRuntimeCache(cache, maxEntries) {
   const keys = await cache.keys();
   if (keys.length <= maxEntries) return;
@@ -215,7 +233,9 @@ self.addEventListener('fetch', (event) => {
   }
 
   const cleanUrl = url.origin + url.pathname;
-  if (cleanUrl === SNAPSHOT_URL) {
+  if (cleanUrl === LATEST_REEL_URL || cleanUrl === LATEST_REEL_COVER_URL) {
+    event.respondWith(handleLatestReel(request, cleanUrl));
+  } else if (cleanUrl === SNAPSHOT_URL) {
     event.respondWith(handleSnapshot(request, event));
   } else if (SHELL_URLS.has(cleanUrl) && cleanUrl !== INDEX_URL) {
     event.respondWith(handleShellAsset(request, event));
