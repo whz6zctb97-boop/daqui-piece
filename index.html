@@ -1,4 +1,4 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#05070d"><meta name="daquipiece-version" content="2026.12.27.11"><meta name="description" content="DaQuiPiece: collezione One Piece Card Game gratuita, indipendente e non ufficiale."><title>DaQuiPiece — La tua ciurma, carta dopo carta</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DaQuiPiece"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#05070d"><meta name="daquipiece-version" content="2026.12.27.12"><meta name="description" content="DaQuiPiece: collezione One Piece Card Game gratuita, indipendente e non ufficiale."><title>DaQuiPiece — La tua ciurma, carta dopo carta</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DaQuiPiece"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
 :root{--bg:#05070d;--bg2:#090d18;--panel:#111522;--panel2:#171c2b;--line:#ffffff1c;--text:#f7f7fa;--muted:#aeb4c4;--gold:#f4c542;--straw:#ffd76a;--red:#e63b32;--sea:#0b5f86;--sea2:#12365f;--ok:#35c759}
 *{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg);max-width:100%;overflow-x:clip}body{margin:0;max-width:100%;overflow-x:clip;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(720px 460px at 88% -80px,#173b6d66,transparent 65%),radial-gradient(560px 380px at -10% 22%,#5a171766,transparent 62%),linear-gradient(180deg,#070a13,#05070d 42%,#030408);color:var(--text);min-height:100vh;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit}button{cursor:pointer}.wrap{width:100%;max-width:760px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 16px 112px}
@@ -20,6 +20,33 @@ dialog{border:1px solid #ffffff22;background:#0d111c;color:white;border-radius:2
 @media(max-width:560px){.wrap{padding-left:14px;padding-right:14px}header{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}.grid{gap:15px 8px}.card .name{font-size:10px}.price{font-size:11px}.add{padding:4px 6px}.detail{grid-template-columns:minmax(0,1fr)}.toolbar{grid-template-columns:minmax(0,1fr)}.action{min-height:122px;padding:14px}}
 @media(min-width:700px){.toolbar{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))}.formgrid{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+#onboardingDialog{width:min(560px,calc(100vw - 24px));max-width:min(560px,calc(100vw - 24px));overflow:hidden;background:radial-gradient(420px 260px at 100% 0,#0b5f8655,transparent 65%),radial-gradient(360px 240px at 0 100%,#e63b3233,transparent 65%),linear-gradient(160deg,#121a2d,#070b15 62%,#05070d)}
+.onboard{padding:24px 20px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;overflow-x:clip}
+.onboard-logo{display:block;width:76px;height:76px;margin:0 auto 14px;border-radius:22px;object-fit:cover;border:1px solid #f4c54288;box-shadow:0 14px 36px #000a}
+.onboard h2{font-size:clamp(30px,8vw,42px);line-height:1.02;letter-spacing:-.045em;margin:8px 0 10px;text-align:center}
+.onboard h2 em{font-style:normal;color:var(--gold)}
+.onboard-lead{color:#d6dbe8;line-height:1.5;text-align:center;margin:0 auto 20px;max-width:440px}
+.onboard-kicker{text-align:center;color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.lang-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.lang-option{min-width:0;border:1px solid #ffffff24;background:#ffffff0b;color:white;border-radius:18px;padding:15px 12px;text-align:left;display:flex;align-items:center;gap:11px;transition:.18s}
+.lang-option:hover{border-color:#f4c54288;background:#ffffff12}
+.lang-option.selected{border-color:var(--gold);background:#f4c5421f;box-shadow:0 0 0 1px #f4c54266 inset}
+.lang-option .flag{font-size:30px;line-height:1;flex:0 0 auto}
+.lang-option b,.lang-option small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lang-option small{color:var(--muted);margin-top:3px}
+.onboard-main{width:100%;border:0;border-radius:18px;padding:15px 16px;background:linear-gradient(135deg,var(--straw),var(--gold));color:#171106;font-weight:900;font-size:16px}
+.onboard-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:10px;margin-top:18px}
+.onboard-actions .btn{width:100%;min-width:0}
+.onboard-actions button:disabled{opacity:.38;cursor:default}
+.tutorial-icon{width:92px;height:92px;margin:8px auto 16px;border-radius:50%;display:grid;place-items:center;font-size:46px;background:radial-gradient(circle at 35% 30%,#ffd76a55,#0b5f8644 58%,#ffffff0d);border:1px solid #f4c54277;box-shadow:0 16px 42px #0009}
+.tutorial-progress{height:7px;border-radius:999px;background:#ffffff18;overflow:hidden;margin:20px 0 6px}
+.tutorial-progress i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .25s ease}
+.tutorial-dots{display:flex;justify-content:center;gap:7px;margin:10px 0 2px}
+.tutorial-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#ffffff33}
+.tutorial-dots button.active{background:var(--gold);transform:scale(1.25)}
+.onboard-skip{display:block;margin:12px auto 0;border:0;background:transparent;color:#c8cbd6;font-weight:750;padding:8px 12px}
+@media(max-width:380px){.lang-options{grid-template-columns:minmax(0,1fr)}.onboard{padding-left:16px;padding-right:16px}}
 </style></head><body><div class="wrap">
 <header><div class="brand"><img class="logo" src="icon-192.png" alt="Logo DaQuiPiece"><div><h1>DaQui<span>Piece</span></h1><div class="kicker">PARTO DA QUI · COLLEZIONE</div></div><div class="head-actions"><button class="icon-btn" data-goto="profile" aria-label="Notifiche e profilo">♧<i>1</i></button><button class="icon-btn" data-goto="profile" aria-label="Profilo"><img src="icon-192.png" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover"></button></div></div></header>
 <main>
@@ -48,7 +75,7 @@ dialog{border:1px solid #ffffff22;background:#0d111c;color:white;border-radius:2
 <section id="view-album" class="view"><div class="page-head"><h2>Album</h2><p>Espansioni, completamento e carte mancanti, con inglese e giapponese separati.</p></div><div class="panel"><h2 id="setsTitle">Set e completamento</h2><p class="sub" id="setsText">Conta le stampe uniche possedute rispetto alle stampe presenti nella fonte. Le varianti restano separate.</p><div id="sets" class="setgrid"></div></div></section>
 <section id="view-wishlist" class="view"><div class="page-head"><h2>Lista desideri</h2><p>Tieni da parte le carte che vuoi cercare o acquistare.</p></div><div class="panel"><h2 id="wishlistTitle">Lista dei desideri</h2><p class="sub" id="wishlistText">Le carte che vuoi trovare prima di salpare per la prossima fiera.</p><div id="wishlist" class="grid"></div></div></section>
 <section id="view-profile" class="view"><div class="page-head"><h2>Profilo</h2><p>Il tuo profilo personale e le informazioni sul progetto.</p></div>
- <div class="panel"><div class="section-label" style="margin-top:0;color:var(--gold)">⚓ Account gratuito</div><h2>Collezione su questo dispositivo</h2><p class="sub">Account e sincronizzazione arriveranno dopo le prove: per ora i dati restano separati e salvati localmente.</p><div class="lang-grid"><label for="langSel" id="uiLangLabel" class="field-label">Lingua app</label><select id="langSel"><option value="it">Italiano · EUR</option><option value="en">English · USD</option><option value="ja">日本語 · JPY</option><option value="zh">简体中文 · EUR</option></select><label for="cardLangSel" id="cardLangLabel" class="field-label">Lingua carte</label><select id="cardLangSel"><option value="en">English · EUR + USD</option><option value="ja">日本語 · EUR + JPY</option></select><span class="pill" id="currencyNote"></span></div></div>
+ <div class="panel"><div class="section-label" style="margin-top:0;color:var(--gold)">⚓ Account gratuito</div><h2>Collezione su questo dispositivo</h2><p class="sub">Account e sincronizzazione arriveranno dopo le prove: per ora i dati restano separati e salvati localmente.</p><div class="lang-grid"><label for="langSel" id="uiLangLabel" class="field-label">Lingua app</label><select id="langSel"><option value="it">Italiano · EUR</option><option value="en">English · USD</option><option value="ja">日本語 · JPY</option><option value="zh">简体中文 · EUR</option></select><label for="cardLangSel" id="cardLangLabel" class="field-label">Lingua carte</label><select id="cardLangSel"><option value="en">English · EUR + USD</option><option value="ja">日本語 · EUR + JPY</option></select><span class="pill" id="currencyNote"></span></div><button class="btn light" id="tutorialBtn" style="margin-top:14px">▶ Rivedi il tutorial</button></div>
  
 <div class="panel"><h2 id="releasesTitle">Uscite e rotta</h2><p class="sub" id="releasesText">Prossime uscite verificate su fonti ufficiali Bandai il 27 dicembre 2026. Nessuna data inventata.</p><div id="releases" class="list">
 <div class="item"><span><b>EB-06 Extra Booster -East Blue-</b><br><small>29 gennaio 2027 · edizione inglese/europea · fonte Bandai, verificata 27/12/2026</small></span><span class="badge gold">Ufficiale</span></div>
@@ -62,16 +89,47 @@ dialog{border:1px solid #ffffff22;background:#0d111c;color:white;border-radius:2
 
  <div class="panel"><h2 id="profileTitle">Profilo e rotta</h2><p class="sub" id="profileText">Prima versione locale in preparazione per il lancio del <b>17 gennaio 2027</b>. Account, sincronizzazione, negozi, fiere e scambi arriveranno dopo le prove sul catalogo e sullo scan.</p><div class="notice">DaQuiPiece è un progetto indipendente e gratuito. Non è affiliato né approvato da Bandai, Shueisha, Toei Animation o Eiichiro Oda. Nomi e immagini delle carte appartengono ai rispettivi proprietari e sono mostrati solo per identificare le carte della propria collezione.</div><h3>Fonti</h3><p class="sub">Catalogo inglese, immagini e prezzo sorgente USD: OPTCG API, fonte comunitaria gratuita senza chiave. Edizione giapponese modellata per codice/variante con immagine ufficiale giapponese quando disponibile; nomi/varianti/prezzi JA arrivano da uno snapshot locale generato lato Muse quando disponibile: <a href="https://cardmochi.com" target="_blank" rel="noopener">Prices from CardMochi</a>. La chiave API non è mai nel browser. Testi di gioco JA non sono forniti da CardMochi. Per controllare una carta giapponese usa la <a href="https://onepiece-cardgame.com/cardlist/" target="_blank" rel="noopener">card list ufficiale giapponese Bandai</a> e la <a href="https://onepiece-cardgame.com/pdf/don-cardlist.pdf" target="_blank" rel="noopener">lista ufficiale DON!!</a>. Conversioni EUR/USD/JPY con tassi di riferimento BCE.</p><div class="row"><button class="btn gold" id="privacyBtn">Privacy e termini</button><button class="btn light" id="refreshBtn">Aggiorna catalogo</button><button class="btn ghost" id="clearBtn">Cancella dati locali</button></div></div>
 </section>
-</main><footer>DaQuiPiece 2026.12.27.11 · Dati locali separati: <code>daquipiece_*</code> · Carte EN: EUR+USD · carte JA: EUR+JPY · conversioni BCE indicative e prudenti.</footer></div>
+</main><footer>DaQuiPiece 2026.12.27.12 · Dati locali separati: <code>daquipiece_*</code> · Carte EN: EUR+USD · carte JA: EUR+JPY · conversioni BCE indicative e prudenti.</footer></div>
 <nav aria-label="Sezioni"><button data-view="home" class="active"><span>⌂</span>Home</button><button data-view="cards"><span>▤</span>Carte</button><button data-view="search"><span>⌕</span>Cerca</button><button data-view="album"><span>▦</span>Album</button><button data-view="wishlist"><span>★</span>Desideri</button><button data-view="profile"><span>♙</span>Profilo</button></nav>
+
+<dialog id="onboardingDialog" aria-labelledby="onboardTitle">
+ <div class="onboard">
+  <img class="onboard-logo" src="icon-192.png" alt="Logo DaQuiPiece">
+  <section id="onboardLanguagePhase">
+   <div class="onboard-kicker" id="onboardKicker">DaQuiPiece</div>
+   <h2 id="onboardTitle">Scegli la <em>lingua</em></h2>
+   <p class="onboard-lead" id="onboardLead"></p>
+   <div class="lang-options" role="group" aria-label="Language">
+    <button type="button" class="lang-option" data-onboard-lang="it" aria-pressed="false"><span class="flag">🇮🇹</span><span><b>Italiano</b><small>EUR €</small></span></button>
+    <button type="button" class="lang-option" data-onboard-lang="en" aria-pressed="false"><span class="flag">🇬🇧</span><span><b>English</b><small>USD $</small></span></button>
+    <button type="button" class="lang-option" data-onboard-lang="ja" aria-pressed="false"><span class="flag">🇯🇵</span><span><b>日本語</b><small>JPY ¥</small></span></button>
+    <button type="button" class="lang-option" data-onboard-lang="zh" aria-pressed="false"><span class="flag">🇨🇳</span><span><b>简体中文</b><small>EUR €</small></span></button>
+   </div>
+   <button type="button" class="onboard-main" id="onboardLanguageNext">Continua</button>
+  </section>
+  <section id="onboardTutorialPhase" hidden>
+   <div class="onboard-kicker" id="tutorialStepLabel"></div>
+   <div class="tutorial-icon" id="tutorialIcon" aria-hidden="true">🏴‍☠️</div>
+   <h2 id="tutorialTitle"></h2>
+   <p class="onboard-lead" id="tutorialText" aria-live="polite"></p>
+   <div class="tutorial-progress" aria-hidden="true"><i id="tutorialProgressBar"></i></div>
+   <div class="tutorial-dots" id="tutorialDots"></div>
+   <div class="onboard-actions">
+    <button type="button" class="btn ghost" id="tutorialBack">Indietro</button>
+    <button type="button" class="btn gold" id="tutorialNext">Avanti</button>
+   </div>
+   <button type="button" class="onboard-skip" id="tutorialSkip">Salta il tutorial</button>
+  </section>
+ </div>
+</dialog>
 <dialog id="privacyDialog" aria-label="Privacy e termini"><div style="padding:22px;max-height:85vh;overflow:auto"><h2>Privacy e termini — bozza</h2><p>DaQuiPiece è gratuita, indipendente e non ufficiale. In questa versione locale collezione, desideri, sigillati, gradate e impostazioni restano sul dispositivo. Le foto dello scan sono elaborate nel browser e non vengono salvate dall’app. Il catalogo e le immagini sono caricati da fonti terze gratuite; prezzi indicativi, non consulenza finanziaria né valutazione garantita. Nomi e immagini One Piece appartengono ai rispettivi proprietari. Account e sincronizzazione non sono attivi: prima dell’attivazione serviranno informativa definitiva, consenso, cancellazione account e prova con due account separati.</p><button class="btn red" onclick="document.getElementById('privacyDialog').close()">Chiudi</button></div></dialog><dialog id="detailDialog" aria-label="Dettaglio carta"></dialog><div class="toast" id="toast" role="status"></div>
 <link rel="preconnect" href="https://optcgapi.com"><link rel="preconnect" href="https://www.onepiece-cardgame.com"><script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
 'use strict';
-const VERSION='2026.12.27.11',API='https://optcgapi.com/api';
+const VERSION='2026.12.27.12',API='https://optcgapi.com/api';
 const SET_CODES=[...Array.from({length:13},(_,i)=>'OP-'+String(i+1).padStart(2,'0')),'OP14-EB04','OP15-EB04','OP-16','OP-17','OP-18','EB-01','EB-02','EB-03','PRB-01','PRB-02'];
 const DECK_CODES=Array.from({length:35},(_,i)=>'ST-'+String(i+1).padStart(2,'0'));
-const LS={collection:'daquipiece_collection_v1',wishlist:'daquipiece_wishlist_v1',catalog:'daquipiece_catalog_v1',catalogTime:'daquipiece_catalog_time_v1',sealed:'daquipiece_sealed_v1',graded:'daquipiece_graded_v1',lang:'daquipiece_lang_v1',cardLang:'daquipiece_card_lang_v1',fx:'daquipiece_fx_ecb_v1'};
+const LS={collection:'daquipiece_collection_v1',wishlist:'daquipiece_wishlist_v1',catalog:'daquipiece_catalog_v1',catalogTime:'daquipiece_catalog_time_v1',sealed:'daquipiece_sealed_v1',graded:'daquipiece_graded_v1',lang:'daquipiece_lang_v1',cardLang:'daquipiece_card_lang_v1',fx:'daquipiece_fx_ecb_v1',onboarding:'daquipiece_onboarding_v1'};
 let catalogBase=[],catalog=[],cardMochi=new Map(),cardMochiMeta=null,filtered=[],shown=24,selectedVariant=null;const CARD_LANGS=['en','ja'],UI_LANGS=['it','en','ja','zh'],PRIMARY_CURRENCY={it:'EUR',en:'USD',ja:'JPY',zh:'EUR'},CARD_CURRENCIES={en:['EUR','USD'],ja:['EUR','JPY']};
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
@@ -141,7 +199,7 @@ it:{tag:'La tua ciurma, carta dopo carta. Carte solo in inglese e giapponese; co
 en:{tag:'Your crew, card after card. Cards in English and Japanese only; collection and wishlist stay separate from DaQuiDex.',ui:'App language',cards:'Card language',home:'🏠 Home',collection:'📒 Collection',scan:'📷 Scan',wish:'❤️ Wishlist',more:'🧭 More',profile:'👤 Profile',catalog:'Sail the catalogue',sets:'Sets and completion',setsText:'Counts unique prints owned in the selected edition. English and Japanese stay separate.',collectionTitle:'My collection',wishlistTitle:'Wishlist',wishlistText:'Cards you want to find before the next fair.',scanTitle:'Photo scan',profileTitle:'Profile and route',statCards:'catalogue prints',statOwned:'cards owned',statUnique:'unique prints',statValue:'prudent estimated value'},
 ja:{tag:'カードごとに進む、あなたのクルー。カードは英語版と日本語版のみ。コレクションはDaQuiDexと分けて保存します。',ui:'アプリ言語',cards:'カード言語',home:'🏠 ホーム',collection:'📒 コレクション',scan:'📷 スキャン',wish:'❤️ ほしいもの',more:'🧭 その他',profile:'👤 プロフィール',catalog:'カタログへ出航',sets:'セットとコンプリート',setsText:'選択した版で所有するユニークな印刷を数えます。英語版と日本語版は別々に管理します。',collectionTitle:'マイコレクション',wishlistTitle:'ほしいものリスト',wishlistText:'次のイベントで探したいカード。',scanTitle:'写真スキャン',profileTitle:'プロフィールと航路',statCards:'カタログ印刷数',statOwned:'所有カード',statUnique:'ユニーク印刷',statValue:'慎重な推定価値'},
 zh:{tag:'一张卡接着一张卡，组建你的船员。卡牌仅限英文版和日文版；收藏与愿望清单和DaQuiDex分开保存。',ui:'应用语言',cards:'卡牌语言',home:'🏠 首页',collection:'📒 收藏',scan:'📷 扫描',wish:'❤️ 愿望清单',more:'🧭 更多',profile:'👤 个人资料',catalog:'浏览卡牌目录',sets:'系列与完成度',setsText:'统计所选版本中拥有的不同印刷版本。英文版与日文版分开计算。',collectionTitle:'我的收藏',wishlistTitle:'愿望清单',wishlistText:'下一次展会前想找到的卡牌。',scanTitle:'照片扫描',profileTitle:'个人资料与航线',statCards:'目录印刷数',statOwned:'拥有卡牌',statUnique:'不同印刷',statValue:'谨慎估算价值'}};
-function applyLang(){const t=I18N[lang]||I18N.it;document.documentElement.lang=lang==='zh'?'zh-CN':lang;$('langSel').value=lang;$('cardLangSel').value=cardLang;$('tagline').textContent=t.tag;$('uiLangLabel').textContent=t.ui;$('cardLangLabel').textContent=t.cards;
+function applyLang(){const t=I18N[lang]||I18N.it;if(typeof updateOnboardingText==='function')updateOnboardingText();document.documentElement.lang=lang==='zh'?'zh-CN':lang;$('langSel').value=lang;$('cardLangSel').value=cardLang;$('tagline').textContent=t.tag;$('uiLangLabel').textContent=t.ui;$('cardLangLabel').textContent=t.cards;
  const labels={home:{it:'Home',en:'Home',ja:'ホーム',zh:'首页'}[lang],cards:{it:'Carte',en:'Cards',ja:'カード',zh:'卡牌'}[lang],search:{it:'Cerca',en:'Search',ja:'検索',zh:'搜索'}[lang],album:{it:'Album',en:'Album',ja:'アルバム',zh:'相册'}[lang],wishlist:{it:'Desideri',en:'Wishlist',ja:'ほしいもの',zh:'愿望清单'}[lang],profile:{it:'Profilo',en:'Profile',ja:'プロフィール',zh:'个人资料'}[lang]};const icons={home:'⌂',cards:'▤',search:'⌕',album:'▦',wishlist:'★',profile:'♙'};document.querySelectorAll('nav button').forEach(b=>b.innerHTML=`<span>${icons[b.dataset.view]||''}</span>${labels[b.dataset.view]||b.textContent}`);
  const map={catalogTitle:t.catalog,setsTitle:t.sets,setsText:t.setsText,collectionTitle:t.collectionTitle,wishlistTitle:t.wishlistTitle,wishlistText:t.wishlistText,scanTitle:t.scanTitle,profileTitle:t.profileTitle,statCardsLabel:t.statCards,statOwnedLabel:t.statOwned,statUniqueLabel:t.statUnique,statValueLabel:t.statValue};Object.entries(map).forEach(([id,v])=>{if($(id))$(id).textContent=v});
  $('currencyNote').textContent=`${t.ui}: ${lang.toUpperCase()} → ${primaryCurrency()} · ${t.cards}: EN EUR+USD / JA EUR+JPY · ${fxLabel()}`;
@@ -168,9 +226,9 @@ document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>document.query
 $('resetBtn').onclick=()=>{$('q').value='';$('fSet').value='';$('fColor').value='';$('fRarity').value='';applySearch()};
 $('moreBtn').onclick=()=>{shown+=40;renderResults()};
 $('refreshBtn').onclick=()=>loadCatalog(true);
-$('clearBtn').onclick=()=>{if(confirm('Cancellare collezione, desideri e catalogo salvato solo di DaQuiPiece?')){Object.values(LS).forEach(k=>localStorage.removeItem(k));collection={};wishlist=new Set();sealed=[];graded=[];catalogBase=[];catalog=[];lang='it';cardLang='en';fx=null;applyLang();loadFx();loadCatalog(true)}};
-$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'DaQuiPiece',version:VERSION,exported:new Date().toISOString(),collection,wishlist:[...wishlist],sealed,graded,lang,cardLang},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='daquipiece-backup.json';a.click();URL.revokeObjectURL(a.href)};
-$('importFile').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(d.app!=='DaQuiPiece')throw new Error('backup');collection=d.collection||{};wishlist=new Set(d.wishlist||[]);save(LS.collection,collection);sealed=d.sealed||[];graded=d.graded||[];save(LS.wishlist,[...wishlist]);save(LS.sealed,sealed);save(LS.graded,graded);if(UI_LANGS.includes(d.lang)){lang=d.lang;localStorage.setItem(LS.lang,lang)}if(CARD_LANGS.includes(d.cardLang)){cardLang=d.cardLang;localStorage.setItem(LS.cardLang,cardLang);deriveCatalog();initFilters()}applyLang();renderAll();toast('Backup importato')}catch{toast('Backup non valido')}};
+$('clearBtn').onclick=()=>{if(confirm('Cancellare collezione, desideri e catalogo salvato solo di DaQuiPiece?')){Object.values(LS).forEach(k=>localStorage.removeItem(k));collection={};wishlist=new Set();sealed=[];graded=[];catalogBase=[];catalog=[];lang='it';cardLang='en';fx=null;applyLang();loadFx();loadCatalog(true);tutorialStep=0;openOnboarding('language')}};
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'DaQuiPiece',version:VERSION,exported:new Date().toISOString(),collection,wishlist:[...wishlist],sealed,graded,lang,cardLang,onboarding:localStorage.getItem(LS.onboarding)},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='daquipiece-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importFile').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(d.app!=='DaQuiPiece')throw new Error('backup');collection=d.collection||{};wishlist=new Set(d.wishlist||[]);save(LS.collection,collection);sealed=d.sealed||[];graded=d.graded||[];save(LS.wishlist,[...wishlist]);save(LS.sealed,sealed);save(LS.graded,graded);if(UI_LANGS.includes(d.lang)){lang=d.lang;localStorage.setItem(LS.lang,lang)}if(CARD_LANGS.includes(d.cardLang)){cardLang=d.cardLang;localStorage.setItem(LS.cardLang,cardLang);deriveCatalog();initFilters()}if(['tutorial','done'].includes(d.onboarding))localStorage.setItem(LS.onboarding,d.onboarding);applyLang();renderAll();toast('Backup importato')}catch{toast('Backup non valido')}};
 function extractCode(raw){const text=String(raw||'').toUpperCase().replace(/[OQ](?=\d)/g,'0').replace(/[|]/g,'1');let m=text.match(/\b(OP|ST|EB|PRB)\s*-?\s*(\d{2})\s*[- ]\s*(\d{3})\b/);if(m)return `${m[1]}${m[2]}-${m[3]}`;m=text.match(/\bP\s*[- ]\s*(\d{3})\b/);return m?`P-${m[1]}`:''}
 function showCode(code){const clean=String(code||'').toUpperCase().replace(/\s+/g,'');const vars=catalog.filter(c=>c.card_set_id===clean);$('scanResults').innerHTML=vars.length?vars.map(c=>cardHtml(c)).join(''):`<div class="empty">Codice ${esc(clean)} non trovato nel catalogo caricato.</div>`;bindCards($('scanResults'));return vars}
 $('manualBtn').onclick=()=>{const c=extractCode($('manualCode').value)||$('manualCode').value;showCode(c)};
@@ -187,6 +245,93 @@ $('scanBtn').onclick=async()=>{const f=$('scanFile').files[0];if(!f){toast('Prim
  * campi in uso o scan in corso). La ricarica avviene una sola volta per
  * versione; collezione e impostazioni in localStorage non vengono toccate,
  * quindi non serve reinstallare l'app dalla Home. */
+
+const ONBOARD_TEXT={
+it:{kicker:'Benvenuto a bordo',choose:'Scegli la <em>lingua</em>',lead:'La lingua scelta imposta anche la valuta principale. Le carte inglesi mostrano EUR + USD, quelle giapponesi EUR + JPY.',continue:'Continua',back:'Indietro',next:'Avanti',start:'Inizia la rotta',skip:'Salta il tutorial',reopen:'▶ Rivedi il tutorial',step:(a,b)=>`Passo ${a} di ${b}`,ready:'La rotta è pronta. Buona collezione!',steps:[
+['📷','Scansiona una carta','Fotografa la carta in buona luce. DaQuiPiece legge il codice e ti propone la carta da confermare: niente viene aggiunto senza il tuo controllo.'],
+['📒','Costruisci la collezione','Aggiungi le carte possedute e aggiorna le quantità. Inglese e giapponese restano separate, così la collezione resta ordinata.'],
+['✨','Scegli la variante esatta','Base, parallela, Alternate Art, SP, Manga e altre versioni non sono la stessa carta: conferma sempre la variante che hai davvero in mano.'],
+['💰','Prezzi prudenti','Le carte inglesi mostrano EUR + USD e quelle giapponesi EUR + JPY. Sono stime indicative da fonti terze, non valutazioni garantite.'],
+['▦','Album e completamento','Controlla set, deck, promo e DON!! e segui quante stampe uniche ti mancano per completare ogni album.'],
+['★','Lista dei desideri','Segna con il cuore le carte che cerchi: le ritrovi subito in Desideri quando sei in fiera o in negozio.'],
+['♙','Profilo e impostazioni','Da Profilo cambi lingua e valuta, rivedi questo tutorial, gestisci backup, sigillati, gradate, obiettivi e uscite.']]},
+en:{kicker:'Welcome aboard',choose:'Choose your <em>language</em>',lead:'Your language also sets the main currency. English cards show EUR + USD, Japanese cards EUR + JPY.',continue:'Continue',back:'Back',next:'Next',start:'Start the voyage',skip:'Skip tutorial',reopen:'▶ Watch the tutorial again',step:(a,b)=>`Step ${a} of ${b}`,ready:'Your route is ready. Happy collecting!',steps:[
+['📷','Scan a card','Photograph the card in good light. DaQuiPiece reads its code and suggests a match for you to confirm: nothing is added without your check.'],
+['📒','Build your collection','Add the cards you own and update quantities. English and Japanese editions stay separate, keeping your collection tidy.'],
+['✨','Choose the exact variant','Base, parallel, Alternate Art, SP, Manga and other versions are not the same card: always confirm the variant you actually hold.'],
+['💰','Prudent prices','English cards show EUR + USD and Japanese cards EUR + JPY. These are indicative estimates from third-party sources, not guaranteed valuations.'],
+['▦','Albums and completion','Browse sets, decks, promos and DON!! cards, and track how many unique prints you still need for each album.'],
+['★','Wishlist','Tap the heart on cards you are hunting: you will find them instantly in Wishlist at fairs and shops.'],
+['♙','Profile and settings','In Profile you can change language and currency, replay this tutorial, and manage backups, sealed items, graded cards, goals and releases.']]},
+ja:{kicker:'ようこそ',choose:'<em>言語</em>を選んでください',lead:'選んだ言語で主な通貨も決まります。英語版カードはEUR + USD、日本語版カードはEUR + JPYで表示します。',continue:'続ける',back:'戻る',next:'次へ',start:'航海を始める',skip:'チュートリアルをスキップ',reopen:'▶ チュートリアルをもう一度見る',step:(a,b)=>`${b}ステップ中 ${a}`,ready:'航路の準備ができました。コレクションを楽しんでください！',steps:[
+['📷','カードをスキャン','明るい場所でカードを撮影してください。DaQuiPieceがコードを読み取り、確認用の候補を表示します。確認なしに追加されることはありません。'],
+['📒','コレクションを作る','所有カードを追加して枚数を更新できます。英語版と日本語版は分けて管理されるので、コレクションが整理されます。'],
+['✨','正確なバージョンを選ぶ','通常版、パラレル、Alternate Art、SP、Mangaなどは別のカードです。手元にあるバージョンを必ず確認してください。'],
+['💰','慎重な価格表示','英語版はEUR + USD、日本語版はEUR + JPYで表示します。第三者情報による目安であり、価格を保証するものではありません。'],
+['▦','アルバムとコンプリート','セット、デッキ、プロモ、DON!!を確認し、各アルバムにあと何種類必要か追跡できます。'],
+['★','ほしいものリスト','探しているカードにハートを付けると、イベントや店舗で「ほしいもの」からすぐ確認できます。'],
+['♙','プロフィールと設定','プロフィールでは言語と通貨の変更、このチュートリアルの再表示、バックアップ、未開封品、鑑定品、目標、発売情報の管理ができます。']]},
+zh:{kicker:'欢迎登船',choose:'选择<em>语言</em>',lead:'所选语言也会决定主要货币。英文卡显示 EUR + USD，日文卡显示 EUR + JPY。',continue:'继续',back:'返回',next:'下一步',start:'开始航行',skip:'跳过教程',reopen:'▶ 再次查看教程',step:(a,b)=>`第 ${a} 步，共 ${b} 步`,ready:'航线已准备好，祝你收藏愉快！',steps:[
+['📷','扫描卡牌','在光线充足的地方拍摄卡牌。DaQuiPiece会读取编号并给出候选结果供你确认：未经确认不会添加任何卡牌。'],
+['📒','建立你的收藏','添加拥有的卡牌并更新数量。英文版与日文版分开管理，让收藏保持整齐。'],
+['✨','选择准确的版本','普通版、平行版、Alternate Art、SP、Manga等并不是同一张卡：请始终确认你手中的准确版本。'],
+['💰','谨慎的价格','英文卡显示 EUR + USD，日文卡显示 EUR + JPY。这些是第三方来源的参考估算，并非保证估值。'],
+['▦','相册与完成度','查看系列、卡组、特典卡和DON!!，并追踪每个相册还缺少多少种不同的印刷版本。'],
+['★','愿望清单','为正在寻找的卡牌点亮爱心：在展会或商店里，可在“愿望清单”中立即找到它们。'],
+['♙','个人资料与设置','在个人资料中可以更改语言和货币、重看本教程，并管理备份、未拆封产品、评级卡、目标和新品信息。']]}
+};
+let tutorialStep=0;
+function onboardText(){return ONBOARD_TEXT[lang]||ONBOARD_TEXT.it}
+function updateOnboardingText(){
+ const t=onboardText(),dialog=$('onboardingDialog');if(!dialog)return;
+ $('onboardKicker').textContent=t.kicker;$('onboardTitle').innerHTML=t.choose;$('onboardLead').textContent=t.lead;
+ $('onboardLanguageNext').textContent=t.continue;$('tutorialBack').textContent=t.back;$('tutorialSkip').textContent=t.skip;
+ const reopen=$('tutorialBtn');if(reopen)reopen.textContent=t.reopen;
+ document.querySelectorAll('[data-onboard-lang]').forEach(b=>{const on=b.dataset.onboardLang===lang;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on))});
+ renderTutorialStep();
+}
+function renderTutorialStep(){
+ const t=onboardText(),step=t.steps[tutorialStep];if(!step||!$('tutorialTitle'))return;
+ $('tutorialStepLabel').textContent=t.step(tutorialStep+1,t.steps.length);
+ $('tutorialIcon').textContent=step[0];$('tutorialTitle').textContent=step[1];$('tutorialText').textContent=step[2];
+ $('tutorialProgressBar').style.width=((tutorialStep+1)/t.steps.length*100)+'%';
+ $('tutorialBack').disabled=tutorialStep===0;
+ $('tutorialNext').textContent=tutorialStep===t.steps.length-1?t.start:t.next;
+ $('tutorialDots').innerHTML=t.steps.map((_,i)=>`<button type="button" data-tutorial-dot="${i}" class="${i===tutorialStep?'active':''}" aria-label="${esc(t.step(i+1,t.steps.length))}"></button>`).join('');
+ document.querySelectorAll('[data-tutorial-dot]').forEach(b=>b.onclick=()=>{tutorialStep=Number(b.dataset.tutorialDot)||0;renderTutorialStep()});
+}
+function showOnboardingPhase(phase){
+ $('onboardLanguagePhase').hidden=phase!=='language';
+ $('onboardTutorialPhase').hidden=phase!=='tutorial';
+ updateOnboardingText();
+}
+function openOnboarding(phase){
+ const dialog=$('onboardingDialog');showOnboardingPhase(phase);
+ if(!dialog.open)dialog.showModal();
+ setTimeout(()=>{const target=phase==='language'?document.querySelector(`[data-onboard-lang="${lang}"]`):$('tutorialNext');target?.focus()},30);
+}
+function finishOnboarding(){
+ localStorage.setItem(LS.onboarding,'done');
+ const dialog=$('onboardingDialog');if(dialog.open)dialog.close();
+ toast(onboardText().ready);
+}
+function initOnboarding(){
+ document.querySelectorAll('[data-onboard-lang]').forEach(b=>b.onclick=()=>{
+  if(!UI_LANGS.includes(b.dataset.onboardLang))return;
+  lang=b.dataset.onboardLang;localStorage.setItem(LS.lang,lang);applyLang();renderAll();
+ });
+ $('onboardLanguageNext').onclick=()=>{localStorage.setItem(LS.lang,lang);localStorage.setItem(LS.onboarding,'tutorial');tutorialStep=0;showOnboardingPhase('tutorial');setTimeout(()=>$('tutorialNext')?.focus(),30)};
+ $('tutorialBack').onclick=()=>{tutorialStep=Math.max(0,tutorialStep-1);renderTutorialStep()};
+ $('tutorialNext').onclick=()=>{if(tutorialStep>=onboardText().steps.length-1)finishOnboarding();else{tutorialStep++;renderTutorialStep()}};
+ $('tutorialSkip').onclick=finishOnboarding;
+ $('tutorialBtn').onclick=()=>{tutorialStep=0;openOnboarding('tutorial')};
+ $('onboardingDialog').addEventListener('cancel',e=>{if(localStorage.getItem(LS.onboarding)!=='done')e.preventDefault()});
+ const state=localStorage.getItem(LS.onboarding);
+ if(state==='tutorial'){tutorialStep=0;openOnboarding('tutorial')}
+ else if(state!=='done')openOnboarding('language');
+}
+window.__daquipieceOnboardingTest={open:openOnboarding,finish:finishOnboarding,state:()=>localStorage.getItem(LS.onboarding),step:()=>tutorialStep};
+
 const UPDATE_TEXT={
  it:{ready:'Nuova versione pronta: aggiorno DaQuiPiece…',busy:'Aggiornamento pronto: lo applico appena hai finito.',done:'DaQuiPiece è aggiornata.'},
  en:{ready:'New version ready: updating DaQuiPiece…',busy:'Update ready: I will apply it as soon as you finish.',done:'DaQuiPiece is up to date.'},
@@ -308,5 +453,5 @@ function initAutoUpdate(){
 }
 window.__daquipieceUpdateTest={uiBusy:updateUiBusy,offerWorker:offerUpdateWorker,check:checkForAppUpdate,schedule:schedulePendingUpdate,state:()=>({pending:pendingUpdate&&pendingUpdate.key,applying:applyingUpdate,reloaded:updateReloaded,lastUpdateCheck})};
 initAutoUpdate();
-applyLang();renderExtras();loadFx();loadCatalog();
+applyLang();renderExtras();initOnboarding();loadFx();loadCatalog();
 </script></body></html>
