@@ -20,20 +20,27 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.27.20';
+const SW_VERSION = '2026.12.28.21';
 const CACHE_NAME = 'daquipiece-shell-' + SW_VERSION;
 const RUNTIME_CACHE = 'daquipiece-runtime-v1';
+const IMAGE_CACHE = 'daquipiece-images-v1';
+const API_CACHE = 'daquipiece-api-v1';
+const DATA_CACHE = 'daquipiece-data-v1';
+const KEEP_CACHES = new Set([CACHE_NAME, IMAGE_CACHE, API_CACHE, DATA_CACHE]);
 const INDEX_URL = new URL('./index.html', self.registration.scope).href;
 const SNAPSHOT_URL = new URL('./cardmochi-snapshot.json', self.registration.scope).href;
 const LATEST_REEL_URL = new URL('./latest-reel.json', self.registration.scope).href;
 const LATEST_REEL_COVER_URL = new URL('./latest-reel-cover.jpg', self.registration.scope).href;
+const CURATED_DATA_URL = new URL('./curated-data.json', self.registration.scope).href;
 const SHELL_ASSETS = [
   './manifest.webmanifest',
   './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png',
   './partodaqui-profile.jpg'
 ];
 const SHELL_URLS = new Set(
-  ['./index.html', './cardmochi-snapshot.json', './latest-reel.json', './latest-reel-cover.jpg', ...SHELL_ASSETS]
+  ['./index.html', './cardmochi-snapshot.json', './latest-reel.json', './latest-reel-cover.jpg', './curated-data.json', ...SHELL_ASSETS]
     .map((path) => new URL(path, self.registration.scope).href)
 );
 let runtimePuts = 0;
@@ -49,7 +56,7 @@ self.addEventListener('install', (event) => {
     if (!indexText.includes('content="' + SW_VERSION + '"')) throw new Error('index_version_mismatch');
     await cache.put(INDEX_URL, indexResponse);
     await Promise.allSettled(
-      ['./latest-reel.json', ...SHELL_ASSETS]
+      ['./latest-reel.json', './latest-reel-cover.jpg', './curated-data.json', ...SHELL_ASSETS]
         .map((path) => cache.add(new Request(path, { cache: 'reload' })))
     );
     /* Niente skipWaiting forzato: la pagina decide il momento sicuro e
@@ -64,11 +71,10 @@ self.addEventListener('activate', (event) => {
         names
           .filter((name) =>
             name.startsWith('daquipiece-') &&
-            name !== CACHE_NAME &&
-            name !== RUNTIME_CACHE)
+            !KEEP_CACHES.has(name))
           .map((name) => caches.delete(name))
       ))
-      .then(async () => { const runtime = await caches.open(RUNTIME_CACHE); await trimRuntimeCache(runtime, 240); })
+      .then(async () => { const images = await caches.open(IMAGE_CACHE); await trimRuntimeCache(images, 300); const api = await caches.open(API_CACHE); await trimRuntimeCache(api, 90); })
       .then(() => self.clients.claim())
   );
 });
@@ -127,38 +133,27 @@ async function handleShellAsset(request, event) {
   return response;
 }
 
-/* Snapshot prezzi: stale-while-revalidate con rivalidazione max ogni 6 ore. */
-async function handleSnapshot(request, event) {
-  const cache = await caches.open(RUNTIME_CACHE);
-  const cached = await cache.match(SNAPSHOT_URL);
-  const cachedAt = cached ? Date.parse(cached.headers.get('date') || '') : NaN;
-  if (cached && Number.isFinite(cachedAt) && Date.now() - cachedAt < 6 * 3600 * 1000) return cached;
-  const network = fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' })
-    .then(async (response) => {
-      if (response && response.ok) await cache.put(SNAPSHOT_URL, response.clone());
-      return response;
-    })
-    .catch(() => null);
-  if (cached) {
-    event.waitUntil(network);
-    return cached;
-  }
-  return (await network) || Response.error();
-}
-
-/* Ultimo Reel: rete prima, così JSON/copertina aggiornati dal cron
- * arrivano senza reinstallare l'app; cache solo come fallback offline. */
-async function handleLatestReel(request, keyUrl, event) {
-  const cache = await caches.open(CACHE_NAME);
+/* Dati aggiornabili senza nuova versione: rete prima con timeout breve,
+ * cache dedicata come fallback offline. Così snapshot, Reel e dati curati
+ * nuovi arrivano alla prima apertura utile, senza reinstallare. */
+async function networkFirst(request, keyUrl, event, timeoutMs = 3500) {
+  const cache = await caches.open(DATA_CACHE);
   const cached = await cache.match(keyUrl);
-  const network = fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' })
-    .then(async (response) => {
-      if (response && response.ok) await cache.put(keyUrl, response.clone()).catch(() => {});
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), timeoutMs);
+  try {
+    const response = await fetch(request.url, { cache: 'no-cache', credentials: 'same-origin', signal: ctl.signal });
+    if (response && response.ok) {
+      event.waitUntil(cache.put(keyUrl, response.clone()).catch(() => {}));
       return response;
-    }).catch(() => null);
-  if (cached) { if (event) event.waitUntil(network); return cached; }
-  return (await network) || Response.error();
+    }
+    return cached || response;
+  } catch (error) {
+    return cached || Response.error();
+  } finally { clearTimeout(timer); }
 }
+async function handleSnapshot(request, event) { return networkFirst(request, SNAPSHOT_URL, event, 5000); }
+async function handleLatestReel(request, keyUrl, event) { return networkFirst(request, keyUrl, event, 3500); }
 
 async function trimRuntimeCache(cache, maxEntries) {
   const keys = await cache.keys();
@@ -168,38 +163,44 @@ async function trimRuntimeCache(cache, maxEntries) {
 
 /* Immagini pubbliche: cache-first, con limite anti-crescita. */
 async function handlePublicImage(request, event) {
-  const cache = await caches.open(RUNTIME_CACHE);
+  const cache = await caches.open(IMAGE_CACHE);
   const cached = await cache.match(request);
-  if (cached) return cached;
+  if (cached) { event.waitUntil(fetch(request).then(async r=>{if(r&&r.ok)await cache.put(request,r.clone())}).catch(()=>{})); return cached; }
   const response = await fetch(request);
-  if (response && (response.ok || response.type === 'opaque')) {
+  if (response && response.ok) {
     const shouldTrim = (++runtimePuts % 10 === 0);
     event.waitUntil(
       cache.put(request, response.clone())
-        .then(() => shouldTrim ? trimRuntimeCache(cache, 240) : null)
+        .then(() => shouldTrim ? trimRuntimeCache(cache, 300) : null)
         .catch(() => {})
     );
   }
   return response;
 }
 
-/* API pubbliche catalogo/cambio: rete prima, copia solo come fallback. */
+function markStale(response) {
+  const headers = new Headers(response.headers);
+  headers.set('x-dp-stale', '1');
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+/* API pubbliche catalogo/cambio: rete prima, copia marcata stale come fallback. */
 async function handlePublicApi(request, event) {
-  const cache = await caches.open(RUNTIME_CACHE);
+  const cache = await caches.open(API_CACHE);
   try {
     const response = await fetch(request);
     if (response && response.ok) {
       const shouldTrim = (++runtimePuts % 10 === 0);
       event.waitUntil(
         cache.put(request, response.clone())
-          .then(() => shouldTrim ? trimRuntimeCache(cache, 240) : null)
+          .then(() => shouldTrim ? trimRuntimeCache(cache, 90) : null)
           .catch(() => {})
       );
     }
-    if (!response.ok) return (await cache.match(request)) || response;
+    if (!response.ok) { const stale = await cache.match(request); return stale ? markStale(stale) : response; }
     return response;
   } catch (error) {
-    return (await cache.match(request)) || Response.error();
+    const stale = await cache.match(request);
+    return stale ? markStale(stale) : Response.error();
   }
 }
 
@@ -238,7 +239,9 @@ self.addEventListener('fetch', (event) => {
   }
 
   const cleanUrl = url.origin + url.pathname;
-  if (cleanUrl === LATEST_REEL_URL || cleanUrl === LATEST_REEL_COVER_URL) {
+  if (cleanUrl === CURATED_DATA_URL) {
+    event.respondWith(networkFirst(request, CURATED_DATA_URL, event, 3500));
+  } else if (cleanUrl === LATEST_REEL_URL || cleanUrl === LATEST_REEL_COVER_URL) {
     event.respondWith(handleLatestReel(request, cleanUrl, event));
   } else if (cleanUrl === SNAPSHOT_URL) {
     event.respondWith(handleSnapshot(request, event));
