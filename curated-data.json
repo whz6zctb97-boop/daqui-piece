@@ -1,0 +1,203 @@
+{
+  "verifiedAt": "2026-12-27",
+  "shops": [
+    {
+      "name": "Mana Flask",
+      "city": "Brescia",
+      "address": "Via Orzinuovi 48/D, Brescia",
+      "source": "https://app.playlocaltcg.com/events/865b8cec-a8be-4202-814d-990a4f6ca486",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "name": "Progct01",
+      "city": "Manerbio",
+      "address": "Via Solferino 3A, Manerbio",
+      "source": "https://app.playlocaltcg.com/events/65556942-42f4-446e-b724-0a075f1e7087",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "name": "Hunter Games",
+      "city": "Montichiari",
+      "address": "Via Trieste 68/A, Montichiari",
+      "source": "https://app.playlocaltcg.com/events/906e92bd-1816-4074-a588-312f285e947c",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "name": "Monkey",
+      "city": "Milano",
+      "address": "Via Carlo Botta 4, Milano",
+      "source": "https://app.playlocaltcg.com/events/99da6f41-0d2f-42d1-8ac6-2a3d8f2d8ab2",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "name": "Gom Gom",
+      "city": "Milano",
+      "address": "Via Tiraboschi 6, Milano",
+      "source": "https://maps.apple.com/place?place-id=I3F486E06FA4415F7&address=Via+Gerolamo+Tiraboschi+6%2C+20135+Milan%2C+Italy&coordinate=45.452506%2C9.209027&name=Gom+Gom+Cards+%E2%80%93+Tcg+Shop&_provider=9902",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "name": "Cards Realm",
+      "city": "Bergamo",
+      "address": "Via Sardegna 2B, Bergamo",
+      "source": "https://app.playlocaltcg.com/events/d6ec0705-53be-4c79-b7fe-1f8e5a516d6a",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "name": "Ronin",
+      "city": "Treviglio",
+      "address": "Via Sangalli 24, Treviglio",
+      "source": "https://app.playlocaltcg.com/events/92b4cb4e-9cd9-463a-b3ef-5a595ae69e11",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "name": "Duels Point",
+      "city": "Bareggio",
+      "address": "Via Verga 12, Bareggio",
+      "source": "",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "name": "Cardverse",
+      "city": "",
+      "address": "",
+      "online": true,
+      "source": "",
+      "verifiedAt": "2026-12-27"
+    }
+  ],
+  "fairs": [
+    {
+      "name": "Nerd Show Bologna",
+      "when": "23–24/01/2027",
+      "city": "Bologna · BolognaFiere",
+      "note": {
+        "it": "Annunciato",
+        "en": "Announced",
+        "ja": "発表済み",
+        "zh": "已宣布"
+      },
+      "source": "https://www.bolognaweekend.it/articoli/nerd-show-bologna/",
+      "date": "2027-01-24",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "name": "CardFest Milano",
+      "when": "19–20/02/2027",
+      "city": "Segrate (Milano) · Parco Esposizioni Novegro",
+      "source": "https://www.italiancosplay.it/blog/card-fest-2027-milano-roma-napoli",
+      "date": "2027-02-20",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "name": "VAULT — The Collector’s Club",
+      "when": "26–28/02/2027",
+      "city": "Busto Arsizio · MalpensaFiere",
+      "note": {
+        "it": "Pubblico 27–28/02; 26/02 opening VIP",
+        "en": "Public 27–28/02; 26/02 VIP opening",
+        "ja": "一般公開 2/27–28、2/26はVIP",
+        "zh": "公众开放 2月27–28日；26日为VIP"
+      },
+      "source": "https://www.corrierenerd.it/vault-the-collectors-club-2027/",
+      "date": "2027-02-28",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "name": "Lucca Collezionando",
+      "when": "13–14/03/2027",
+      "city": "Lucca · Polo Fiere",
+      "source": "https://www.luccacomicsandgames.com/nuovi-orari-per-la-mostra-lucca-legacy-a-comics-games-story/",
+      "date": "2027-03-14",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "name": "Romics",
+      "when": "08–11/04/2027",
+      "city": "Roma · Fiera Roma",
+      "source": "https://www.italiatopgames.it/articoli/news/convention-di-videogiochi-e-cosplay-in-italia-nel-2027-tutte-le-date-da-segnare/163364/",
+      "date": "2027-04-11",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "name": "Comicon Napoli",
+      "when": "29/04–02/05/2027",
+      "city": "Napoli · Mostra d’Oltremare",
+      "source": "https://Comicon.it/en",
+      "date": "2027-05-02",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "name": "Comicon Bergamo",
+      "when": "25–27/06/2027",
+      "city": "Bergamo · Fiera di Bergamo",
+      "source": "https://Comicon.it/en",
+      "date": "2027-06-27",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "name": "Lucca Comics & Games",
+      "when": "28/10–01/11/2027",
+      "city": "Lucca",
+      "source": "https://www.italiatopgames.it/articoli/news/convention-di-videogiochi-e-cosplay-in-italia-nel-2027-tutte-le-date-da-segnare/163364/",
+      "date": "2027-11-01",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "name": "Milan Games Week & Cartoomics",
+      "when": "26–28/11/2027",
+      "city": "Milano · Fiera Milano Rho",
+      "note": {
+        "it": "Da ricontrollare",
+        "en": "Recheck before travelling",
+        "ja": "再確認が必要",
+        "zh": "请再次核对"
+      },
+      "source": "https://www.nerdgames.it/more-nerd/milan-games-week-cartoomics-appuntamento-2027/",
+      "date": "2027-11-28",
+      "verifiedAt": "2026-12-27"
+    }
+  ],
+  "releases": [
+    {
+      "name": "EB-06 Extra Booster — East Blue",
+      "detail": "EN 29/01/2027 · JA 30/01/2027",
+      "official": true,
+      "source": "https://pbcards.eu/blogs/guides/japanese-one-piece-release-calendar",
+      "date": "2027-01-30",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "name": "OP-19 Prerelease",
+      "detail": "EN 26/02/2027",
+      "official": true,
+      "source": "https://pcc-grading.com/en/blog/one-piece-tcg-2027-release-schedule-eb06-op19-peb01/",
+      "date": "2027-02-26",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "name": "OP-19 Booster — Come In, World",
+      "detail": "EN 05/03/2027 · JA 27/02/2027",
+      "official": true,
+      "source": "https://pbcards.eu/blogs/guides/japanese-one-piece-release-calendar",
+      "date": "2027-03-05",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "name": "PEB-01 Premium Extra Booster",
+      "detail": "EN 23/04/2027 · JA 24/04/2027",
+      "official": true,
+      "source": "https://pbcards.eu/blogs/guides/japanese-one-piece-release-calendar",
+      "date": "2027-04-24",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "name": "ST-39…ST-44 Starter Decks",
+      "detail": "23/04/2027",
+      "official": false,
+      "source": "",
+      "date": "2027-04-23",
+      "verifiedAt": "2026-12-27"
+    }
+  ]
+}

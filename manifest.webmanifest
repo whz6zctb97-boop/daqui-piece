@@ -31,6 +31,10 @@
   "lang": "it",
   "categories": [
     "entertainment",
-    "shopping"
+    "utilities"
+  ],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
   ]
 }
