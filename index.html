@@ -1,4 +1,4 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#05070d"><meta name="description" content="DaQuiPiece: collezione One Piece Card Game gratuita, indipendente e non ufficiale."><title>DaQuiPiece — La tua ciurma, carta dopo carta</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DaQuiPiece"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#05070d"><meta name="daquipiece-version" content="2026.12.27.11"><meta name="description" content="DaQuiPiece: collezione One Piece Card Game gratuita, indipendente e non ufficiale."><title>DaQuiPiece — La tua ciurma, carta dopo carta</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DaQuiPiece"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
 :root{--bg:#05070d;--bg2:#090d18;--panel:#111522;--panel2:#171c2b;--line:#ffffff1c;--text:#f7f7fa;--muted:#aeb4c4;--gold:#f4c542;--straw:#ffd76a;--red:#e63b32;--sea:#0b5f86;--sea2:#12365f;--ok:#35c759}
 *{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg);max-width:100%;overflow-x:clip}body{margin:0;max-width:100%;overflow-x:clip;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(720px 460px at 88% -80px,#173b6d66,transparent 65%),radial-gradient(560px 380px at -10% 22%,#5a171766,transparent 62%),linear-gradient(180deg,#070a13,#05070d 42%,#030408);color:var(--text);min-height:100vh;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit}button{cursor:pointer}.wrap{width:100%;max-width:760px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 16px 112px}
@@ -62,13 +62,13 @@ dialog{border:1px solid #ffffff22;background:#0d111c;color:white;border-radius:2
 
  <div class="panel"><h2 id="profileTitle">Profilo e rotta</h2><p class="sub" id="profileText">Prima versione locale in preparazione per il lancio del <b>17 gennaio 2027</b>. Account, sincronizzazione, negozi, fiere e scambi arriveranno dopo le prove sul catalogo e sullo scan.</p><div class="notice">DaQuiPiece è un progetto indipendente e gratuito. Non è affiliato né approvato da Bandai, Shueisha, Toei Animation o Eiichiro Oda. Nomi e immagini delle carte appartengono ai rispettivi proprietari e sono mostrati solo per identificare le carte della propria collezione.</div><h3>Fonti</h3><p class="sub">Catalogo inglese, immagini e prezzo sorgente USD: OPTCG API, fonte comunitaria gratuita senza chiave. Edizione giapponese modellata per codice/variante con immagine ufficiale giapponese quando disponibile; nomi/varianti/prezzi JA arrivano da uno snapshot locale generato lato Muse quando disponibile: <a href="https://cardmochi.com" target="_blank" rel="noopener">Prices from CardMochi</a>. La chiave API non è mai nel browser. Testi di gioco JA non sono forniti da CardMochi. Per controllare una carta giapponese usa la <a href="https://onepiece-cardgame.com/cardlist/" target="_blank" rel="noopener">card list ufficiale giapponese Bandai</a> e la <a href="https://onepiece-cardgame.com/pdf/don-cardlist.pdf" target="_blank" rel="noopener">lista ufficiale DON!!</a>. Conversioni EUR/USD/JPY con tassi di riferimento BCE.</p><div class="row"><button class="btn gold" id="privacyBtn">Privacy e termini</button><button class="btn light" id="refreshBtn">Aggiorna catalogo</button><button class="btn ghost" id="clearBtn">Cancella dati locali</button></div></div>
 </section>
-</main><footer>DaQuiPiece 2026.12.27.10 · Dati locali separati: <code>daquipiece_*</code> · Carte EN: EUR+USD · carte JA: EUR+JPY · conversioni BCE indicative e prudenti.</footer></div>
+</main><footer>DaQuiPiece 2026.12.27.11 · Dati locali separati: <code>daquipiece_*</code> · Carte EN: EUR+USD · carte JA: EUR+JPY · conversioni BCE indicative e prudenti.</footer></div>
 <nav aria-label="Sezioni"><button data-view="home" class="active"><span>⌂</span>Home</button><button data-view="cards"><span>▤</span>Carte</button><button data-view="search"><span>⌕</span>Cerca</button><button data-view="album"><span>▦</span>Album</button><button data-view="wishlist"><span>★</span>Desideri</button><button data-view="profile"><span>♙</span>Profilo</button></nav>
 <dialog id="privacyDialog" aria-label="Privacy e termini"><div style="padding:22px;max-height:85vh;overflow:auto"><h2>Privacy e termini — bozza</h2><p>DaQuiPiece è gratuita, indipendente e non ufficiale. In questa versione locale collezione, desideri, sigillati, gradate e impostazioni restano sul dispositivo. Le foto dello scan sono elaborate nel browser e non vengono salvate dall’app. Il catalogo e le immagini sono caricati da fonti terze gratuite; prezzi indicativi, non consulenza finanziaria né valutazione garantita. Nomi e immagini One Piece appartengono ai rispettivi proprietari. Account e sincronizzazione non sono attivi: prima dell’attivazione serviranno informativa definitiva, consenso, cancellazione account e prova con due account separati.</p><button class="btn red" onclick="document.getElementById('privacyDialog').close()">Chiudi</button></div></dialog><dialog id="detailDialog" aria-label="Dettaglio carta"></dialog><div class="toast" id="toast" role="status"></div>
 <link rel="preconnect" href="https://optcgapi.com"><link rel="preconnect" href="https://www.onepiece-cardgame.com"><script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
 'use strict';
-const VERSION='2026.12.27.10',API='https://optcgapi.com/api';
+const VERSION='2026.12.27.11',API='https://optcgapi.com/api';
 const SET_CODES=[...Array.from({length:13},(_,i)=>'OP-'+String(i+1).padStart(2,'0')),'OP14-EB04','OP15-EB04','OP-16','OP-17','OP-18','EB-01','EB-02','EB-03','PRB-01','PRB-02'];
 const DECK_CODES=Array.from({length:35},(_,i)=>'ST-'+String(i+1).padStart(2,'0'));
 const LS={collection:'daquipiece_collection_v1',wishlist:'daquipiece_wishlist_v1',catalog:'daquipiece_catalog_v1',catalogTime:'daquipiece_catalog_time_v1',sealed:'daquipiece_sealed_v1',graded:'daquipiece_graded_v1',lang:'daquipiece_lang_v1',cardLang:'daquipiece_card_lang_v1',fx:'daquipiece_fx_ecb_v1'};
@@ -179,6 +179,134 @@ $('scanBtn').onclick=async()=>{const f=$('scanFile').files[0];if(!f){toast('Prim
  try{const bmp=await createImageBitmap(f).catch(()=>null);let input=f;if(bmp){const cv=document.createElement('canvas');const sx=bmp.width*.42,sy=bmp.height*.72;cv.width=bmp.width-sx;cv.height=bmp.height-sy;cv.getContext('2d').drawImage(bmp,sx,sy,cv.width,cv.height,0,0,cv.width,cv.height);input=cv}
  const texts=[];for(const src of [input,f]){const {data}=await Tesseract.recognize(src,cardLang==='ja'?'jpn+eng':'eng');texts.push(String(data.text||''));if(extractCode(texts.join(' ')))break}
  const code=extractCode(texts.join(' '));if(code){$('manualCode').value=code;const vars=showCode(code);$('scanStatus').textContent=vars.length?`Codice letto (${cardLang==='ja'?'giapponese':'inglese'}): ${code}. Ora scegli tu la variante esatta dal dettaglio.`:`Codice letto: ${code}, ma non è nel catalogo caricato.`}else{$('scanStatus').textContent='Codice non letto con sicurezza. Riprova con più luce oppure inseriscilo a mano.'}}catch(e){$('scanStatus').textContent='Lettura non riuscita. Inserisci il codice a mano.'}finally{$('scanBtn').disabled=false}};
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* --- Aggiornamento automatico DaQuiPiece (come DaQuiDex) ---
+ * Controlla all'apertura, ogni 15 minuti, al ritorno in primo piano,
+ * quando torna la connessione e dopo un ripristino da bfcache.
+ * Quando una nuova versione è installata mostra un avviso discreto e la
+ * attiva da sola appena l'interfaccia è libera (niente dialoghi aperti,
+ * campi in uso o scan in corso). La ricarica avviene una sola volta per
+ * versione; collezione e impostazioni in localStorage non vengono toccate,
+ * quindi non serve reinstallare l'app dalla Home. */
+const UPDATE_TEXT={
+ it:{ready:'Nuova versione pronta: aggiorno DaQuiPiece…',busy:'Aggiornamento pronto: lo applico appena hai finito.',done:'DaQuiPiece è aggiornata.'},
+ en:{ready:'New version ready: updating DaQuiPiece…',busy:'Update ready: I will apply it as soon as you finish.',done:'DaQuiPiece is up to date.'},
+ ja:{ready:'新しいバージョンの準備ができました。DaQuiPieceを更新します…',busy:'更新の準備ができました。操作が終わり次第適用します。',done:'DaQuiPieceは最新です。'},
+ zh:{ready:'新版本已准备好，正在更新 DaQuiPiece…',busy:'更新已准备好，你完成当前操作后将自动应用。',done:'DaQuiPiece 已是最新版本。'}
+};
+let updateRegistration=null,pendingUpdate=null,applyingUpdate=false,updateReloaded=false,lastUpdateCheck=0,updatePollTimer=null,updateBusyNotified=false;
+const watchedRegistrations=new WeakSet();
+function updateText(kind){return (UPDATE_TEXT[lang]||UPDATE_TEXT.it)[kind]}
+function updateUiBusy(){
+ if(document.hidden)return true;
+ if(document.querySelector('dialog[open]'))return true;
+ const ae=document.activeElement;
+ if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.type!=='file')return true;
+ const scan=$('scanBtn');
+ if(scan&&scan.disabled)return true;
+ return false;
+}
+function reloadForUpdate(version){
+ if(updateReloaded)return;
+ const key='daquipiece_update_reloaded_'+(version||'waiting');
+ try{
+  if(sessionStorage.getItem(key))return;
+  sessionStorage.setItem(key,'1');
+ }catch(e){}
+ updateReloaded=true;
+ location.reload();
+}
+function workerVersion(worker){
+ return new Promise(resolve=>{
+  if(!worker||typeof MessageChannel==='undefined'){resolve('');return}
+  let done=false;
+  const channel=new MessageChannel();
+  const finish=value=>{if(done)return;done=true;clearTimeout(timer);resolve(value||'')};
+  const timer=setTimeout(()=>finish(''),1200);
+  channel.port1.onmessage=event=>finish(event&&event.data&&event.data.version?String(event.data.version):'');
+  try{worker.postMessage({type:'GET_VERSION'},[channel.port2])}catch(e){finish('')}
+ });
+}
+function schedulePendingUpdate(){
+ if(!pendingUpdate||applyingUpdate)return;
+ if(updateUiBusy()){
+  if(!updateBusyNotified){updateBusyNotified=true;toast(updateText('busy'))}
+  if(!updatePollTimer)updatePollTimer=setInterval(schedulePendingUpdate,2000);
+  return;
+ }
+ if(updatePollTimer){clearInterval(updatePollTimer);updatePollTimer=null}
+ const pending=pendingUpdate;
+ toast(updateText('ready'));
+ setTimeout(()=>{
+  if(pendingUpdate!==pending||applyingUpdate)return;
+  if(updateUiBusy()){schedulePendingUpdate();return}
+  applyingUpdate=true;
+  try{pending.worker.postMessage({type:'SKIP_WAITING'})}catch(e){}
+  /* Se controllerchange non arriva (browser particolare o worker già
+   * attivo), ricarica comunque una sola volta. Se la pagina è già la
+   * nuova versione (transizione dal vecchio service worker), attiva il
+   * worker senza ricaricare inutilmente. */
+  if(pending.version!==VERSION)setTimeout(()=>reloadForUpdate(pending.version),3500);
+  else setTimeout(()=>{if(pendingUpdate!==pending)return;pendingUpdate=null;applyingUpdate=false;updateBusyNotified=false;toast(updateText('done'))},1200);
+ },900);
+}
+async function offerUpdateWorker(worker,registration){
+ if(!worker||!navigator.serviceWorker.controller)return;
+ const version=await workerVersion(worker);
+ const key=version||'waiting';
+ if(pendingUpdate&&pendingUpdate.key===key)return;
+ pendingUpdate={key,version,worker,registration:registration||updateRegistration};
+ updateBusyNotified=false;
+ schedulePendingUpdate();
+}
+function watchUpdateRegistration(registration){
+ if(!registration)return;
+ updateRegistration=registration;
+ if(registration.waiting)offerUpdateWorker(registration.waiting,registration);
+ if(watchedRegistrations.has(registration))return;
+ watchedRegistrations.add(registration);
+ registration.addEventListener('updatefound',()=>{
+  const installing=registration.installing;
+  if(!installing)return;
+  installing.addEventListener('statechange',()=>{
+   if(installing.state==='installed')offerUpdateWorker(registration.waiting||installing,registration);
+  });
+ });
+}
+function checkForAppUpdate(force=false){
+ if(!updateRegistration||typeof updateRegistration.update!=='function')return Promise.resolve(null);
+ const now=Date.now();
+ if(!force&&now-lastUpdateCheck<60*1000)return Promise.resolve(updateRegistration);
+ lastUpdateCheck=now;
+ if(updateRegistration.waiting)offerUpdateWorker(updateRegistration.waiting,updateRegistration);
+ return updateRegistration.update().then(()=>updateRegistration).catch(()=>updateRegistration);
+}
+function initAutoUpdate(){
+ try{if(navigator.storage&&typeof navigator.storage.persist==='function')navigator.storage.persist().catch(()=>{})}catch(e){}
+ if(!('serviceWorker' in navigator)||!window.isSecureContext)return;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(!applyingUpdate||!pendingUpdate)return;
+  if(pendingUpdate.version===VERSION){
+   pendingUpdate=null;applyingUpdate=false;updateBusyNotified=false;toast(updateText('done'));return;
+  }
+  reloadForUpdate(pendingUpdate.version);
+ });
+ navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'})
+  .then(registration=>{
+   watchUpdateRegistration(registration);
+   checkForAppUpdate(true);
+   setInterval(()=>checkForAppUpdate(false),15*60*1000);
+   document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)return;
+    checkForAppUpdate(false);
+    schedulePendingUpdate();
+   });
+   window.addEventListener('online',()=>setTimeout(()=>checkForAppUpdate(true),800));
+   window.addEventListener('pageshow',event=>{if(event.persisted)setTimeout(()=>checkForAppUpdate(false),400)});
+   window.addEventListener('focus',()=>checkForAppUpdate(false));
+  })
+  .catch(()=>{/* Online l'app continua a funzionare anche senza service worker. */});
+}
+window.__daquipieceUpdateTest={uiBusy:updateUiBusy,offerWorker:offerUpdateWorker,check:checkForAppUpdate,schedule:schedulePendingUpdate,state:()=>({pending:pendingUpdate&&pendingUpdate.key,applying:applyingUpdate,reloaded:updateReloaded,lastUpdateCheck})};
+initAutoUpdate();
 applyLang();renderExtras();loadFx();loadCatalog();
 </script></body></html>

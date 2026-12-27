@@ -1,4 +1,228 @@
-const CACHE='daquipiece-2026.12.27.10';const CORE=['./','./index.html','./manifest.webmanifest','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./cardmochi-snapshot.json'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);const cacheable=u.origin===location.origin||u.hostname.endsWith('optcgapi.com')||u.hostname==='www.ecb.europa.eu'||u.hostname==='valuuttakurssi.fi'||e.request.destination==='image';if(!cacheable)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok||r.type==='opaque'){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return r}).catch(()=>caches.match(e.request)))});
+/* DaQuiPiece — service worker (PWA)
+ *
+ * Aggiornamento come DaQuiDex:
+ * - a ogni rilascio cambiano SW_VERSION, VERSION/meta in index.html e nome
+ *   della cache shell;
+ * - il nuovo worker si installa in attesa, senza interrompere chi usa l'app;
+ * - la pagina lo rileva (updatefound/waiting), mostra un avviso discreto e
+ *   invia SKIP_WAITING appena l'interfaccia è libera;
+ * - in attivazione le vecchie cache DaQuiPiece vengono eliminate e
+ *   clients.claim() passa il controllo alla nuova versione;
+ * - la pagina ricarica una sola volta. localStorage (collezione, desideri,
+ *   impostazioni) non è mai toccato: niente reinstallazione dalla Home.
+ *
+ * Cache:
+ * - shell versionata per apertura immediata/offline;
+ * - runtime separata e conservata tra versioni per immagini e dati pubblici;
+ * - navigazioni cache-first con rivalidazione in background;
+ * - snapshot CardMochi e API pubbliche network-first con fallback offline;
+ * - solo GET; nessun dato personale viene intercettato o salvato.
+ */
+'use strict';
+
+const SW_VERSION = '2026.12.27.11';
+const CACHE_NAME = 'daquipiece-shell-' + SW_VERSION;
+const RUNTIME_CACHE = 'daquipiece-runtime-v1';
+const INDEX_URL = new URL('./index.html', self.registration.scope).href;
+const SNAPSHOT_URL = new URL('./cardmochi-snapshot.json', self.registration.scope).href;
+const SHELL_ASSETS = [
+  './manifest.webmanifest',
+  './apple-touch-icon.png',
+  './icon-192.png',
+  './icon-512.png'
+];
+const SHELL_URLS = new Set(
+  ['./index.html', './cardmochi-snapshot.json', ...SHELL_ASSETS]
+    .map((path) => new URL(path, self.registration.scope).href)
+);
+let runtimePuts = 0;
+
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    /* L'index è indispensabile: se non si scarica, l'installazione fallisce
+     * e verrà riprovata, invece di attivare una shell incompleta. */
+    await cache.add(new Request('./index.html', { cache: 'reload' }));
+    await Promise.allSettled(
+      ['./cardmochi-snapshot.json', ...SHELL_ASSETS]
+        .map((path) => cache.add(new Request(path, { cache: 'reload' })))
+    );
+    /* Niente skipWaiting forzato: la pagina decide il momento sicuro e
+     * invia SKIP_WAITING. Al primo installo il worker si attiva comunque. */
+  })());
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((names) => Promise.all(
+        names
+          .filter((name) =>
+            name.startsWith('daquipiece-') &&
+            name !== CACHE_NAME &&
+            name !== RUNTIME_CACHE)
+          .map((name) => caches.delete(name))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('message', (event) => {
+  if (!event.data) return;
+  if (event.data.type === 'SKIP_WAITING') self.skipWaiting();
+  if (event.data.type === 'GET_VERSION' && event.ports && event.ports[0]) {
+    event.ports[0].postMessage({ type: 'VERSION', version: SW_VERSION });
+  }
+});
+
+function offlineFallback() {
+  return new Response(
+    '<!doctype html><html lang="it"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>DaQuiPiece — Offline</title></head>' +
+    '<body style="margin:0;background:#05070d;color:#f7f7fa;' +
+    'font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;' +
+    'display:grid;place-items:center;min-height:100dvh;text-align:center;padding:24px">' +
+    '<main><div style="font-size:44px">🏴‍☠️</div>' +
+    '<h1 style="font-size:22px">Sei offline</h1>' +
+    '<p style="color:#aeb4c4;line-height:1.55">DaQuiPiece non è ancora stata ' +
+    'salvata su questo dispositivo. Riconnettiti e aprila una volta: poi ' +
+    'l’app e i dati salvati si apriranno anche offline.</p></main></body></html>',
+    { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+  );
+}
+
+/* Apertura immediata dalla shell + rivalidazione in background. La nuova
+ * versione vera arriva dal worker in attesa e dalla ricarica controllata. */
+async function handleNavigation(request, event) {
+  const cache = await caches.open(CACHE_NAME);
+  const cached = await cache.match(INDEX_URL, { ignoreSearch: true });
+  const network = fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' })
+    .then(async (response) => {
+      if (response && response.ok) await cache.put(INDEX_URL, response.clone());
+      return response;
+    })
+    .catch(() => null);
+  if (cached) {
+    event.waitUntil(network);
+    return cached;
+  }
+  const response = await network;
+  return response && response.ok ? response : offlineFallback();
+}
+
+/* Manifest e icone: risposta immediata, aggiornamento dietro le quinte. */
+async function handleShellAsset(request, event) {
+  const cache = await caches.open(CACHE_NAME);
+  const keyUrl = new URL(request.url);
+  keyUrl.search = '';
+  const key = keyUrl.href;
+  const cached = await cache.match(key);
+  const network = fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' })
+    .then(async (response) => {
+      if (response && response.ok) await cache.put(key, response.clone());
+      return response;
+    })
+    .catch(() => null);
+  if (cached) {
+    event.waitUntil(network);
+    return cached;
+  }
+  return (await network) || Response.error();
+}
+
+/* Snapshot prezzi: rete prima per non mostrare dati vecchi, cache offline. */
+async function handleSnapshot(request) {
+  const cache = await caches.open(CACHE_NAME);
+  try {
+    const response = await fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' });
+    if (response && response.ok) await cache.put(SNAPSHOT_URL, response.clone());
+    return response;
+  } catch (error) {
+    return (await cache.match(SNAPSHOT_URL)) || Response.error();
+  }
+}
+
+async function trimRuntimeCache(cache, maxEntries) {
+  const keys = await cache.keys();
+  if (keys.length <= maxEntries) return;
+  await Promise.all(keys.slice(0, keys.length - maxEntries).map((key) => cache.delete(key)));
+}
+
+/* Immagini pubbliche: cache-first, con limite anti-crescita. */
+async function handlePublicImage(request, event) {
+  const cache = await caches.open(RUNTIME_CACHE);
+  const cached = await cache.match(request);
+  if (cached) return cached;
+  const response = await fetch(request);
+  if (response && (response.ok || response.type === 'opaque')) {
+    const shouldTrim = (++runtimePuts % 20 === 0);
+    event.waitUntil(
+      cache.put(request, response.clone())
+        .then(() => shouldTrim ? trimRuntimeCache(cache, 240) : null)
+        .catch(() => {})
+    );
+  }
+  return response;
+}
+
+/* API pubbliche catalogo/cambio: rete prima, copia solo come fallback. */
+async function handlePublicApi(request, event) {
+  const cache = await caches.open(RUNTIME_CACHE);
+  try {
+    const response = await fetch(request);
+    if (response && response.ok) {
+      const shouldTrim = (++runtimePuts % 20 === 0);
+      event.waitUntil(
+        cache.put(request, response.clone())
+          .then(() => shouldTrim ? trimRuntimeCache(cache, 240) : null)
+          .catch(() => {})
+      );
+    }
+    return response;
+  } catch (error) {
+    return (await cache.match(request)) || Response.error();
+  }
+}
+
+const PUBLIC_API_HOSTS = new Set([
+  'optcgapi.com',
+  'www.ecb.europa.eu',
+  'valuuttakurssi.fi'
+]);
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  let url;
+  try {
+    url = new URL(request.url);
+  } catch (error) {
+    return;
+  }
+
+  if (url.origin !== self.location.origin) {
+    if (request.destination === 'image') {
+      event.respondWith(handlePublicImage(request, event));
+    } else if (PUBLIC_API_HOSTS.has(url.hostname) || url.hostname.endsWith('.optcgapi.com')) {
+      event.respondWith(handlePublicApi(request, event));
+    }
+    return;
+  }
+
+  if (request.mode === 'navigate') {
+    const scopePath = new URL(self.registration.scope).pathname;
+    if (url.pathname === scopePath || url.pathname === scopePath + 'index.html') {
+      event.respondWith(handleNavigation(request, event));
+    }
+    return;
+  }
+
+  const cleanUrl = url.origin + url.pathname;
+  if (cleanUrl === SNAPSHOT_URL) {
+    event.respondWith(handleSnapshot(request));
+  } else if (SHELL_URLS.has(cleanUrl) && cleanUrl !== INDEX_URL) {
+    event.respondWith(handleShellAsset(request, event));
+  }
+});
