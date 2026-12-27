@@ -20,7 +20,7 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.27.18';
+const SW_VERSION = '2026.12.27.19';
 const CACHE_NAME = 'daquipiece-shell-' + SW_VERSION;
 const RUNTIME_CACHE = 'daquipiece-runtime-v1';
 const INDEX_URL = new URL('./index.html', self.registration.scope).href;
@@ -29,10 +29,7 @@ const LATEST_REEL_URL = new URL('./latest-reel.json', self.registration.scope).h
 const LATEST_REEL_COVER_URL = new URL('./latest-reel-cover.jpg', self.registration.scope).href;
 const SHELL_ASSETS = [
   './manifest.webmanifest',
-  './apple-touch-icon.png',
   './icon-192.png',
-  './icon-512.png',
-  './latest-reel-cover.jpg',
   './partodaqui-profile.jpg'
 ];
 const SHELL_URLS = new Set(
@@ -46,9 +43,13 @@ self.addEventListener('install', (event) => {
     const cache = await caches.open(CACHE_NAME);
     /* L'index è indispensabile: se non si scarica, l'installazione fallisce
      * e verrà riprovata, invece di attivare una shell incompleta. */
-    await cache.add(new Request('./index.html', { cache: 'reload' }));
+    const indexResponse = await fetch('./index.html', { cache: 'reload', credentials: 'same-origin' });
+    if (!indexResponse.ok) throw new Error('index_fetch_failed');
+    const indexText = await indexResponse.clone().text();
+    if (!indexText.includes('content="' + SW_VERSION + '"')) throw new Error('index_version_mismatch');
+    await cache.put(INDEX_URL, indexResponse);
     await Promise.allSettled(
-      ['./cardmochi-snapshot.json', './latest-reel.json', './latest-reel-cover.jpg', ...SHELL_ASSETS]
+      ['./latest-reel.json', ...SHELL_ASSETS]
         .map((path) => cache.add(new Request(path, { cache: 'reload' })))
     );
     /* Niente skipWaiting forzato: la pagina decide il momento sicuro e
@@ -67,6 +68,7 @@ self.addEventListener('activate', (event) => {
             name !== RUNTIME_CACHE)
           .map((name) => caches.delete(name))
       ))
+      .then(async () => { const runtime = await caches.open(RUNTIME_CACHE); await trimRuntimeCache(runtime, 240); })
       .then(() => self.clients.claim())
   );
 });
@@ -125,10 +127,12 @@ async function handleShellAsset(request, event) {
   return response;
 }
 
-/* Snapshot prezzi: rete prima per non mostrare dati vecchi, cache offline. */
+/* Snapshot prezzi: stale-while-revalidate con rivalidazione max ogni 6 ore. */
 async function handleSnapshot(request, event) {
-  const cache = await caches.open(CACHE_NAME);
+  const cache = await caches.open(RUNTIME_CACHE);
   const cached = await cache.match(SNAPSHOT_URL);
+  const cachedAt = cached ? Date.parse(cached.headers.get('date') || '') : NaN;
+  if (cached && Number.isFinite(cachedAt) && Date.now() - cachedAt < 6 * 3600 * 1000) return cached;
   const network = fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' })
     .then(async (response) => {
       if (response && response.ok) await cache.put(SNAPSHOT_URL, response.clone());
@@ -144,16 +148,16 @@ async function handleSnapshot(request, event) {
 
 /* Ultimo Reel: rete prima, così JSON/copertina aggiornati dal cron
  * arrivano senza reinstallare l'app; cache solo come fallback offline. */
-async function handleLatestReel(request, keyUrl) {
+async function handleLatestReel(request, keyUrl, event) {
   const cache = await caches.open(CACHE_NAME);
-  try {
-    const response = await fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' });
-    if (response && response.ok) {
-      await cache.put(keyUrl, response.clone()).catch(() => {});
+  const cached = await cache.match(keyUrl);
+  const network = fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' })
+    .then(async (response) => {
+      if (response && response.ok) await cache.put(keyUrl, response.clone()).catch(() => {});
       return response;
-    }
-  } catch (error) {}
-  return (await cache.match(keyUrl)) || Response.error();
+    }).catch(() => null);
+  if (cached) { if (event) event.waitUntil(network); return cached; }
+  return (await network) || Response.error();
 }
 
 async function trimRuntimeCache(cache, maxEntries) {
@@ -169,10 +173,10 @@ async function handlePublicImage(request, event) {
   if (cached) return cached;
   const response = await fetch(request);
   if (response && (response.ok || response.type === 'opaque')) {
-    const shouldTrim = (++runtimePuts % 50 === 0);
+    const shouldTrim = (++runtimePuts % 10 === 0);
     event.waitUntil(
       cache.put(request, response.clone())
-        .then(() => shouldTrim ? trimRuntimeCache(cache, 360) : null)
+        .then(() => shouldTrim ? trimRuntimeCache(cache, 240) : null)
         .catch(() => {})
     );
   }
@@ -185,13 +189,14 @@ async function handlePublicApi(request, event) {
   try {
     const response = await fetch(request);
     if (response && response.ok) {
-      const shouldTrim = (++runtimePuts % 50 === 0);
+      const shouldTrim = (++runtimePuts % 10 === 0);
       event.waitUntil(
         cache.put(request, response.clone())
-          .then(() => shouldTrim ? trimRuntimeCache(cache, 360) : null)
+          .then(() => shouldTrim ? trimRuntimeCache(cache, 240) : null)
           .catch(() => {})
       );
     }
+    if (!response.ok) return (await cache.match(request)) || response;
     return response;
   } catch (error) {
     return (await cache.match(request)) || Response.error();
@@ -234,7 +239,7 @@ self.addEventListener('fetch', (event) => {
 
   const cleanUrl = url.origin + url.pathname;
   if (cleanUrl === LATEST_REEL_URL || cleanUrl === LATEST_REEL_COVER_URL) {
-    event.respondWith(handleLatestReel(request, cleanUrl));
+    event.respondWith(handleLatestReel(request, cleanUrl, event));
   } else if (cleanUrl === SNAPSHOT_URL) {
     event.respondWith(handleSnapshot(request, event));
   } else if (SHELL_URLS.has(cleanUrl) && cleanUrl !== INDEX_URL) {
