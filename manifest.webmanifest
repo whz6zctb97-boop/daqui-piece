@@ -1,5 +1,5 @@
 {
-  "background_color": "#062f4f",
+  "background_color": "#05070d",
   "description": "Collezione One Piece Card Game gratuita e indipendente",
   "display": "standalone",
   "icons": [
@@ -13,7 +13,7 @@
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
       "src": "apple-touch-icon.png",
@@ -26,7 +26,7 @@
   "scope": ".",
   "short_name": "DaQuiPiece",
   "start_url": ".",
-  "theme_color": "#062f4f",
+  "theme_color": "#05070d",
   "id": ".",
   "lang": "it",
   "categories": [
