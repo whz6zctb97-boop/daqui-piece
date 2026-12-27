@@ -20,7 +20,7 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.27.19';
+const SW_VERSION = '2026.12.27.20';
 const CACHE_NAME = 'daquipiece-shell-' + SW_VERSION;
 const RUNTIME_CACHE = 'daquipiece-runtime-v1';
 const INDEX_URL = new URL('./index.html', self.registration.scope).href;
