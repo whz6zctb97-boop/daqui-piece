@@ -14,13 +14,13 @@
  * Cache:
  * - shell versionata per apertura immediata/offline;
  * - runtime separata e conservata tra versioni per immagini e dati pubblici;
- * - navigazioni cache-first con rivalidazione in background;
- * - snapshot CardMochi e API pubbliche network-first con fallback offline;
+ * - navigazioni e shell cache-first, aggiornate dal nuovo service worker;
+ * - snapshot CardMochi stale-while-revalidate e API pubbliche network-first con fallback offline;
  * - solo GET; nessun dato personale viene intercettato o salvato.
  */
 'use strict';
 
-const SW_VERSION = '2026.12.27.13';
+const SW_VERSION = '2026.12.27.14';
 const CACHE_NAME = 'daquipiece-shell-' + SW_VERSION;
 const RUNTIME_CACHE = 'daquipiece-runtime-v1';
 const INDEX_URL = new URL('./index.html', self.registration.scope).href;
@@ -97,18 +97,15 @@ function offlineFallback() {
 async function handleNavigation(request, event) {
   const cache = await caches.open(CACHE_NAME);
   const cached = await cache.match(INDEX_URL, { ignoreSearch: true });
-  const network = fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' })
-    .then(async (response) => {
-      if (response && response.ok) await cache.put(INDEX_URL, response.clone());
+  if (cached) return cached;
+  try {
+    const response = await fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' });
+    if (response && response.ok) {
+      event.waitUntil(cache.put(INDEX_URL, response.clone()).catch(() => {}));
       return response;
-    })
-    .catch(() => null);
-  if (cached) {
-    event.waitUntil(network);
-    return cached;
-  }
-  const response = await network;
-  return response && response.ok ? response : offlineFallback();
+    }
+  } catch (error) {}
+  return offlineFallback();
 }
 
 /* Manifest e icone: risposta immediata, aggiornamento dietro le quinte. */
@@ -118,9 +115,19 @@ async function handleShellAsset(request, event) {
   keyUrl.search = '';
   const key = keyUrl.href;
   const cached = await cache.match(key);
+  if (cached) return cached;
+  const response = await fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' });
+  if (response && response.ok) event.waitUntil(cache.put(key, response.clone()).catch(() => {}));
+  return response;
+}
+
+/* Snapshot prezzi: rete prima per non mostrare dati vecchi, cache offline. */
+async function handleSnapshot(request, event) {
+  const cache = await caches.open(CACHE_NAME);
+  const cached = await cache.match(SNAPSHOT_URL);
   const network = fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' })
     .then(async (response) => {
-      if (response && response.ok) await cache.put(key, response.clone());
+      if (response && response.ok) await cache.put(SNAPSHOT_URL, response.clone());
       return response;
     })
     .catch(() => null);
@@ -129,18 +136,6 @@ async function handleShellAsset(request, event) {
     return cached;
   }
   return (await network) || Response.error();
-}
-
-/* Snapshot prezzi: rete prima per non mostrare dati vecchi, cache offline. */
-async function handleSnapshot(request) {
-  const cache = await caches.open(CACHE_NAME);
-  try {
-    const response = await fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' });
-    if (response && response.ok) await cache.put(SNAPSHOT_URL, response.clone());
-    return response;
-  } catch (error) {
-    return (await cache.match(SNAPSHOT_URL)) || Response.error();
-  }
 }
 
 async function trimRuntimeCache(cache, maxEntries) {
@@ -156,10 +151,10 @@ async function handlePublicImage(request, event) {
   if (cached) return cached;
   const response = await fetch(request);
   if (response && (response.ok || response.type === 'opaque')) {
-    const shouldTrim = (++runtimePuts % 20 === 0);
+    const shouldTrim = (++runtimePuts % 50 === 0);
     event.waitUntil(
       cache.put(request, response.clone())
-        .then(() => shouldTrim ? trimRuntimeCache(cache, 240) : null)
+        .then(() => shouldTrim ? trimRuntimeCache(cache, 360) : null)
         .catch(() => {})
     );
   }
@@ -172,10 +167,10 @@ async function handlePublicApi(request, event) {
   try {
     const response = await fetch(request);
     if (response && response.ok) {
-      const shouldTrim = (++runtimePuts % 20 === 0);
+      const shouldTrim = (++runtimePuts % 50 === 0);
       event.waitUntil(
         cache.put(request, response.clone())
-          .then(() => shouldTrim ? trimRuntimeCache(cache, 240) : null)
+          .then(() => shouldTrim ? trimRuntimeCache(cache, 360) : null)
           .catch(() => {})
       );
     }
@@ -221,7 +216,7 @@ self.addEventListener('fetch', (event) => {
 
   const cleanUrl = url.origin + url.pathname;
   if (cleanUrl === SNAPSHOT_URL) {
-    event.respondWith(handleSnapshot(request));
+    event.respondWith(handleSnapshot(request, event));
   } else if (SHELL_URLS.has(cleanUrl) && cleanUrl !== INDEX_URL) {
     event.respondWith(handleShellAsset(request, event));
   }
