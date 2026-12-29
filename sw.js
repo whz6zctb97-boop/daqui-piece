@@ -20,9 +20,8 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.28.21';
+const SW_VERSION = '2026.12.29.22';
 const CACHE_NAME = 'daquipiece-shell-' + SW_VERSION;
-const RUNTIME_CACHE = 'daquipiece-runtime-v1';
 const IMAGE_CACHE = 'daquipiece-images-v1';
 const API_CACHE = 'daquipiece-api-v1';
 const DATA_CACHE = 'daquipiece-data-v1';
@@ -56,8 +55,20 @@ self.addEventListener('install', (event) => {
     if (!indexText.includes('content="' + SW_VERSION + '"')) throw new Error('index_version_mismatch');
     await cache.put(INDEX_URL, indexResponse);
     await Promise.allSettled(
-      ['./latest-reel.json', './latest-reel-cover.jpg', './curated-data.json', ...SHELL_ASSETS]
-        .map((path) => cache.add(new Request(path, { cache: 'reload' })))
+      SHELL_ASSETS.map((path) => cache.add(new Request(path, { cache: 'reload' })))
+    );
+    /* Dati aggiornabili: vanno nella cache dati, la stessa che networkFirst
+     * consulta offline (prima finivano nella shell e offline non si
+     * ritrovavano). Lo snapshot CardMochi resta pigro: 2 MB solo per JA. */
+    const dataCache = await caches.open(DATA_CACHE);
+    await Promise.allSettled(
+      ['./latest-reel.json', './latest-reel-cover.jpg', './curated-data.json']
+        .map(async (path) => {
+          const response = await fetch(path, { cache: 'reload', credentials: 'same-origin' });
+          if (response && response.ok) {
+            await dataCache.put(new URL(path, self.registration.scope).href, response);
+          }
+        })
     );
     /* Niente skipWaiting forzato: la pagina decide il momento sicuro e
      * invia SKIP_WAITING. Al primo installo il worker si attiva comunque. */
@@ -120,7 +131,7 @@ async function handleNavigation(request, event) {
   return offlineFallback();
 }
 
-/* Manifest e icone: risposta immediata, aggiornamento dietro le quinte. */
+/* Manifest e icone: cache-first nella shell versionata; si aggiornano con la nuova versione. */
 async function handleShellAsset(request, event) {
   const cache = await caches.open(CACHE_NAME);
   const keyUrl = new URL(request.url);
@@ -139,17 +150,27 @@ async function handleShellAsset(request, event) {
 async function networkFirst(request, keyUrl, event, timeoutMs = 3500) {
   const cache = await caches.open(DATA_CACHE);
   const cached = await cache.match(keyUrl);
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), timeoutMs);
+  const network = (async () => {
+    const response = await fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' });
+    if (response && response.ok) await cache.put(keyUrl, response.clone()).catch(() => {});
+    return response;
+  })();
+  if (!cached) {
+    try { return await network; } catch (error) { return Response.error(); }
+  }
+  /* Con una copia in cache non si aspetta oltre il timeout su rete lenta:
+   * si risponde con la copia e il download continua dietro le quinte,
+   * aggiornando la cache per la prossima apertura (prima l'abort lo
+   * uccideva e su rete lenta la cache non si aggiornava mai). */
+  event.waitUntil(network.catch(() => {}));
+  let timer;
+  const slow = new Promise((resolve) => { timer = setTimeout(() => resolve(null), timeoutMs); });
   try {
-    const response = await fetch(request.url, { cache: 'no-cache', credentials: 'same-origin', signal: ctl.signal });
-    if (response && response.ok) {
-      event.waitUntil(cache.put(keyUrl, response.clone()).catch(() => {}));
-      return response;
-    }
-    return cached || response;
+    const response = await Promise.race([network, slow]);
+    if (response && response.ok) return response;
+    return cached;
   } catch (error) {
-    return cached || Response.error();
+    return cached;
   } finally { clearTimeout(timer); }
 }
 async function handleSnapshot(request, event) { return networkFirst(request, SNAPSHOT_URL, event, 5000); }
@@ -161,11 +182,14 @@ async function trimRuntimeCache(cache, maxEntries) {
   await Promise.all(keys.slice(0, keys.length - maxEntries).map((key) => cache.delete(key)));
 }
 
-/* Immagini pubbliche: cache-first, con limite anti-crescita. */
+/* Immagini pubbliche (artwork carte): cache-first senza rivalidazione a
+ * ogni vista — prima ogni immagine in cache generava comunque una fetch,
+ * vanificando la cache. L'artwork a un URL non cambia; il limite di 300
+ * voci fa ruotare le più vecchie. */
 async function handlePublicImage(request, event) {
   const cache = await caches.open(IMAGE_CACHE);
   const cached = await cache.match(request);
-  if (cached) { event.waitUntil(fetch(request).then(async r=>{if(r&&r.ok)await cache.put(request,r.clone())}).catch(()=>{})); return cached; }
+  if (cached) return cached;
   const response = await fetch(request);
   if (response && response.ok) {
     const shouldTrim = (++runtimePuts % 10 === 0);
