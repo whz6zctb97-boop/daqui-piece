@@ -20,7 +20,7 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.31.32';
+const SW_VERSION = '2026.12.31.33';
 const CACHE_NAME = 'daquipiece-shell-' + SW_VERSION;
 const IMAGE_CACHE = 'daquipiece-images-v1';
 const API_CACHE = 'daquipiece-api-v1';
@@ -107,10 +107,17 @@ function offlineFallback() {
     'font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;' +
     'display:grid;place-items:center;min-height:100dvh;text-align:center;padding:24px">' +
     '<main><div style="font-size:44px">🏴‍☠️</div>' +
-    '<h1 style="font-size:22px">Sei offline</h1>' +
+    '<h1 style="font-size:22px">Sei offline · You are offline</h1>' +
     '<p style="color:#aeb4c4;line-height:1.55">DaQuiPiece non è ancora stata ' +
     'salvata su questo dispositivo. Riconnettiti e aprila una volta: poi ' +
-    'l’app e i dati salvati si apriranno anche offline.</p></main></body></html>',
+    'l’app e i dati salvati si apriranno anche offline.</p>' +
+    '<p style="color:#aeb4c4;line-height:1.55">DaQuiPiece has not been saved ' +
+    'on this device yet. Reconnect and open it once: then the app and your ' +
+    'saved data will also open offline.</p>' +
+    '<p style="color:#aeb4c4;line-height:1.55">DaQuiPieceはまだこの端末に保存されていません。' +
+    '接続して一度開くと、次回からオフラインでも開けます。</p>' +
+    '<p style="color:#aeb4c4;line-height:1.55">DaQuiPiece 尚未保存在此设备上。' +
+    '请联网打开一次，之后离线也能打开。</p></main></body></html>',
     { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
   );
 }
