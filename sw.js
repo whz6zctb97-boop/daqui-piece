@@ -20,7 +20,7 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.31.25';
+const SW_VERSION = '2026.12.31.26';
 const CACHE_NAME = 'daquipiece-shell-' + SW_VERSION;
 const IMAGE_CACHE = 'daquipiece-images-v1';
 const API_CACHE = 'daquipiece-api-v1';
