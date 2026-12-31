@@ -1,4 +1,4 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://optcgapi.com https://szvzmbsdpzylmwilvnky.supabase.co https://www.ecb.europa.eu https://valuuttakurssi.fi https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' data:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'self'"><meta name="theme-color" content="#05070d"><meta name="daquipiece-version" content="2026.12.31.30"><meta name="description" content="DaQuiPiece: collezione One Piece Card Game gratuita, indipendente e non ufficiale." id="metaDescription"><title>DaQuiPiece — La tua ciurma, carta dopo carta</title><link rel="preconnect" href="https://szvzmbsdpzylmwilvnky.supabase.co" crossorigin><link rel="preconnect" href="https://optcgapi.com" crossorigin><link rel="preconnect" href="https://www.onepiece-cardgame.com" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DaQuiPiece"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://nominatim.openstreetmap.org https://photon.komoot.io https://overpass-api.de https://lz4.overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://optcgapi.com https://szvzmbsdpzylmwilvnky.supabase.co https://www.ecb.europa.eu https://valuuttakurssi.fi https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' data:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'self'"><meta name="theme-color" content="#05070d"><meta name="daquipiece-version" content="2026.12.31.31"><meta name="description" content="DaQuiPiece: collezione One Piece Card Game gratuita, indipendente e non ufficiale." id="metaDescription"><title>DaQuiPiece — La tua ciurma, carta dopo carta</title><link rel="preconnect" href="https://szvzmbsdpzylmwilvnky.supabase.co" crossorigin><link rel="preconnect" href="https://optcgapi.com" crossorigin><link rel="preconnect" href="https://www.onepiece-cardgame.com" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DaQuiPiece"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
 :root{--bg:#05070d;--bg2:#090d18;--panel:#111522;--panel2:#171c2b;--line:#ffffff1c;--text:#f7f7fa;--muted:#aeb4c4;--gold:#f4c542;--straw:#ffd76a;--red:#e63b32;--sea:#0b5f86;--sea2:#12365f;--ok:#35c759}
 *{box-sizing:border-box}html{scroll-behavior:auto;background:var(--bg);max-width:100%;overflow-x:clip}body{margin:0;max-width:100%;overflow-x:clip;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(720px 460px at 88% -80px,#173b6d66,transparent 65%),radial-gradient(560px 380px at -10% 22%,#5a171766,transparent 62%),linear-gradient(180deg,#070a13,#05070d 42%,#030408);color:var(--text);min-height:100vh;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit}button{cursor:pointer}.wrap{width:100%;max-width:760px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 16px 112px}
@@ -171,6 +171,30 @@ button.mini-stat{font:inherit;color:inherit}
 .field-wrap label{font-size:11px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
 .field-wrap input,.field-wrap select{width:100%;min-width:0}
 @media(max-width:380px){.sealed-toolbar{grid-template-columns:minmax(0,1fr)}}
+
+/* --- Negozi One Piece (OpenStreetMap, come DaQuiDex) --- */
+.shop-form{display:grid;gap:10px;margin:14px 0}.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.shop-field{min-width:0}.shop-field label{display:block;font-size:11px;font-weight:850;letter-spacing:1.1px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.shop-input,.shop-select{width:100%;min-width:0;min-height:50px;border-radius:14px;border:1px solid #ffffff20;background:#171c2b;color:inherit;padding:0 13px;font-size:16px;box-sizing:border-box}
+.shop-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shop-btn{min-height:52px;border-radius:15px;border:1px solid #f4c54255;background:rgba(244,197,66,.1);color:var(--straw);font-weight:900;cursor:pointer;padding:10px;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-width:0;overflow-wrap:anywhere}
+.shop-btn.primary{background:linear-gradient(135deg,#ffe083,#f4b83f);color:#171106;border-color:transparent}.shop-btn:disabled{opacity:.55;cursor:wait}
+#shops-cancel-btn{grid-column:1/-1}
+.shop-disclaimer{margin:14px 0;padding:14px 16px;border:1px solid rgba(244,197,66,.4);border-radius:17px;background:radial-gradient(300px 130px at 100% 0%,rgba(244,197,66,.15),transparent 60%),linear-gradient(160deg,#2b2413,#141926 68%);line-height:1.55;color:#f0e8d2;overflow-wrap:anywhere}
+.shop-disclaimer strong{color:var(--straw)}
+.shop-places{display:grid;gap:8px;margin:12px 0}.shop-place{min-height:48px;text-align:left;padding:11px 14px;border-radius:14px;border:1px solid #ffffff20;background:#171c2b;color:inherit;cursor:pointer;line-height:1.4;overflow-wrap:anywhere;min-width:0}
+.shop-filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.shop-filters button{min-height:44px;padding:9px 14px;border-radius:999px;border:1px solid #ffffff20;background:#171c2b;color:inherit;font-weight:800;cursor:pointer;max-width:100%}
+.shop-filters button.active{background:linear-gradient(135deg,#ffe083,#f4b83f);color:#171106;border-color:transparent}
+.shop-list{display:grid;gap:11px;min-width:0}.shop-card{border:1px solid var(--line);border-radius:19px;padding:15px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.018));min-width:0}
+.shop-kind{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.04em;padding:4px 9px;border-radius:999px;background:rgba(244,197,66,.18);color:var(--straw);margin-bottom:9px;overflow-wrap:anywhere}
+.shop-kind.potential{background:#ffffff14;color:var(--muted)}
+.shop-head{display:flex;gap:10px;align-items:flex-start;min-width:0}.shop-name{font-weight:900;font-size:17px;line-height:1.3;overflow-wrap:anywhere;min-width:0}.shop-dist{margin-left:auto;flex:none;color:var(--gold);font-weight:900;white-space:nowrap;text-align:right}.shop-dist small{color:var(--muted);font-weight:700}
+.shop-meta{color:#c3c9d8;font-size:13.5px;line-height:1.55;margin-top:6px;overflow-wrap:anywhere}.shop-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.shop-tag{font-size:10.5px;font-weight:900;padding:3px 8px;border-radius:999px;background:#ffffff14;color:#d8dde6}.shop-tag.hot{background:rgba(244,197,66,.18);color:var(--straw)}
+.shop-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.shop-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:12px;border:1px solid #f4c54255;background:rgba(244,197,66,.08);color:var(--straw);font-weight:850;text-decoration:none;overflow-wrap:anywhere;min-width:0}
+.shop-note{color:var(--muted);font-size:12.5px;line-height:1.6;border-top:1px solid #ffffff14;padding-top:12px;margin-top:16px;overflow-wrap:anywhere}
+.shop-missing{margin-top:14px;padding:15px;border:1px solid var(--line);border-radius:17px;background:#141926;line-height:1.55;overflow-wrap:anywhere}.shop-missing p{color:var(--muted)}
+.shop-more{width:100%}
+@media(max-width:560px){.shop-grid,.shop-actions{grid-template-columns:minmax(0,1fr)}}
 </style></head><body><div class="wrap">
 <header><div class="brand"><img class="logo" src="icon-192.png" alt="Logo DaQuiPiece"><div><h1>DaQui<span>Piece</span></h1><div class="kicker">PARTO DA QUI · COLLEZIONE</div></div><div class="head-actions"><button class="icon-btn" data-goto="profile" aria-label="Profilo"><img src="icon-192.png" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover"></button></div></div></header>
 <main>
@@ -190,7 +214,7 @@ button.mini-stat{font:inherit;color:inherit}
   <button class="action" data-goto="sealed"><span class="ico">▣</span><b id="homeSealedTitle">Prodotti sigillati</b><small id="homeSealedSub">Booster box, deck e sealed</small></button>
   <button class="action" data-goto="profile" data-target="gradedPanel"><span class="ico">◆</span><b id="homeGradedTitle">Carte gradate</b><small id="homeGradedSub">Slab, voti e certificati</small></button>
   <button class="action" data-goto="profile" data-target="statsPanel"><span class="ico">◈</span><b id="homeStatsTitle">Statistiche avanzate</b><small id="homeStatsSub">Valori e completamento</small></button>
-  <button class="action" data-goto="profile" data-target="shopsPanel"><span class="ico">⌂</span><b id="homeShopsTitle">Negozi One Piece</b><small id="homeShopsSub">I tuoi negozi salvati</small></button>
+  <button class="action" data-goto="shops"><span class="ico">⌂</span><b id="homeShopsTitle">Negozi One Piece</b><small id="homeShopsSub">Cerca negozi vicino a te</small></button>
   <button class="action" data-goto="profile" data-target="fairsPanel"><span class="ico">⚑</span><b id="homeFairsTitle">Fiere in Italia</b><small id="homeFairsSub">Date ed eventi salvati</small></button>
  </div>
  <div class="section-label" id="homeSummaryLabel">Il tuo riepilogo</div>
@@ -236,6 +260,15 @@ button.mini-stat{font:inherit;color:inherit}
 <p class="sub wide" id="sealedPhotoNote">La foto viene ridimensionata e resta sul tuo dispositivo: occupa spazio locale e non viene sincronizzata con l'account.</p>
 <button class="btn red wide" id="sealedAdd">Salva prodotto</button><button class="btn ghost wide" id="sealedCancel">Annulla</button></div></div>
 <div class="panel" id="sealedListPanel"><h2 id="sealedListTitle">I tuoi prodotti sigillati</h2><div id="sealedList" class="list" style="margin-top:12px"></div><p class="sub" id="sealedDataNote" style="margin-top:12px"></p></div></section>
+<section id="view-shops" class="view"><div class="row"><button class="btn ghost" data-goto="home" style="width:auto" id="shopsBackBtn">← Indietro</button></div><div class="page-head"><h2 id="shopsHeadTitle">📍 Negozi One Piece</h2><p id="shopsHeadSub">Cerca in tutto il mondo negozi con carte, oggettistica, figure e altri prodotti One Piece, entro 50 km dal luogo inserito o dalla tua posizione. Puoi anche cercare un negozio specifico per nome.</p></div>
+<div class="panel"><div class="shop-disclaimer" id="shopsNote"></div>
+<form class="shop-form" id="shops-form"><div class="shop-grid"><div class="shop-field"><label for="shops-city" id="shopsCityLabel">Città</label><input class="shop-input" id="shops-city" type="text" placeholder="Es. Brescia, Tokyo, London…" autocomplete="address-level2"></div><div class="shop-field"><label for="shops-postcode" id="shopsPostcodeLabel">CAP / Codice postale</label><input class="shop-input" id="shops-postcode" type="text" placeholder="Es. 25121" autocomplete="postal-code"></div><div class="shop-field"><label for="shops-name" id="shopsNameLabel">Nome negozio specifico (facoltativo)</label><input class="shop-input" id="shops-name" type="text" placeholder="Es. Mana Flask, Forbidden Planet…" autocomplete="off"></div><div class="shop-field"><label for="shops-country" id="shopsCountryLabel">Paese (facoltativo)</label><input class="shop-input" id="shops-country" type="text" placeholder="Es. Italia, Japan, United States" autocomplete="country-name"></div></div>
+<div class="shop-field"><label for="shops-radius" id="shopsRadiusLabel">Raggio di ricerca</label><select class="shop-select" id="shops-radius"><option value="3">3 km</option><option value="5">5 km</option><option value="10">10 km</option><option value="20">20 km</option><option value="30">30 km</option><option value="50" selected>50 km (completo)</option></select></div>
+<div class="shop-actions"><button class="shop-btn primary" type="submit" id="shops-search-btn">🔎 Cerca negozi</button><button class="shop-btn" type="button" id="shops-locate-btn">📍 Usa la mia posizione</button><button class="shop-btn" type="button" id="shops-cancel-btn" hidden>✕ Annulla ricerca</button></div>
+<p class="shop-note" id="shopsPrivacy" style="border:0;margin:0;padding:0"></p></form>
+<div class="shop-places" id="shops-places" aria-live="polite"></div><div class="status" id="shops-status" aria-live="polite">Scrivi una città o un CAP e tocca “Cerca negozi”.</div>
+<div class="shop-filters" id="shops-filters" hidden><button type="button" data-shop-filter="all" class="active">Tutti</button><button type="button" data-shop-filter="onepiece">One Piece / carte</button><button type="button" data-shop-filter="comics">Fumetterie</button><button type="button" data-shop-filter="games">Giochi</button><button type="button" data-shop-filter="toys">Giocattoli</button><button type="button" data-shop-filter="media">Elettronica / media</button><button type="button" data-shop-filter="news">Edicole / cartolerie</button></div>
+<div class="shop-list" id="shops-list"></div><div id="shops-missing" aria-live="polite"></div><p class="shop-note" id="shopsSourceNote"></p></div></section>
 <section id="view-wishlist" class="view"><div class="page-head"><h2 id="wishHeadTitle">Lista desideri</h2><p id="wishHeadSub">Tieni da parte le carte che vuoi cercare o acquistare.</p></div><div class="panel"><h2 id="wishlistTitle">Lista dei desideri</h2><p class="sub" id="wishlistText">Le carte che vuoi trovare prima di salpare per la prossima fiera.</p><div class="price-attribution" data-price-attribution></div><div id="wishlist" class="grid"></div></div></section>
 <section id="view-profile" class="view"><div class="page-head"><h2 id="profileHeadTitle">Profilo</h2><p id="profileHeadSub">Il tuo profilo personale e le informazioni sul progetto.</p></div>
  <div class="panel"><div class="section-label" style="margin-top:0;color:var(--gold)">⚓ DaQuiPiece account</div><h2 id="accountTitle">Il tuo account DaQuiPiece</h2><p class="sub" id="accountSub">Registrati con la tua email, verificala e ritrova la tua collezione privata su ogni dispositivo.</p><div id="accountBox"></div><div class="lang-grid"><label for="langSel" id="uiLangLabel" class="field-label">Lingua app</label><select id="langSel"><option value="it">Italiano · EUR</option><option value="en">English · USD</option><option value="ja">日本語 · JPY</option><option value="zh">简体中文 · EUR</option></select><label for="cardLangSel" id="cardLangLabel" class="field-label">Lingua carte</label><select id="cardLangSel"><option value="en">English · EUR + USD</option><option value="ja">日本語 · EUR + JPY</option></select><span class="pill" id="currencyNote"></span></div><button class="btn light" id="tutorialBtn" style="margin-top:14px">▶ Rivedi il tutorial</button></div>
@@ -246,7 +279,7 @@ button.mini-stat{font:inherit;color:inherit}
 <div class="panel" id="sealedPanel"><h2 id="sealedTitle">Prodotti sigillati</h2><p class="sub" id="sealedText">Booster box, starter deck e prodotti sealed. Il valore manuale non viene mai sovrascritto.</p><p class="sub" id="sealedProfileCount"></p><button class="btn red wide" data-goto="sealed" id="sealedOpenBtn">Apri i prodotti sigillati</button></div>
 <div class="panel" id="gradedPanel"><h2 id="gradedTitle">Carte gradate</h2><p class="sub" id="gradedText">Registra società, voto, certificato e valore manuale delle tue slab.</p><div class="formgrid2">
 <input id="gradedName" class="wide" placeholder="Carta e codice"><input id="gradedSet" placeholder="Set, es. OP05"><select id="gradedLang"><option value="en">English EN</option><option value="ja">日本語 JA</option></select><input id="gradedQty" type="number" min="1" value="1"><input id="gradedValue" type="number" min="0" step="0.01" placeholder="Valore unitario"><input id="gradedCompany" placeholder="PSA / BGS / CGC"><input id="gradedScore" placeholder="Voto"><input id="gradedCert" placeholder="Numero certificato"><select id="gradedCondition"><option value="slab">Slab integra</option><option value="scratched">Slab graffiata</option><option value="damaged">Slab danneggiata</option></select><label class="btn light" for="gradedPhoto" id="gradedPhotoLabel">Foto locale (opzionale)</label><input class="sr" id="gradedPhoto" type="file" accept="image/*"><button class="btn red wide" id="gradedAdd">Aggiungi gradata</button><button class="btn ghost wide" id="gradedCancel" hidden>Annulla modifica</button></div><div id="gradedList" class="list" style="margin-top:12px"></div></div>
-<div class="panel" id="shopsPanel"><h2 id="shopsTitle">Negozi One Piece</h2><p class="sub" id="shopsText">Salva i negozi che conosci e verifichi tu. DaQuiPiece non inventa disponibilità o prezzi.</p><div class="formgrid2"><input id="shopName" placeholder="Nome negozio"><input id="shopCity" placeholder="Città"><input id="shopUrl" class="wide" placeholder="Link o indirizzo"><input id="shopNote" class="wide" placeholder="Nota"><button class="btn red wide" id="shopAdd">Salva negozio</button></div><h3 id="curatedShopsTitle">Negozi verificati</h3><div id="curatedShops" class="list"></div><h3 id="myShopsTitle">I tuoi negozi</h3><div id="shopsList" class="list" style="margin-top:12px"></div></div>
+<div class="panel" id="shopsPanel"><h2 id="shopsTitle">Negozi One Piece</h2><p class="sub" id="shopsText">Salva i negozi che conosci e verifichi tu. DaQuiPiece non inventa disponibilità o prezzi.</p><div class="row"><button class="btn gold" data-goto="shops" id="shopsProfileBtn">📍 Cerca negozi vicino a te</button></div><div class="formgrid2"><input id="shopName" placeholder="Nome negozio"><input id="shopCity" placeholder="Città"><input id="shopUrl" class="wide" placeholder="Link o indirizzo"><input id="shopNote" class="wide" placeholder="Nota"><button class="btn red wide" id="shopAdd">Salva negozio</button></div><h3 id="curatedShopsTitle">Negozi verificati</h3><div id="curatedShops" class="list"></div><h3 id="myShopsTitle">I tuoi negozi</h3><div id="shopsList" class="list" style="margin-top:12px"></div></div>
 <div class="panel" id="fairsPanel"><h2 id="fairsTitle">Fiere in Italia</h2><p class="sub" id="fairsText">Salva fiere ed eventi verificati. Controlla sempre data e luogo sulla pagina ufficiale.</p><div class="formgrid2"><input id="fairName" placeholder="Nome fiera"><input id="fairCity" placeholder="Città"><input id="fairDate" type="date"><input id="fairUrl" placeholder="Link ufficiale"><button class="btn red wide" id="fairAdd">Salva fiera</button></div><h3 id="curatedFairsTitle">Fiere 2027 in Italia</h3><div id="curatedFairs" class="list"></div><h3 id="myFairsTitle">Le tue fiere</h3><div id="fairsList" class="list" style="margin-top:12px"></div></div>
 <div class="panel"><h2 id="goalsTitle">Obiettivi ciurma</h2><div id="goals" class="list"></div></div>
 
@@ -254,7 +287,7 @@ button.mini-stat{font:inherit;color:inherit}
 <div class="panel" id="supportPanel"><h2 id="supportTitle">Supporta DaQuiPiece</h2><p class="sub" id="supportText"></p><div class="row"><a class="btn gold" id="supportBtn" href="https://www.paypal.me/eminski93" target="_blank" rel="noopener noreferrer">Supporto volontario</a></div></div>
  <div class="panel"><h2 id="profileTitle">Profilo e rotta</h2><p class="sub" id="profileText">Versione in preparazione per il lancio del <b>17 gennaio 2027</b>. Account gratuito con verifica email e sincronizzazione privata separata da DaQuiDex.</p><div class="notice" id="unofficialNotice">DaQuiPiece è un progetto indipendente e gratuito. Non è affiliato né approvato da Bandai, Shueisha, Toei Animation o Eiichiro Oda. Nomi e immagini delle carte appartengono ai rispettivi proprietari e sono mostrati solo per identificare le carte della propria collezione.</div><h3 id="sourcesTitle">Fonti</h3><p class="sub" id="sourcesText">Catalogo inglese, immagini e prezzo sorgente USD: OPTCG API, fonte comunitaria gratuita senza chiave. Edizione giapponese modellata per codice/variante con immagine ufficiale giapponese quando disponibile; nomi/varianti/prezzi JA arrivano da uno snapshot locale generato lato Muse quando disponibile: <a href="https://cardmochi.com" target="_blank" rel="noopener">Prices from CardMochi</a>. Testi di gioco JA non sono forniti da CardMochi. Per controllare una carta giapponese usa la <a href="https://onepiece-cardgame.com/cardlist/" target="_blank" rel="noopener">card list ufficiale giapponese Bandai</a> e la <a href="https://onepiece-cardgame.com/pdf/don-cardlist.pdf" target="_blank" rel="noopener">lista ufficiale DON!!</a>. Conversioni EUR/USD/JPY con tassi di riferimento BCE.</p><div class="row"><button class="btn gold" id="privacyBtn">Privacy e termini</button><button class="btn light" id="refreshBtn">Aggiorna catalogo</button><button class="btn ghost" id="clearBtn">Cancella dati locali</button></div></div>
 </section>
-</main><footer id="appFooter">DaQuiPiece 2026.12.31.30 · <a href="https://cardmochi.com" target="_blank" rel="noopener">Prices from CardMochi</a> · Dati locali separati: <code>daquipiece_*</code></footer></div>
+</main><footer id="appFooter">DaQuiPiece 2026.12.31.31 · <a href="https://cardmochi.com" target="_blank" rel="noopener">Prices from CardMochi</a> · Dati locali separati: <code>daquipiece_*</code></footer></div>
 <nav aria-label="Sezioni"><button data-view="home" class="active" aria-current="page"><span aria-hidden="true">⌂</span>Home</button><button data-view="cards"><span aria-hidden="true">▤</span>Carte</button><button data-view="search"><span aria-hidden="true">⌕</span>Cerca</button><button data-view="album"><span aria-hidden="true">▦</span>Album</button><button data-view="wishlist"><span aria-hidden="true">★</span>Desideri</button><button data-view="profile"><span aria-hidden="true">♙</span>Profilo</button></nav>
 
 <dialog id="onboardingDialog" aria-labelledby="onboardTitle">
@@ -291,7 +324,7 @@ button.mini-stat{font:inherit;color:inherit}
 
 <script>
 'use strict';
-const VERSION='2026.12.31.30',API='https://optcgapi.com/api';
+const VERSION='2026.12.31.31',API='https://optcgapi.com/api';
 const SET_CODES=[...Array.from({length:13},(_,i)=>'OP-'+String(i+1).padStart(2,'0')),'OP14-EB04','OP15-EB04','OP-16','OP-17','OP-18','EB-01','EB-02','EB-03','EB-04','EB-05','PRB-01','PRB-02'];
 const DECK_CODES=Array.from({length:38},(_,i)=>'ST-'+String(i+1).padStart(2,'0'));const SNAPSHOT_DATE='2026-12-27',JA_MISSING_SETS=['ST-19','ST-20','ST-21','ST-22','ST-23','ST-24','ST-25','ST-26','ST-27','ST-28','ST-29','ST-30','ST-31','ST-32','ST-33','ST-34','ST-35','ST-36','ST-37','ST-38'];
 const DP_CONDITIONS=['Mint','Near Mint','Excellent','Good','Light Played','Played','Poor'];
@@ -489,8 +522,8 @@ function openSetPage(set){flushCatalogInit();if(currentView!=='setpage'){setPage
 
 function renderStats(){let owned=0,unique=0;for(const x of Object.values(collection)){owned+=x.qty;if(x.qty>0)unique++}const info=collectionValueInfo();$('statCards').textContent=catalog.length?catalog.length.toLocaleString(locale()):'—';$('statOwned').textContent=owned;$('statUnique').textContent=unique;$('statValue').textContent=formatMoney(info.value,primaryCurrency());$('statValue').title=info.missing?ut().valueMissing(info.missing):'';renderPriceAttributions()}
 function markDirty(...views){views.forEach(v=>dirtyViews.add(v))}
-function renderView(view){if(!dirtyViews.has(view))return;dirtyViews.delete(view);if(view==='home')renderStats();else if(view==='cards'){flushCatalogInit();renderCollection()}else if(view==='search')ensureSearch();else if(view==='album'){flushCatalogInit();renderSets()}else if(view==='wishlist'){flushCatalogInit();renderWishlist()}else if(view==='profile'){renderStats();renderExtras()}else if(view==='news'){renderNews()}else if(view==='products'){renderProducts()}else if(view==='setpage'){flushCatalogInit();renderSetPage()}else if(view==='sealed'){renderSealedPage()}}
-function renderAll(){markDirty('home','cards','search','album','wishlist','profile','news','products','setpage','sealed');renderView(currentView)}
+function renderView(view){if(!dirtyViews.has(view))return;dirtyViews.delete(view);if(view==='home')renderStats();else if(view==='cards'){flushCatalogInit();renderCollection()}else if(view==='search')ensureSearch();else if(view==='album'){flushCatalogInit();renderSets()}else if(view==='wishlist'){flushCatalogInit();renderWishlist()}else if(view==='profile'){renderStats();renderExtras()}else if(view==='news'){renderNews()}else if(view==='products'){renderProducts()}else if(view==='setpage'){flushCatalogInit();renderSetPage()}else if(view==='sealed'){renderSealedPage()}else if(view==='shops'){if(window.__dpShopsLang)window.__dpShopsLang()}}
+function renderAll(){markDirty('home','cards','search','album','wishlist','profile','news','products','setpage','sealed','shops');renderView(currentView)}
 
 const I18N={
 it:{tag:'La tua ciurma, carta dopo carta. Carte solo in inglese e giapponese; collezione e desideri separati da DaQuiDex.',ui:'Lingua app',cards:'Lingua carte',home:'🏠 Home',collection:'📒 Collezione',scan:'📷 Scan',wish:'❤️ Desideri',more:'🧭 Altro',profile:'👤 Profilo',catalog:'Salpa nel catalogo',sets:'Set e completamento',setsText:'Conta le stampe uniche possedute nell’edizione selezionata. Inglese e giapponese restano separate.',collectionTitle:'La mia collezione',wishlistTitle:'Lista dei desideri',wishlistText:'Le carte che vuoi trovare prima di salpare per la prossima fiera.',scanTitle:'Scan da foto',profileTitle:'Profilo e rotta',statCards:'stampe nel catalogo',statOwned:'carte possedute',statUnique:'stampe uniche',statValue:'valore prudente stimato'},
@@ -499,10 +532,10 @@ ja:{tag:'カードごとに進む、あなたのクルー。カードは英語�
 zh:{tag:'一张卡接着一张卡，组建你的船员。卡牌仅限英文版和日文版；收藏与愿望清单和DaQuiDex分开保存。',ui:'应用语言',cards:'卡牌语言',home:'🏠 首页',collection:'📒 收藏',scan:'📷 扫描',wish:'❤️ 愿望清单',more:'🧭 更多',profile:'👤 个人资料',catalog:'浏览卡牌目录',sets:'系列与完成度',setsText:'统计所选版本中拥有的不同印刷版本。英文版与日文版分开计算。',collectionTitle:'我的收藏',wishlistTitle:'愿望清单',wishlistText:'下一次展会前想找到的卡牌。',scanTitle:'照片扫描',profileTitle:'个人资料与航线',statCards:'目录印刷数',statOwned:'拥有卡牌',statUnique:'不同印刷版本',statValue:'保守估值'}};
 
 const EXTRA_I18N={
-it:{sealed:'Prodotti sigillati',sealedSub:'Booster box, deck e sealed',sealedText:'Booster box, starter deck e prodotti sealed. Il valore manuale non viene mai sovrascritto.',graded:'Carte gradate',gradedSub:'Slab, voti e certificati',gradedText:'Registra società, voto, certificato e valore manuale delle tue slab.',stats:'Statistiche avanzate',statsSub:'Valori e completamento',statsText:'Valori prudenti delle carte e valori manuali di sigillati e gradate, convertiti nella valuta principale.',releases:'Uscite One Piece',shops:'Negozi One Piece',shopsSub:'I tuoi negozi salvati',shopsText:'Salva i negozi che conosci e verifichi tu. DaQuiPiece non inventa disponibilità o prezzi.',fairs:'Fiere in Italia',fairsSub:'Date ed eventi salvati',fairsText:'Salva fiere ed eventi verificati. Controlla sempre data e luogo sulla pagina ufficiale.',qty:'Quantità',value:'Valore',unit:'unitario',total:'totale',edit:'Modifica',del:'Elimina',addSealed:'Aggiungi sigillato',addGraded:'Aggiungi gradata',saveEdit:'Salva modifica',cancel:'Annulla modifica',photo:'Foto locale (opzionale)',emptySealed:'Nessun prodotto sigillato registrato.',emptyGraded:'Nessuna carta gradata registrata.',emptyShops:'Nessun negozio salvato.',emptyFairs:'Nessuna fiera salvata.',needName:'Scrivi il nome',added:'Aggiunto',updated:'Modifica salvata',confirmDel:'Eliminare questo elemento?',cardsVal:'Valore carte',sealedVal:'Valore sigillati',gradedVal:'Valore gradate',grand:'Valore complessivo',completion:'Completamento catalogo',wish:'Desideri',pieces:'pezzi',shopName:'Nome negozio',city:'Città',linkAddress:'Link o indirizzo',note:'Nota',saveShop:'Salva negozio',fairName:'Nome fiera',officialLink:'Link ufficiale',saveFair:'Salva fiera',product:'Prodotto, es. OP-09 Booster Box',set:'Set',cardCode:'Carta e codice',company:'Società',score:'Voto',cert:'Numero certificato',conditions:{sealed:'Sigillo integro',minor:'Segni lievi',damaged:'Danneggiato',opened:'Aperto',slab:'Slab integra',scratched:'Slab graffiata'}},
-en:{sealed:'Sealed products',sealedSub:'Booster boxes, decks and sealed',sealedText:'Booster boxes, starter decks and sealed products. Your manual value is never overwritten.',graded:'Graded cards',gradedSub:'Slabs, grades and certificates',gradedText:'Record company, grade, certificate and manual value for your slabs.',stats:'Advanced statistics',statsSub:'Values and completion',statsText:'Prudent card values plus manual sealed and graded values, converted to your main currency.',releases:'One Piece releases',shops:'One Piece shops',shopsSub:'Your saved shops',shopsText:'Save shops you know and verify yourself. DaQuiPiece does not invent stock or prices.',fairs:'Fairs in Italy',fairsSub:'Saved dates and events',fairsText:'Save verified fairs and events. Always check date and venue on the official page.',qty:'Quantity',value:'Value',unit:'each',total:'total',edit:'Edit',del:'Delete',addSealed:'Add sealed item',addGraded:'Add graded card',saveEdit:'Save changes',cancel:'Cancel editing',photo:'Local photo (optional)',emptySealed:'No sealed products recorded.',emptyGraded:'No graded cards recorded.',emptyShops:'No saved shops.',emptyFairs:'No saved fairs.',needName:'Enter a name',added:'Added',updated:'Changes saved',confirmDel:'Delete this item?',cardsVal:'Card value',sealedVal:'Sealed value',gradedVal:'Graded value',grand:'Total value',completion:'Catalogue completion',wish:'Wishlist',pieces:'items',shopName:'Shop name',city:'City',linkAddress:'Link or address',note:'Note',saveShop:'Save shop',fairName:'Fair name',officialLink:'Official link',saveFair:'Save fair',product:'Product, e.g. OP-09 Booster Box',set:'Set',cardCode:'Card and code',company:'Company',score:'Grade',cert:'Certificate number',conditions:{sealed:'Seal intact',minor:'Light wear',damaged:'Damaged',opened:'Opened',slab:'Slab intact',scratched:'Slab scratched'}},
-ja:{sealed:'未開封商品',sealedSub:'ブースターボックス・デッキ',sealedText:'ブースターボックス、スターターデッキ、未開封商品。手入力の価値は上書きされません。',graded:'鑑定カード',gradedSub:'スラブ・グレード・証明書',gradedText:'鑑定会社、グレード、証明書番号、手入力の価値を記録します。',stats:'詳細統計',statsSub:'価値とコンプリート',statsText:'カードの慎重な価値と未開封・鑑定品の手入力価値を主な通貨に換算します。',releases:'One Piece発売情報',shops:'One Pieceショップ',shopsSub:'保存したショップ',shopsText:'自分で確認したショップを保存してください。在庫や価格は作りません。',fairs:'イタリアのイベント',fairsSub:'保存した日程とイベント',fairsText:'確認済みのイベントを保存してください。日付と会場は公式ページで確認してください。',qty:'数量',value:'価値',unit:'1点',total:'合計',edit:'編集',del:'削除',addSealed:'未開封商品を追加',addGraded:'鑑定カードを追加',saveEdit:'変更を保存',cancel:'編集をキャンセル',photo:'ローカル写真（任意）',emptySealed:'未開封商品はまだありません。',emptyGraded:'鑑定カードはまだありません。',emptyShops:'保存したショップはありません。',emptyFairs:'保存したイベントはありません。',needName:'名前を入力してください',added:'追加しました',updated:'変更を保存しました',confirmDel:'この項目を削除しますか？',cardsVal:'カード価値',sealedVal:'未開封価値',gradedVal:'鑑定価値',grand:'総価値',completion:'カタログ達成率',wish:'ほしいもの',pieces:'点',shopName:'ショップ名',city:'都市',linkAddress:'リンクまたは住所',note:'メモ',saveShop:'ショップを保存',fairName:'イベント名',officialLink:'公式リンク',saveFair:'イベントを保存',product:'商品（例 OP-09 Booster Box）',set:'セット',cardCode:'カードとコード',company:'鑑定会社',score:'グレード',cert:'証明書番号',conditions:{sealed:'封印良好',minor:'軽い傷',damaged:'破損',opened:'開封済み',slab:'スラブ良好',scratched:'スラブに傷'}},
-zh:{sealed:'未拆封产品',sealedSub:'补充包盒、卡组与未拆封',sealedText:'补充包盒、起始卡组和未拆封产品。手动价值不会被覆盖。',graded:'评级卡',gradedSub:'卡砖、分数与证书',gradedText:'记录评级公司、分数、证书编号和手动价值。',stats:'高级统计',statsSub:'价值与完成度',statsText:'卡牌谨慎价值以及未拆封和评级卡的手动价值，换算为主要货币。',releases:'One Piece 新品',shops:'One Piece 商店',shopsSub:'你保存的商店',shopsText:'保存你了解并亲自核实的商店。DaQuiPiece不会编造库存或价格。',fairs:'意大利展会',fairsSub:'保存的日期与活动',fairsText:'保存已核实的展会和活动。请始终在官方页面确认日期和地点。',qty:'数量',value:'价值',unit:'单件',total:'总计',edit:'编辑',del:'删除',addSealed:'添加未拆封产品',addGraded:'添加评级卡',saveEdit:'保存修改',cancel:'取消编辑',photo:'本地照片（可选）',emptySealed:'尚未记录未拆封产品。',emptyGraded:'尚未记录评级卡。',emptyShops:'尚未保存商店。',emptyFairs:'尚未保存展会。',needName:'请输入名称',added:'已添加',updated:'修改已保存',confirmDel:'删除此项目？',cardsVal:'卡牌价值',sealedVal:'未拆封价值',gradedVal:'评级价值',grand:'总价值',completion:'目录完成度',wish:'愿望清单',pieces:'件',shopName:'商店名称',city:'城市',linkAddress:'链接或地址',note:'备注',saveShop:'保存商店',fairName:'展会名称',officialLink:'官方链接',saveFair:'保存展会',product:'产品，例如 OP-09 Booster Box',set:'系列',cardCode:'卡牌与编号',company:'评级公司',score:'分数',cert:'证书编号',conditions:{sealed:'封条完好',minor:'轻微痕迹',damaged:'损坏',opened:'已拆封',slab:'卡砖完好',scratched:'卡砖有划痕'}}};
+it:{sealed:'Prodotti sigillati',sealedSub:'Booster box, deck e sealed',sealedText:'Booster box, starter deck e prodotti sealed. Il valore manuale non viene mai sovrascritto.',graded:'Carte gradate',gradedSub:'Slab, voti e certificati',gradedText:'Registra società, voto, certificato e valore manuale delle tue slab.',stats:'Statistiche avanzate',statsSub:'Valori e completamento',statsText:'Valori prudenti delle carte e valori manuali di sigillati e gradate, convertiti nella valuta principale.',releases:'Uscite One Piece',shops:'Negozi One Piece',shopsSub:'Cerca negozi vicino a te',shopsText:'Salva i negozi che conosci e verifichi tu. DaQuiPiece non inventa disponibilità o prezzi.',fairs:'Fiere in Italia',fairsSub:'Date ed eventi salvati',fairsText:'Salva fiere ed eventi verificati. Controlla sempre data e luogo sulla pagina ufficiale.',qty:'Quantità',value:'Valore',unit:'unitario',total:'totale',edit:'Modifica',del:'Elimina',addSealed:'Aggiungi sigillato',addGraded:'Aggiungi gradata',saveEdit:'Salva modifica',cancel:'Annulla modifica',photo:'Foto locale (opzionale)',emptySealed:'Nessun prodotto sigillato registrato.',emptyGraded:'Nessuna carta gradata registrata.',emptyShops:'Nessun negozio salvato.',emptyFairs:'Nessuna fiera salvata.',needName:'Scrivi il nome',added:'Aggiunto',updated:'Modifica salvata',confirmDel:'Eliminare questo elemento?',cardsVal:'Valore carte',sealedVal:'Valore sigillati',gradedVal:'Valore gradate',grand:'Valore complessivo',completion:'Completamento catalogo',wish:'Desideri',pieces:'pezzi',shopName:'Nome negozio',city:'Città',linkAddress:'Link o indirizzo',note:'Nota',saveShop:'Salva negozio',fairName:'Nome fiera',officialLink:'Link ufficiale',saveFair:'Salva fiera',product:'Prodotto, es. OP-09 Booster Box',set:'Set',cardCode:'Carta e codice',company:'Società',score:'Voto',cert:'Numero certificato',conditions:{sealed:'Sigillo integro',minor:'Segni lievi',damaged:'Danneggiato',opened:'Aperto',slab:'Slab integra',scratched:'Slab graffiata'}},
+en:{sealed:'Sealed products',sealedSub:'Booster boxes, decks and sealed',sealedText:'Booster boxes, starter decks and sealed products. Your manual value is never overwritten.',graded:'Graded cards',gradedSub:'Slabs, grades and certificates',gradedText:'Record company, grade, certificate and manual value for your slabs.',stats:'Advanced statistics',statsSub:'Values and completion',statsText:'Prudent card values plus manual sealed and graded values, converted to your main currency.',releases:'One Piece releases',shops:'One Piece shops',shopsSub:'Search shops near you',shopsText:'Save shops you know and verify yourself. DaQuiPiece does not invent stock or prices.',fairs:'Fairs in Italy',fairsSub:'Saved dates and events',fairsText:'Save verified fairs and events. Always check date and venue on the official page.',qty:'Quantity',value:'Value',unit:'each',total:'total',edit:'Edit',del:'Delete',addSealed:'Add sealed item',addGraded:'Add graded card',saveEdit:'Save changes',cancel:'Cancel editing',photo:'Local photo (optional)',emptySealed:'No sealed products recorded.',emptyGraded:'No graded cards recorded.',emptyShops:'No saved shops.',emptyFairs:'No saved fairs.',needName:'Enter a name',added:'Added',updated:'Changes saved',confirmDel:'Delete this item?',cardsVal:'Card value',sealedVal:'Sealed value',gradedVal:'Graded value',grand:'Total value',completion:'Catalogue completion',wish:'Wishlist',pieces:'items',shopName:'Shop name',city:'City',linkAddress:'Link or address',note:'Note',saveShop:'Save shop',fairName:'Fair name',officialLink:'Official link',saveFair:'Save fair',product:'Product, e.g. OP-09 Booster Box',set:'Set',cardCode:'Card and code',company:'Company',score:'Grade',cert:'Certificate number',conditions:{sealed:'Seal intact',minor:'Light wear',damaged:'Damaged',opened:'Opened',slab:'Slab intact',scratched:'Slab scratched'}},
+ja:{sealed:'未開封商品',sealedSub:'ブースターボックス・デッキ',sealedText:'ブースターボックス、スターターデッキ、未開封商品。手入力の価値は上書きされません。',graded:'鑑定カード',gradedSub:'スラブ・グレード・証明書',gradedText:'鑑定会社、グレード、証明書番号、手入力の価値を記録します。',stats:'詳細統計',statsSub:'価値とコンプリート',statsText:'カードの慎重な価値と未開封・鑑定品の手入力価値を主な通貨に換算します。',releases:'One Piece発売情報',shops:'One Pieceショップ',shopsSub:'近くのショップを検索',shopsText:'自分で確認したショップを保存してください。在庫や価格は作りません。',fairs:'イタリアのイベント',fairsSub:'保存した日程とイベント',fairsText:'確認済みのイベントを保存してください。日付と会場は公式ページで確認してください。',qty:'数量',value:'価値',unit:'1点',total:'合計',edit:'編集',del:'削除',addSealed:'未開封商品を追加',addGraded:'鑑定カードを追加',saveEdit:'変更を保存',cancel:'編集をキャンセル',photo:'ローカル写真（任意）',emptySealed:'未開封商品はまだありません。',emptyGraded:'鑑定カードはまだありません。',emptyShops:'保存したショップはありません。',emptyFairs:'保存したイベントはありません。',needName:'名前を入力してください',added:'追加しました',updated:'変更を保存しました',confirmDel:'この項目を削除しますか？',cardsVal:'カード価値',sealedVal:'未開封価値',gradedVal:'鑑定価値',grand:'総価値',completion:'カタログ達成率',wish:'ほしいもの',pieces:'点',shopName:'ショップ名',city:'都市',linkAddress:'リンクまたは住所',note:'メモ',saveShop:'ショップを保存',fairName:'イベント名',officialLink:'公式リンク',saveFair:'イベントを保存',product:'商品（例 OP-09 Booster Box）',set:'セット',cardCode:'カードとコード',company:'鑑定会社',score:'グレード',cert:'証明書番号',conditions:{sealed:'封印良好',minor:'軽い傷',damaged:'破損',opened:'開封済み',slab:'スラブ良好',scratched:'スラブに傷'}},
+zh:{sealed:'未拆封产品',sealedSub:'补充包盒、卡组与未拆封',sealedText:'补充包盒、起始卡组和未拆封产品。手动价值不会被覆盖。',graded:'评级卡',gradedSub:'卡砖、分数与证书',gradedText:'记录评级公司、分数、证书编号和手动价值。',stats:'高级统计',statsSub:'价值与完成度',statsText:'卡牌谨慎价值以及未拆封和评级卡的手动价值，换算为主要货币。',releases:'One Piece 新品',shops:'One Piece 商店',shopsSub:'搜索你附近的商店',shopsText:'保存你了解并亲自核实的商店。DaQuiPiece不会编造库存或价格。',fairs:'意大利展会',fairsSub:'保存的日期与活动',fairsText:'保存已核实的展会和活动。请始终在官方页面确认日期和地点。',qty:'数量',value:'价值',unit:'单件',total:'总计',edit:'编辑',del:'删除',addSealed:'添加未拆封产品',addGraded:'添加评级卡',saveEdit:'保存修改',cancel:'取消编辑',photo:'本地照片（可选）',emptySealed:'尚未记录未拆封产品。',emptyGraded:'尚未记录评级卡。',emptyShops:'尚未保存商店。',emptyFairs:'尚未保存展会。',needName:'请输入名称',added:'已添加',updated:'修改已保存',confirmDel:'删除此项目？',cardsVal:'卡牌价值',sealedVal:'未拆封价值',gradedVal:'评级价值',grand:'总价值',completion:'目录完成度',wish:'愿望清单',pieces:'件',shopName:'商店名称',city:'城市',linkAddress:'链接或地址',note:'备注',saveShop:'保存商店',fairName:'展会名称',officialLink:'官方链接',saveFair:'保存展会',product:'产品，例如 OP-09 Booster Box',set:'系列',cardCode:'卡牌与编号',company:'评级公司',score:'分数',cert:'证书编号',conditions:{sealed:'封条完好',minor:'轻微痕迹',damaged:'损坏',opened:'已拆封',slab:'卡砖完好',scratched:'卡砖有划痕'}}};
 function extraT(){return EXTRA_I18N[lang]||EXTRA_I18N.it}
 function applyExtraLang(){const t=extraT(),set=(id,v)=>{if($(id))$(id).textContent=v},ph=(id,v)=>{if($(id))$(id).placeholder=v};
  [['homeSealedTitle',t.sealed],['homeSealedSub',t.sealedSub],['homeGradedTitle',t.graded],['homeGradedSub',t.gradedSub],['homeStatsTitle',t.stats],['homeStatsSub',t.statsSub],['homeReleasesTitle',t.releases],['homeShopsTitle',t.shops],['homeShopsSub',t.shopsSub],['homeFairsTitle',t.fairs],['homeFairsSub',t.fairsSub],['statsTitle',t.stats],['statsText',t.statsText],['sealedTitle',t.sealed],['sealedText',t.sealedText],['gradedTitle',t.graded],['gradedText',t.gradedText],['shopsTitle',t.shops],['shopsText',t.shopsText],['fairsTitle',t.fairs],['fairsText',t.fairsText],['sealedPhotoLabel',t.photo],['gradedPhotoLabel',t.photo],['gradedCancel',t.cancel],['shopAdd',t.saveShop],['fairAdd',t.saveFair]].forEach(([id,v])=>set(id,v));
@@ -524,7 +557,7 @@ function applyLang(){const t=I18N[lang]||I18N.it;if(typeof updateOnboardingText=
  $('currencyNote').textContent=`${t.ui}: ${lang.toUpperCase()} → ${primaryCurrency()} · ${t.cards}: EN EUR+USD / JA EUR+JPY · ${fxLabel()}`;
  $('collectionPriceNote').textContent=ut().collectionPriceNote(primaryCurrency());
  $('scanText').innerHTML=ut().scanText(cardLang==='ja'?'日本語 (JA)':'English (EN)');if($('scanStatus')&&!$('scanFile')?.files?.length)$('scanStatus').textContent=ut().scanStatusInitial;labelControls();
- applyExtraLang();applyUiLang();if(filtersReady)initFilters();}
+ applyExtraLang();applyUiLang();if(window.__dpShopsLang)window.__dpShopsLang();if(filtersReady)initFilters();}
 function renderExtras(){const t=extraT();
  renderSealedPage();
  $('gradedList').innerHTML=graded.length?graded.map((x,i)=>extraItem(x,i,'graded')).join(''):`<div class="empty">${t.emptyGraded}</div>`;
@@ -1377,15 +1410,15 @@ ja:{storageFull:'端末の保存容量がいっぱいです。バックアップ
 zh:{storageFull:'本地存储已满：请导出备份并释放空间。',fxSource:'欧洲央行',fxNotLoaded:'欧洲央行汇率尚未加载',variantBase:'普通版',variantGeneric:'其他版本',cardFallback:'卡牌',marketPrice:'市场价',inventoryPrice:'库存价',scanStatusInitial:'照片仅在此设备上处理，不会保存在应用中。',unsupportedFr:'法文',unsupportedZh:'简体中文',fieldLabel:'输入框',fairDate:'展会日期',privacyDialog:'隐私与条款',detailDialog:'卡牌详情',sections:'栏目',reelCoverAlt:'@partodaqui.it 最新 Reel 封面',pdqPhotoAlt:'Emanuele 的照片，PARTO DA QUI',scanPreviewAlt:'卡牌照片预览',pageTitle:'DaQuiPiece — 一张一张，组成你的船队',metaDescription:'DaQuiPiece：免费、独立、非官方的 One Piece 卡牌收藏应用。',kicker:'PARTO DA QUI · 收藏',checked:'已核对',catalogPartial:n=>`部分更新（${n} 个来源无法连接）：保留之前的数据`,shopCheckNote:'出发前请核对地址与营业时间。'}};
 const ut=()=>({...(UI_I18N[lang]||UI_I18N.it),...(UI_EXTRA_I18N[lang]||UI_EXTRA_I18N.it)});
 let CURATED_SHOPS=[
-{name:'Mana Flask',city:'Brescia',address:'Via Orzinuovi 48/D, Brescia',source:'https://app.playlocaltcg.com/events/865b8cec-a8be-4202-814d-990a4f6ca486'},
-{name:'Progct01',city:'Manerbio',address:'Via Solferino 3A, Manerbio',source:'https://app.playlocaltcg.com/events/65556942-42f4-446e-b724-0a075f1e7087'},
-{name:'Hunter Games',city:'Montichiari',address:'Via Trieste 68/A, Montichiari',source:'https://app.playlocaltcg.com/events/906e92bd-1816-4074-a588-312f285e947c'},
-{name:'Monkey',city:'Milano',address:'Via Carlo Botta 4, Milano',source:'https://app.playlocaltcg.com/events/99da6f41-0d2f-42d1-8ac6-2a3d8f2d8ab2'},
-{name:'Gom Gom',city:'Milano',address:'Via Tiraboschi 6, Milano',source:'https://maps.apple.com/place?place-id=I3F486E06FA4415F7&address=Via+Gerolamo+Tiraboschi+6%2C+20135+Milan%2C+Italy&coordinate=45.452506%2C9.209027&name=Gom+Gom+Cards+%E2%80%93+Tcg+Shop&_provider=9902'},
-{name:'Cards Realm',city:'Bergamo',address:'Via Sardegna 2B, Bergamo',source:'https://app.playlocaltcg.com/events/d6ec0705-53be-4c79-b7fe-1f8e5a516d6a'},
-{name:'Ronin',city:'Treviglio',address:'Via Sangalli 24, Treviglio',source:'https://app.playlocaltcg.com/events/92b4cb4e-9cd9-463a-b3ef-5a595ae69e11'},
-{name:'Duels Point',city:'Bareggio',address:'Via Verga 12, Bareggio',source:''},
-{name:'Cardverse',city:'',address:'',online:true,source:''}];
+{name:'Mana Flask',city:'Brescia',address:'Via Orzinuovi 48/D, Brescia',source:'https://app.playlocaltcg.com/events/865b8cec-a8be-4202-814d-990a4f6ca486',lat:45.530602,lon:10.189566,verifiedAt:'2026-12-27'},
+{name:'Progct01',city:'Manerbio',address:'Via Solferino 3A, Manerbio',source:'https://app.playlocaltcg.com/events/65556942-42f4-446e-b724-0a075f1e7087',lat:45.353483,lon:10.141242,verifiedAt:'2026-12-27'},
+{name:'Hunter Games',city:'Montichiari',address:'Via Trieste 68/A, Montichiari',source:'https://app.playlocaltcg.com/events/906e92bd-1816-4074-a588-312f285e947c',lat:45.410714,lon:10.395091,verifiedAt:'2026-12-27'},
+{name:'Monkey',city:'Milano',address:'Via Carlo Botta 4, Milano',source:'https://app.playlocaltcg.com/events/99da6f41-0d2f-42d1-8ac6-2a3d8f2d8ab2',lat:45.4539753,lon:9.2049785,verifiedAt:'2026-12-27'},
+{name:'Gom Gom',city:'Milano',address:'Via Tiraboschi 6, Milano',source:'https://maps.apple.com/place?place-id=I3F486E06FA4415F7&address=Via+Gerolamo+Tiraboschi+6%2C+20135+Milan%2C+Italy&coordinate=45.452506%2C9.209027&name=Gom+Gom+Cards+%E2%80%93+Tcg+Shop&_provider=9902',lat:45.452506,lon:9.209027,verifiedAt:'2026-12-27'},
+{name:'Cards Realm',city:'Bergamo',address:'Via Sardegna 2B, Bergamo',source:'https://app.playlocaltcg.com/events/d6ec0705-53be-4c79-b7fe-1f8e5a516d6a',lat:45.6829988,lon:9.6587485,verifiedAt:'2026-12-27'},
+{name:'Ronin',city:'Treviglio',address:'Via Sangalli 24, Treviglio',source:'https://app.playlocaltcg.com/events/92b4cb4e-9cd9-463a-b3ef-5a595ae69e11',lat:45.5203854,lon:9.5947058,verifiedAt:'2026-12-27'},
+{name:'Duels Point',city:'Bareggio',address:'Via Verga 12, Bareggio',source:'',lat:45.4830461,lon:9.0038444,verifiedAt:'2026-12-27'},
+{name:'Cardverse',city:'',address:'',online:true,source:'',verifiedAt:'2026-12-27'}];
 let CURATED_FAIRS=[
 {name:'Nerd Show Bologna',when:'23–24/01/2027',city:'Bologna · BolognaFiere',note:{it:'Annunciato',en:'Announced',ja:'発表済み',zh:'已宣布'},source:'https://www.bolognaweekend.it/articoli/nerd-show-bologna/'},
 {name:'CardFest Milano',when:'19–20/02/2027',city:'Segrate (Milano) · Parco Esposizioni Novegro',source:'https://www.italiancosplay.it/blog/card-fest-2027-milano-roma-napoli'},
@@ -1403,10 +1436,10 @@ let CURATED_RELEASES=[
 {name:'PEB-01 Premium Extra Booster',detail:'EN 23/04/2027 · JA 24/04/2027',official:true,source:'https://pbcards.eu/blogs/guides/japanese-one-piece-release-calendar'},
 {name:'ST-39…ST-44 Starter Decks',detail:'23/04/2027',official:false,source:''}];
 const PRIVACY_I18N={
-it:{title:'Privacy e termini',updated:'Ultimo aggiornamento: 28 dicembre 2026',close:'Chiudi',body:`<p><b>Titolare del trattamento:</b> Emanuele Raffa. <b>Contatto:</b> <a href="mailto:emanueleraffa@icloud.com">emanueleraffa@icloud.com</a>.</p><p>DaQuiPiece è gratuita, indipendente e <b>non ufficiale</b>: non è affiliata né approvata da Bandai, Shueisha, Toei Animation o Eiichiro Oda. Nomi e immagini One Piece appartengono ai rispettivi proprietari.</p><h3>Dati trattati</h3><p>Senza account, collezione, desideri, sigillati, gradate, negozi, fiere e impostazioni restano sul tuo dispositivo (localStorage). Con account trattiamo email, password protetta con hash dal fornitore di autenticazione (non la vediamo), e lo stato della collezione sincronizzato: carte e quantità, desideri, sigillati e gradate (senza foto locali), negozi, fiere, lingua app e lingua carte. Non raccogliamo dati di pagamento e non vendiamo dati personali.</p><h3>Fornitori e luogo</h3><p>Account e sincronizzazione usano Supabase (regione eu-west-1, Irlanda/UE) con Row Level Security: ogni utente accede solo ai propri dati. Catalogo, immagini e prezzi arrivano da fonti terze (OPTCG API, Bandai per le immagini giapponesi, snapshot attribuito «Prices from CardMochi», tassi BCE); aprendo l’app il browser contatta quelle fonti e i loro server possono vedere il tuo indirizzo IP secondo le loro informative.</p><h3>Foto</h3><p>Le foto dello scan sono elaborate solo sul dispositivo e non vengono salvate né inviate. Le foto locali di sigillati e gradate restano sul dispositivo e non vengono sincronizzate.</p><h3>Prezzi</h3><p>Prezzi indicativi e prudenti da fonti terze, con date e attribuzione mostrate nell’app; non sono valutazioni garantite né consulenza finanziaria.</p><h3>I tuoi diritti</h3><p>Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opporti al trattamento scrivendo a emanueleraffa@icloud.com. La cancellazione account in app richiede la funzione server dedicata: finché non è attiva sul backend, la richiesta via email viene gestita manualmente e l’account con i dati cloud viene eliminato. Puoi anche cancellare in ogni momento tutti i dati locali da Profilo → «Cancella dati locali» (non cancella l’account cloud). Hai diritto di reclamo all’autorità di controllo competente.</p><h3>Termini</h3><p>Usa DaQuiPiece per la tua collezione personale. Non inserire password di altri servizi, dati di altre persone senza consenso o contenuti illeciti. Il servizio è fornito «così com’è», gratuito e senza garanzia di continuità; fai un backup con «Esporta backup». Base giuridica: esecuzione del servizio richiesto per account/sync e legittimo interesse per sicurezza e funzionamento. Conserviamo i dati account finché l’account esiste o finché ne chiedi la cancellazione; i dati locali restano sul dispositivo finché non li elimini. Allo scan il browser può contattare CDN del motore OCR (jsDelivr/unpkg) senza inviare la foto; i tassi possono arrivare da ECB o dal fallback dichiarato; link esterni (Instagram, Google Maps, PayPal) applicano le proprie informative e l’eventuale supporto volontario avviene su PayPal, fuori dall’app. Legge applicabile: Italia, fatti salvi i diritti inderogabili del consumatore.</p>`},
-en:{title:'Privacy & terms',updated:'Last updated: 28 December 2026',close:'Close',body:`<p><b>Data controller:</b> Emanuele Raffa. <b>Contact:</b> <a href="mailto:emanueleraffa@icloud.com">emanueleraffa@icloud.com</a>.</p><p>DaQuiPiece is free, independent and <b>unofficial</b>: it is not affiliated with or approved by Bandai, Shueisha, Toei Animation or Eiichiro Oda. One Piece names and images belong to their owners.</p><h3>Data processed</h3><p>Without an account, your collection, wishlist, sealed and graded items, shops, fairs and settings stay on your device (localStorage). With an account we process your email, your password hashed by the authentication provider (we never see it), and the synced collection state: cards and quantities, wishlist, sealed and graded items (without local photos), shops, fairs, app language and card language. We collect no payment data and never sell personal data.</p><h3>Providers and location</h3><p>Accounts and sync use Supabase (eu-west-1 region, Ireland/EU) with Row Level Security: each user can only access their own data. Catalogue, images and prices come from third-party sources (OPTCG API, Bandai for Japanese images, the attributed “Prices from CardMochi” snapshot, ECB rates); when you open the app your browser contacts those sources and their servers may see your IP address under their own policies.</p><h3>Photos</h3><p>Scan photos are processed only on your device and are never saved or sent. Local sealed/graded photos stay on your device and are not synced.</p><h3>Prices</h3><p>Indicative, prudent third-party prices, with dates and attribution shown in the app; they are not guaranteed valuations or financial advice.</p><h3>Your rights</h3><p>You may request access, rectification, erasure, restriction, portability and object to processing by writing to emanueleraffa@icloud.com. In-app account deletion requires the dedicated server function: until it is active on the backend, email requests are handled manually and the account with its cloud data is deleted. You can also delete all local data at any time from Profile → “Delete local data” (this does not delete the cloud account). You may lodge a complaint with the competent supervisory authority.</p><h3>Terms</h3><p>Use DaQuiPiece for your personal collection. Do not enter passwords for other services, other people’s data without consent, or unlawful content. The service is provided “as is”, free of charge and without continuity guarantees; keep a backup with “Export backup”. Legal basis: performance of the requested account/sync service and legitimate interest in security and operation. We keep account data until the account exists or you ask for deletion; local data stays on your device until you delete it. During scanning your browser may contact OCR-engine CDNs (jsDelivr/unpkg) without sending the photo; rates may come from the ECB or the stated fallback; external links (Instagram, Google Maps, PayPal) apply their own notices and any voluntary support happens on PayPal, outside the app. Applicable law: Italy, without prejudice to mandatory consumer rights.</p>`},
-ja:{title:'プライバシーと規約',updated:'最終更新：2026年12月28日',close:'閉じる',body:`<p><b>データ管理者：</b>Emanuele Raffa。<b>連絡先：</b><a href="mailto:emanueleraffa@icloud.com">emanueleraffa@icloud.com</a>。</p><p>DaQuiPieceは無料で独立した<b>非公式</b>プロジェクトです。Bandai、Shueisha、Toei Animation、Eiichiro Odaとは提携しておらず、承認もされていません。One Pieceの名前と画像は各所有者に帰属します。</p><h3>処理するデータ</h3><p>アカウントなしでは、コレクション、ほしいもの、未開封・鑑定品、店舗、イベント、設定は端末内（localStorage）に残ります。アカウントがある場合は、メールアドレス、認証プロバイダーがハッシュ化するパスワード（私たちは見ません）、同期されるコレクション状態（カードと枚数、ほしいもの、未開封・鑑定品（ローカル写真なし）、店舗、イベント、アプリ言語、カード言語）を処理します。支払いデータは収集せず、個人データを販売しません。</p><h3>プロバイダーと場所</h3><p>アカウントと同期はSupabase（eu-west-1、アイルランド/EU）を使用し、Row Level Securityにより各ユーザーは自分のデータだけにアクセスできます。カタログ、画像、価格は第三者ソース（OPTCG API、日本語画像はBandai、帰属表示付き「Prices from CardMochi」スナップショット、ECBレート）から来ます。アプリを開くとブラウザがそれらのソースに接続し、各サーバーはそのポリシーに従ってIPアドレスを見る場合があります。</p><h3>写真</h3><p>スキャン写真は端末内でのみ処理され、保存も送信もされません。未開封・鑑定品のローカル写真は端末内に残り、同期されません。</p><h3>価格</h3><p>日付と帰属表示をアプリに示す第三者の目安価格であり、保証された評価や金融アドバイスではありません。</p><h3>あなたの権利</h3><p>emanueleraffa@icloud.com へ書くことで、アクセス、訂正、削除、制限、ポータビリティ、処理への異議を請求できます。アプリ内アカウント削除には専用サーバー機能が必要です。バックエンドで有効になるまでは、メールでの依頼を手動で処理し、アカウントとクラウドデータを削除します。プロフィール→「ローカルデータを削除」からいつでもローカルデータをすべて削除できます（クラウドアカウントは削除されません）。管轄の監督機関へ苦情を申し立てる権利もあります。</p><h3>規約</h3><p>DaQuiPieceは個人のコレクションに使ってください。他のサービスのパスワード、同意のない他人のデータ、違法なコンテンツを入力しないでください。サービスは無料で「現状のまま」提供され、継続性は保証されません。「バックアップを書き出す」でバックアップを保持してください。 法的根拠：アカウント／同期サービスの提供と、セキュリティ・運用に関する正当な利益です。アカウントデータはアカウントが存在する間、または削除依頼まで保持し、ローカルデータは削除するまで端末に残ります。スキャン時、ブラウザは写真を送信せずにOCRエンジンのCDN（jsDelivr/unpkg）へ接続する場合があります。為替はECBまたは明示した代替ソースから取得する場合があります。外部リンク（Instagram、Google Maps、PayPal）には各社の通知が適用され、任意の支援はアプリ外のPayPalで行われます。準拠法はイタリア法とし、強行的な消費者権利を妨げません。</p>`},
-zh:{title:'隐私与条款',updated:'最后更新：2026 年 12 月 28 日',close:'关闭',body:`<p><b>数据控制者：</b>Emanuele Raffa。<b>联系方式：</b><a href="mailto:emanueleraffa@icloud.com">emanueleraffa@icloud.com</a>。</p><p>DaQuiPiece 免费、独立且<b>非官方</b>：与 Bandai、Shueisha、Toei Animation 或 Eiichiro Oda 无关联，也未获其批准。One Piece 名称与图片归其所有者所有。</p><h3>处理的数据</h3><p>没有账户时，收藏、愿望清单、未拆封与评级产品、商店、展会与设置都保存在你的设备上（localStorage）。有账户时，我们处理你的邮箱、由认证提供商哈希的密码（我们看不到），以及同步的收藏状态：卡牌与数量、愿望清单、未拆封与评级产品（不含本地照片）、商店、展会、应用语言与卡牌语言。我们不收集支付数据，也不出售个人数据。</p><h3>提供商与地点</h3><p>账户与同步使用 Supabase（eu-west-1 区域，爱尔兰/欧盟），并启用 Row Level Security：每个用户只能访问自己的数据。目录、图片与价格来自第三方来源（OPTCG API、日文图片来自 Bandai、带署名的 “Prices from CardMochi” 快照、欧洲央行汇率）；打开应用时浏览器会连接这些来源，其服务器可能按各自政策看到你的 IP 地址。</p><h3>照片</h3><p>扫描照片仅在你的设备上处理，绝不保存或发送。未拆封/评级产品的本地照片保存在设备上，不会同步。</p><h3>价格</h3><p>第三方参考性谨慎价格，应用内显示日期与署名；并非保证估值或财务建议。</p><h3>你的权利</h3><p>你可以写信至 emanueleraffa@icloud.com，要求访问、更正、删除、限制、数据可携带，并反对处理。应用内删除账户需要专用服务器功能：在后端启用之前，邮件请求将手动处理，账户及其云端数据会被删除。你也可以随时在个人资料 → “删除本地数据”中删除所有本地数据（不会删除云端账户）。你有权向主管监管机构投诉。</p><h3>条款</h3><p>请将 DaQuiPiece 用于个人收藏。不要输入其他服务的密码、未经同意的他人数据或违法内容。本服务免费按“现状”提供，不保证持续可用；请用“导出备份”保留备份。法律依据：履行所请求的账户/同步服务，以及安全与运行方面的合法利益。账户数据保留至账户存续期间或你提出删除请求为止；本地数据保留在此设备上直至你删除。扫描时浏览器可能连接 OCR 引擎 CDN（jsDelivr/unpkg），但不会发送照片；汇率可能来自欧洲央行或已声明的备用来源；外部链接（Instagram、Google Maps、PayPal）适用其各自的说明，任何自愿支持均在应用外的 PayPal 完成。适用法律为意大利法律，不影响强制性消费者权利。</p>`}};
+it:{title:'Privacy e termini',updated:'Ultimo aggiornamento: 31 dicembre 2026',close:'Chiudi',body:`<p><b>Titolare del trattamento:</b> Emanuele Raffa. <b>Contatto:</b> <a href="mailto:emanueleraffa@icloud.com">emanueleraffa@icloud.com</a>.</p><p>DaQuiPiece è gratuita, indipendente e <b>non ufficiale</b>: non è affiliata né approvata da Bandai, Shueisha, Toei Animation o Eiichiro Oda. Nomi e immagini One Piece appartengono ai rispettivi proprietari.</p><h3>Dati trattati</h3><p>Senza account, collezione, desideri, sigillati, gradate, negozi, fiere e impostazioni restano sul tuo dispositivo (localStorage). Con account trattiamo email, password protetta con hash dal fornitore di autenticazione (non la vediamo), e lo stato della collezione sincronizzato: carte e quantità, desideri, sigillati e gradate (senza foto locali), negozi, fiere, lingua app e lingua carte. Non raccogliamo dati di pagamento e non vendiamo dati personali.</p><h3>Fornitori e luogo</h3><p>Account e sincronizzazione usano Supabase (regione eu-west-1, Irlanda/UE) con Row Level Security: ogni utente accede solo ai propri dati. Catalogo, immagini e prezzi arrivano da fonti terze (OPTCG API, Bandai per le immagini giapponesi, snapshot attribuito «Prices from CardMochi», tassi BCE); aprendo l’app il browser contatta quelle fonti e i loro server possono vedere il tuo indirizzo IP secondo le loro informative.</p><h3>Negozi e posizione</h3><p>La ricerca negozi è facoltativa: la posizione del dispositivo viene chiesta solo se tocchi «Usa la mia posizione», è usata solo per quella ricerca (con precisione ridotta nelle richieste alle mappe) e non viene salvata da DaQuiPiece né sincronizzata con l’account. Città, CAP, nome negozio e coordinate dell’area cercata vengono inviati a OpenStreetMap tramite Nominatim, Overpass e Photon per trovare i negozi; quei servizi possono vedere il tuo indirizzo IP secondo le loro informative. I risultati di una ricerca per città possono restare in cache locale sul dispositivo (fino a 30 giorni) per riaprire la lista più in fretta; la ricerca dalla tua posizione non viene messa in cache. Puoi cancellare la cache con «Cancella dati locali» in Profilo.</p><h3>Foto</h3><p>Le foto dello scan sono elaborate solo sul dispositivo e non vengono salvate né inviate. Le foto locali di sigillati e gradate restano sul dispositivo e non vengono sincronizzate.</p><h3>Prezzi</h3><p>Prezzi indicativi e prudenti da fonti terze, con date e attribuzione mostrate nell’app; non sono valutazioni garantite né consulenza finanziaria.</p><h3>I tuoi diritti</h3><p>Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opporti al trattamento scrivendo a emanueleraffa@icloud.com. La cancellazione account in app richiede la funzione server dedicata: finché non è attiva sul backend, la richiesta via email viene gestita manualmente e l’account con i dati cloud viene eliminato. Puoi anche cancellare in ogni momento tutti i dati locali da Profilo → «Cancella dati locali» (non cancella l’account cloud). Hai diritto di reclamo all’autorità di controllo competente.</p><h3>Termini</h3><p>Usa DaQuiPiece per la tua collezione personale. Non inserire password di altri servizi, dati di altre persone senza consenso o contenuti illeciti. Il servizio è fornito «così com’è», gratuito e senza garanzia di continuità; fai un backup con «Esporta backup». Base giuridica: esecuzione del servizio richiesto per account/sync e legittimo interesse per sicurezza e funzionamento. Conserviamo i dati account finché l’account esiste o finché ne chiedi la cancellazione; i dati locali restano sul dispositivo finché non li elimini. Allo scan il browser può contattare CDN del motore OCR (jsDelivr/unpkg) senza inviare la foto; i tassi possono arrivare da ECB o dal fallback dichiarato; link esterni (Instagram, Google Maps, PayPal) applicano le proprie informative e l’eventuale supporto volontario avviene su PayPal, fuori dall’app. Legge applicabile: Italia, fatti salvi i diritti inderogabili del consumatore.</p>`},
+en:{title:'Privacy & terms',updated:'Last updated: 31 December 2026',close:'Close',body:`<p><b>Data controller:</b> Emanuele Raffa. <b>Contact:</b> <a href="mailto:emanueleraffa@icloud.com">emanueleraffa@icloud.com</a>.</p><p>DaQuiPiece is free, independent and <b>unofficial</b>: it is not affiliated with or approved by Bandai, Shueisha, Toei Animation or Eiichiro Oda. One Piece names and images belong to their owners.</p><h3>Data processed</h3><p>Without an account, your collection, wishlist, sealed and graded items, shops, fairs and settings stay on your device (localStorage). With an account we process your email, your password hashed by the authentication provider (we never see it), and the synced collection state: cards and quantities, wishlist, sealed and graded items (without local photos), shops, fairs, app language and card language. We collect no payment data and never sell personal data.</p><h3>Providers and location</h3><p>Accounts and sync use Supabase (eu-west-1 region, Ireland/EU) with Row Level Security: each user can only access their own data. Catalogue, images and prices come from third-party sources (OPTCG API, Bandai for Japanese images, the attributed “Prices from CardMochi” snapshot, ECB rates); when you open the app your browser contacts those sources and their servers may see your IP address under their own policies.</p><h3>Shops and position</h3><p>Shop search is optional: your device position is requested only if you tap “Use my position”, is used only for that search (with reduced precision in map requests) and is not saved by DaQuiPiece or synced with your account. City, postcode, shop name and the coordinates of the searched area are sent to OpenStreetMap via Nominatim, Overpass and Photon to find shops; those services may see your IP address under their own policies. Results of a city search may stay in local cache on your device (up to 30 days) to reopen the list faster; position searches are not cached. You can clear the cache with “Delete local data” in Profile.</p><h3>Photos</h3><p>Scan photos are processed only on your device and are never saved or sent. Local sealed/graded photos stay on your device and are not synced.</p><h3>Prices</h3><p>Indicative, prudent third-party prices, with dates and attribution shown in the app; they are not guaranteed valuations or financial advice.</p><h3>Your rights</h3><p>You may request access, rectification, erasure, restriction, portability and object to processing by writing to emanueleraffa@icloud.com. In-app account deletion requires the dedicated server function: until it is active on the backend, email requests are handled manually and the account with its cloud data is deleted. You can also delete all local data at any time from Profile → “Delete local data” (this does not delete the cloud account). You may lodge a complaint with the competent supervisory authority.</p><h3>Terms</h3><p>Use DaQuiPiece for your personal collection. Do not enter passwords for other services, other people’s data without consent, or unlawful content. The service is provided “as is”, free of charge and without continuity guarantees; keep a backup with “Export backup”. Legal basis: performance of the requested account/sync service and legitimate interest in security and operation. We keep account data until the account exists or you ask for deletion; local data stays on your device until you delete it. During scanning your browser may contact OCR-engine CDNs (jsDelivr/unpkg) without sending the photo; rates may come from the ECB or the stated fallback; external links (Instagram, Google Maps, PayPal) apply their own notices and any voluntary support happens on PayPal, outside the app. Applicable law: Italy, without prejudice to mandatory consumer rights.</p>`},
+ja:{title:'プライバシーと規約',updated:'最終更新：2026年12月31日',close:'閉じる',body:`<p><b>データ管理者：</b>Emanuele Raffa。<b>連絡先：</b><a href="mailto:emanueleraffa@icloud.com">emanueleraffa@icloud.com</a>。</p><p>DaQuiPieceは無料で独立した<b>非公式</b>プロジェクトです。Bandai、Shueisha、Toei Animation、Eiichiro Odaとは提携しておらず、承認もされていません。One Pieceの名前と画像は各所有者に帰属します。</p><h3>処理するデータ</h3><p>アカウントなしでは、コレクション、ほしいもの、未開封・鑑定品、店舗、イベント、設定は端末内（localStorage）に残ります。アカウントがある場合は、メールアドレス、認証プロバイダーがハッシュ化するパスワード（私たちは見ません）、同期されるコレクション状態（カードと枚数、ほしいもの、未開封・鑑定品（ローカル写真なし）、店舗、イベント、アプリ言語、カード言語）を処理します。支払いデータは収集せず、個人データを販売しません。</p><h3>プロバイダーと場所</h3><p>アカウントと同期はSupabase（eu-west-1、アイルランド/EU）を使用し、Row Level Securityにより各ユーザーは自分のデータだけにアクセスできます。カタログ、画像、価格は第三者ソース（OPTCG API、日本語画像はBandai、帰属表示付き「Prices from CardMochi」スナップショット、ECBレート）から来ます。アプリを開くとブラウザがそれらのソースに接続し、各サーバーはそのポリシーに従ってIPアドレスを見る場合があります。</p><h3>ショップと位置情報</h3><p>ショップ検索は任意です。端末の位置情報は「現在地を使う」をタップした場合のみ要求され、その検索にのみ使われ（地図へのリクエストでは精度を落とします）、DaQuiPieceに保存されたりアカウントと同期されたりしません。都市、郵便番号、ショップ名、検索エリアの座標は、ショップを探すためNominatim、Overpass、Photon経由でOpenStreetMapに送信されます。これらのサービスは各自のポリシーに従いIPアドレスを見る場合があります。都市検索の結果はリストを速く開くため端末のローカルキャッシュに最大30日残る場合があります。現在地検索はキャッシュされません。キャッシュはプロフィールの「ローカルデータを削除」で消せます。</p><h3>写真</h3><p>スキャン写真は端末内でのみ処理され、保存も送信もされません。未開封・鑑定品のローカル写真は端末内に残り、同期されません。</p><h3>価格</h3><p>日付と帰属表示をアプリに示す第三者の目安価格であり、保証された評価や金融アドバイスではありません。</p><h3>あなたの権利</h3><p>emanueleraffa@icloud.com へ書くことで、アクセス、訂正、削除、制限、ポータビリティ、処理への異議を請求できます。アプリ内アカウント削除には専用サーバー機能が必要です。バックエンドで有効になるまでは、メールでの依頼を手動で処理し、アカウントとクラウドデータを削除します。プロフィール→「ローカルデータを削除」からいつでもローカルデータをすべて削除できます（クラウドアカウントは削除されません）。管轄の監督機関へ苦情を申し立てる権利もあります。</p><h3>規約</h3><p>DaQuiPieceは個人のコレクションに使ってください。他のサービスのパスワード、同意のない他人のデータ、違法なコンテンツを入力しないでください。サービスは無料で「現状のまま」提供され、継続性は保証されません。「バックアップを書き出す」でバックアップを保持してください。 法的根拠：アカウント／同期サービスの提供と、セキュリティ・運用に関する正当な利益です。アカウントデータはアカウントが存在する間、または削除依頼まで保持し、ローカルデータは削除するまで端末に残ります。スキャン時、ブラウザは写真を送信せずにOCRエンジンのCDN（jsDelivr/unpkg）へ接続する場合があります。為替はECBまたは明示した代替ソースから取得する場合があります。外部リンク（Instagram、Google Maps、PayPal）には各社の通知が適用され、任意の支援はアプリ外のPayPalで行われます。準拠法はイタリア法とし、強行的な消費者権利を妨げません。</p>`},
+zh:{title:'隐私与条款',updated:'最后更新：2026 年 12 月 31 日',close:'关闭',body:`<p><b>数据控制者：</b>Emanuele Raffa。<b>联系方式：</b><a href="mailto:emanueleraffa@icloud.com">emanueleraffa@icloud.com</a>。</p><p>DaQuiPiece 免费、独立且<b>非官方</b>：与 Bandai、Shueisha、Toei Animation 或 Eiichiro Oda 无关联，也未获其批准。One Piece 名称与图片归其所有者所有。</p><h3>处理的数据</h3><p>没有账户时，收藏、愿望清单、未拆封与评级产品、商店、展会与设置都保存在你的设备上（localStorage）。有账户时，我们处理你的邮箱、由认证提供商哈希的密码（我们看不到），以及同步的收藏状态：卡牌与数量、愿望清单、未拆封与评级产品（不含本地照片）、商店、展会、应用语言与卡牌语言。我们不收集支付数据，也不出售个人数据。</p><h3>提供商与地点</h3><p>账户与同步使用 Supabase（eu-west-1 区域，爱尔兰/欧盟），并启用 Row Level Security：每个用户只能访问自己的数据。目录、图片与价格来自第三方来源（OPTCG API、日文图片来自 Bandai、带署名的 “Prices from CardMochi” 快照、欧洲央行汇率）；打开应用时浏览器会连接这些来源，其服务器可能按各自政策看到你的 IP 地址。</p><h3>商店与位置</h3><p>商店搜索是可选的：只有你点击“使用我的位置”时才会请求设备位置，仅用于该次搜索（地图请求中精度降低），DaQuiPiece 不会保存，也不会与账户同步。城市、邮编、商店名称和搜索区域坐标会通过 Nominatim、Overpass 和 Photon 发送给 OpenStreetMap 以查找商店；这些服务可能根据其政策看到你的 IP 地址。城市搜索结果可能保留在设备本地缓存中（最长 30 天）以便更快重新打开列表；位置搜索不会缓存。你可以在个人资料中用“删除本地数据”清除缓存。</p><h3>照片</h3><p>扫描照片仅在你的设备上处理，绝不保存或发送。未拆封/评级产品的本地照片保存在设备上，不会同步。</p><h3>价格</h3><p>第三方参考性谨慎价格，应用内显示日期与署名；并非保证估值或财务建议。</p><h3>你的权利</h3><p>你可以写信至 emanueleraffa@icloud.com，要求访问、更正、删除、限制、数据可携带，并反对处理。应用内删除账户需要专用服务器功能：在后端启用之前，邮件请求将手动处理，账户及其云端数据会被删除。你也可以随时在个人资料 → “删除本地数据”中删除所有本地数据（不会删除云端账户）。你有权向主管监管机构投诉。</p><h3>条款</h3><p>请将 DaQuiPiece 用于个人收藏。不要输入其他服务的密码、未经同意的他人数据或违法内容。本服务免费按“现状”提供，不保证持续可用；请用“导出备份”保留备份。法律依据：履行所请求的账户/同步服务，以及安全与运行方面的合法利益。账户数据保留至账户存续期间或你提出删除请求为止；本地数据保留在此设备上直至你删除。扫描时浏览器可能连接 OCR 引擎 CDN（jsDelivr/unpkg），但不会发送照片；汇率可能来自欧洲央行或已声明的备用来源；外部链接（Instagram、Google Maps、PayPal）适用其各自的说明，任何自愿支持均在应用外的 PayPal 完成。适用法律为意大利法律，不影响强制性消费者权利。</p>`}};
 function snapshotDate(){return (cardMochiMeta?.generated_at||'').slice(0,10)||SNAPSHOT_DATE}
 function renderPriceAttributions(){document.querySelectorAll('[data-price-attribution]').forEach(el=>{el.innerHTML=ut().priceAttribution(esc(snapshotDate()),fx?.date?'('+esc(fx.date)+')':'')})}
 function dpCardValueFromPrices(card,primary,convert){if(!card)return null;if(card.card_language==='ja'){const eu=card.cardmochi?.price?.eu?.value,jp=card.cardmochi?.price?.jp?.value;const order=primary==='JPY'?[[jp,'JPY'],[eu,'EUR']]:[[eu,'EUR'],[jp,'JPY']];for(const [v,cur] of order){if(Number.isFinite(v)&&v>0){const out=convert(v,cur,primary);if(Number.isFinite(out))return out}}return null}const usd=card.ref_price_usd??card.ref_price;return Number.isFinite(usd)&&usd>0?convert(usd,'USD',primary):null}
@@ -1419,7 +1452,7 @@ function dupesText(){const t=ut(),rows=dupesList();return [t.dupesShareTitle+' �
 function renderDupes(){const box=$('dupesList');if(!box)return;const t=ut(),rows=dupesList();box.innerHTML=rows.length?rows.map(x=>`<div class="item"><span><b>${esc(x.card.card_set_id)} · ${esc(x.card.display_name||x.card.card_name)}</b><br><small>${esc(displayVariant(x.card.variant))} · ${x.card.card_language==='ja'?'日本語 JA':'English EN'} · ${esc(t.extraCopies(x.extra))} · ${hasPrice(x.card)?esc(pricePair(x.card)):esc(t.priceNA)}</small></span><span class="badge gold">x${x.extra}</span></div>`).join(''):`<div class="empty">${esc(t.dupesEmpty)}</div>`}
 function renderGuide(){const box=$('guideList');if(!box)return;box.innerHTML=ut().guideItems.map(([k,v])=>`<div class="mini-stat"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}
 function mapsUrl(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}
-async function loadCuratedData(){try{const d=await fetchJson('curated-data.json',8000);const cleanList=(v,fields)=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object').slice(0,200).map(x=>Object.fromEntries(fields.filter(k=>x[k]!==undefined).map(k=>[k,typeof x[k]==='string'?x[k].slice(0,500):x[k]]))):null;const rel=cleanList(d.releases,['name','detail','official','source','date','verifiedAt']);const fairs=cleanList(d.fairs,['name','when','city','note','source','date','verifiedAt']);const shops=cleanList(d.shops,['name','city','address','online','source','verifiedAt']);const _now=new Date(),today=_now.getFullYear()+'-'+String(_now.getMonth()+1).padStart(2,'0')+'-'+String(_now.getDate()).padStart(2,'0');if(rel?.length){const _cut=new Date(Date.now()-90*864e5),cut=_cut.getFullYear()+'-'+String(_cut.getMonth()+1).padStart(2,'0')+'-'+String(_cut.getDate()).padStart(2,'0');CURATED_RELEASES=rel.filter(x=>!x.date||x.date>=cut)}if(fairs?.length)CURATED_FAIRS=fairs.filter(x=>!x.date||x.date>=today);if(shops?.length)CURATED_SHOPS=shops;if(d.verifiedAt)window.__dpCuratedVerifiedAt=String(d.verifiedAt).slice(0,10);renderCurated()}catch(e){/* fallback curato integrato */}}
+async function loadCuratedData(){try{const d=await fetchJson('curated-data.json',8000);const cleanList=(v,fields)=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object').slice(0,200).map(x=>Object.fromEntries(fields.filter(k=>x[k]!==undefined).map(k=>[k,typeof x[k]==='string'?x[k].slice(0,500):x[k]]))):null;const rel=cleanList(d.releases,['name','detail','official','source','date','verifiedAt']);const fairs=cleanList(d.fairs,['name','when','city','note','source','date','verifiedAt']);const shops=cleanList(d.shops,['name','city','address','online','source','verifiedAt','lat','lon']);const _now=new Date(),today=_now.getFullYear()+'-'+String(_now.getMonth()+1).padStart(2,'0')+'-'+String(_now.getDate()).padStart(2,'0');if(rel?.length){const _cut=new Date(Date.now()-90*864e5),cut=_cut.getFullYear()+'-'+String(_cut.getMonth()+1).padStart(2,'0')+'-'+String(_cut.getDate()).padStart(2,'0');CURATED_RELEASES=rel.filter(x=>!x.date||x.date>=cut)}if(fairs?.length)CURATED_FAIRS=fairs.filter(x=>!x.date||x.date>=today);if(shops?.length)CURATED_SHOPS=shops;if(d.verifiedAt)window.__dpCuratedVerifiedAt=String(d.verifiedAt).slice(0,10);renderCurated()}catch(e){/* fallback curato integrato */}}
 function renderCurated(){const t=ut();
  const rel=$('releases');if(rel)rel.innerHTML=dpReleasesHtml();if(typeof renderProducts==='function')renderProducts();if(false)rel.innerHTML=CURATED_RELEASES.map(r=>`<div class="item"><span><b>${esc(r.name)}</b><br><small>${esc(r.detail)}${r.official?'':' · '+esc(t.indicative)}${safeUrl(r.source)?` · <a href="${esc(safeUrl(r.source))}" target="_blank" rel="noopener noreferrer">${esc(t.sourceLink)}</a>`:''}</small></span><span class="badge ${r.official?'gold':''}">${esc(r.official?t.checked:t.indicative)}</span></div>`).join('');
  const cs=$('curatedShops');if(cs)cs.innerHTML=CURATED_SHOPS.map(sh=>`<div class="item"><span><b>${esc(sh.name)}</b><br><small>${esc(sh.online?t.onlineShop:[sh.address].filter(Boolean).join(' · '))}${sh.address?` · <a href="${esc(mapsUrl(sh.name+' '+sh.address))}" target="_blank" rel="noopener noreferrer">${esc(t.mapLink)}</a>`:''}${safeUrl(sh.source)?` · <a href="${esc(safeUrl(sh.source))}" target="_blank" rel="noopener noreferrer">${esc(t.sourceLink)}</a>`:''}</small></span></div>`).join('')+`<p class="sub curated-note">${esc(t.shopCheckNote)}</p>`;
@@ -1479,6 +1512,760 @@ $('shareFriendBtn').onclick=async()=>{const t=ht(),url='https://whz6zctb97-boop.
 async function loadLatestReel(){try{const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),8000);let r;try{r=await fetch('latest-reel.json',{cache:'no-store',signal:ctl.signal})}finally{clearTimeout(timer)}if(!r.ok)throw new Error(r.status);const d=await r.json(),u=new URL(d.url);const m=u.pathname.match(/^\/(?:reel|p)\/([A-Za-z0-9_-]+)\/?$/);if(u.protocol!=='https:'||!/^(?:www\.)?instagram\.com$/i.test(u.hostname)||!m)throw new Error('reel_url');let cover=String(d.coverUrl||'latest-reel-cover.jpg');if(!/^(?:latest-reel-cover\.jpg|https:\/\/[^\s]+)$/.test(cover))cover='latest-reel-cover.jpg';latestReel={url:u.href,shortcode:m[1],date:/^\d{4}-\d{2}-\d{2}$/.test(d.date)?d.date:'',title:String(d.title||'Reel @partodaqui.it').slice(0,140),username:'partodaqui.it',coverUrl:cover};renderHomeExtra()}catch(e){renderHomeExtra()}}
 renderHomeExtra();idle(()=>loadLatestReel(),700);idle(()=>loadCuratedData(),900);
 
+
+/* --- Negozi One Piece: stessa ricerca di DaQuiDex, adattata (OpenStreetMap) --- */
+const SHOPS_I18N={
+it:{back:'← Indietro',headTitle:'📍 Negozi One Piece',headSub:'Cerca in tutto il mondo negozi con carte, oggettistica, figure e altri prodotti One Piece, entro 50 km dal luogo inserito o dalla tua posizione. Puoi anche cercare un negozio specifico per nome.',
+note:'<strong>⚠️ Nota:</strong> incrociamo OpenStreetMap, Photon, Nominatim e i negozi verificati DaQuiPiece per coprire tutto il raggio scelto, ma <strong>un negozio non mappato potrebbe mancare</strong>: se lo conosci, segnalalo con il pulsante in fondo alla ricerca e lo aggiungeremo dopo la verifica. Alcuni dati possono essere incompleti o non aggiornati. Prima di andare, verifica sempre orari e disponibilità dei prodotti One Piece telefonando o controllando il sito del negozio.',
+city:'Città',cityPh:'Es. Brescia, Tokyo, London…',postcode:'CAP / Codice postale',postcodePh:'Es. 25121',name:'Nome negozio specifico (facoltativo)',namePh:'Es. Mana Flask, Forbidden Planet…',country:'Paese (facoltativo)',countryPh:'Es. Italia, Japan, United States',radius:'Raggio di ricerca',radiusComplete:n=>n+' km (completo)',
+searchBtn:'🔎 Cerca negozi',locateBtn:'📍 Usa la mia posizione',cancelBtn:'✕ Annulla ricerca',
+privacyNote:'Privacy: la posizione viene chiesta solo se tocchi il pulsante, usata solo per questa ricerca e <strong>non viene salvata</strong> da DaQuiPiece. Città/CAP e coordinate dell’area cercata vengono inviati a OpenStreetMap (Nominatim, Overpass/Photon) per trovare i negozi.',
+initialStatus:'Scrivi una città o un CAP e tocca “Cerca negozi”.',
+fAll:'Tutti',fOnepiece:'One Piece / carte',fComics:'Fumetterie',fGames:'Giochi',fToys:'Giocattoli',fMedia:'Elettronica / media',fNews:'Edicole / cartolerie',
+sourceNote:'Fonte gratuita: © OpenStreetMap contributors (ODbL), tramite Nominatim, Overpass e Photon, più i negozi verificati DaQuiPiece. I negozi sono quelli mappati dalla comunità OpenStreetMap come rivenditori di carte/collezionismo, fumetterie, negozi di giochi o giocattoli: la presenza in lista non garantisce che abbiano prodotti One Piece disponibili in questo momento.',
+catOnepiece:'One Piece / carte',catComics:'Fumetteria',catGames:'Giochi',catToys:'Giocattoli',catMedia:'Elettronica / media',catNews:'Edicola / cartoleria',catShop:'Negozio',
+evVerified:'Negozio verificato DaQuiPiece',evExplicit:'Carte / collezionismo esplicito',evChain:'Catena che può vendere One Piece',evPotentialComics:'Potenziale: fumetteria, verifica disponibilità',evPotentialNews:'Potenziale: edicola/cartoleria, verifica disponibilità',evPotential:'Potenziale: verifica disponibilità One Piece',
+verifiedSource:'Verificato DaQuiPiece',
+searching:r=>'Cerco negozi One Piece entro '+r+' km…',
+filterStatus:(a,b,label,shown)=>a+' negozi con questo filtro su '+b+' trovati vicino a '+label+(a>shown?' · mostrati i primi '+shown:'')+'.',
+noFilter:'Nessun negozio con questo filtro: prova “Tutti” o aumenta il raggio.',
+sourceMeta:(s,d)=>'Fonte: '+s+(d?' · verificato il '+d:''),
+directionsGoogle:'Indicazioni Google Maps',appleMaps:'Apple Maps',website:h=>'Sito web ('+h+')',sourceCheck:'Fonte verifica',
+distTitle:c=>'Distanza in linea d’aria dal '+c,centerSearched:'centro cercato',centerYours:'tua posizione',distUnit:'in linea d’aria',
+more:(a,b)=>'Mostra altri negozi ('+a+' di '+b+')',
+missingNamedTitle:(q,r,label)=>'Non troviamo “'+q+'” entro '+r+' km da '+label+'.',
+missingNamedText:'Potrebbe non essere ancora nella nostra lista. Segnalalo con nome, città e, se puoi, indirizzo o link: lo verificheremo e lo aggiungeremo.',
+missingTitle:'Manca un negozio One Piece?',missingText:r=>'Carte, oggettistica o figure: se conosci un negozio entro '+r+' km che non compare, segnalalo e lo aggiungeremo dopo verifica.',
+reportNamed:'Segnala questo negozio',reportShop:'Segnala un negozio',
+feedbackSubject:'Negozio One Piece da aggiungere a DaQuiPiece',
+feedbackBody:(q,label,r)=>'Negozio One Piece da aggiungere a DaQuiPiece:\nNome negozio: '+(q||'(scrivi qui il nome)')+'\nCittà / zona cercata: '+(label||'(scrivi qui la città)')+'\nRaggio cercato: '+r+' km\nIndirizzo o link (se li conosci): \nCosa vende: carte / oggettistica / figure / altro',
+foundNamed:(q,r,label)=>'Trovato “'+q+'” entro '+r+' km da '+label+'. Verifica disponibilità One Piece prima di andare.',
+notFoundNamed:(q,r,label)=>'“'+q+'” non è nella lista entro '+r+' km da '+label+': segnalalo e lo aggiungeremo dopo verifica.',
+foundCount:(n,r,label,slow)=>n+(n===1?' negozio trovato entro ':' negozi trovati entro ')+r+' km da '+label+(slow?'. Alcuni server mappe sono lenti: ti mostro i negozi già trovati, riprova tra poco per aggiornare la lista.':'. Carte e oggettistica One Piece: verifica disponibilità prima di andare.')+' Se manca un negozio, segnalalo qui sotto.',
+noneFound:(r,label)=>'Nessun negozio mappato entro '+r+' km da '+label+'. Se conosci un negozio One Piece qui, segnalalo e lo aggiungeremo dopo verifica.',
+cachedFound:(n,label,r)=>n+(n===1?' negozio trovato vicino a ':' negozi trovati vicino a ')+label+' entro '+r+' km (risultati salvati nelle ultime 24 ore). Se manca un negozio, segnalalo qui sotto.',
+cachedUpdating:label=>'Risultati salvati vicino a '+label+': aggiorno la lista…',
+verifiedNear:(n,label)=>n+(n===1?' negozio verificato DaQuiPiece vicino a ':' negozi verificati DaQuiPiece vicino a ')+label+': cerco anche su OpenStreetMap…',
+interimFound:(n,r,label)=>n+(n===1?' negozio trovato entro ':' negozi trovati entro ')+r+' km da '+label+': aggiorno ancora la lista…',
+alreadyFound:(n,label)=>n+' negozi già trovati vicino a '+label+'. Alcuni server mappe sono lenti: riprova tra poco per aggiornare la lista.',
+offline:'Sei offline: la ricerca negozi richiede internet.',
+searchFailed:'Non riesco a completare la ricerca ora: i server mappe gratuiti sono lenti o limitati. Aspetta un minuto e riprova; se conosci un negozio One Piece qui, segnalalo qui sotto.',
+needCity:'Scrivi almeno una città o un CAP.',searchingPlace:'Cerco il luogo…',
+placeNotFound:'Luogo non trovato. Controlla città/CAP oppure aggiungi anche il Paese, es. “Brescia Italia”.',
+rateLimit:'Troppe ricerche ravvicinate sul servizio gratuito: aspetta un minuto e riprova.',
+geocodeFailed:'Non riesco a cercare il luogo ora. Controlla la connessione e riprova.',
+choosePlace:'Ho trovato più luoghi con questo nome/CAP nel mondo: scegli quello giusto.',choosePlaceStatus:'Scegli il luogo corretto per continuare.',
+noGeo:'Questo browser non permette la posizione: cerca per città o CAP.',askGeo:'Chiedo il permesso per la posizione…',yourPosition:'la tua posizione',
+geoDenied:'Permesso posizione negato: puoi cercare comunque per città o CAP.',geoUnavailable:'Posizione non disponibile ora: cerca per città o CAP.',
+cancelled:'Ricerca negozi annullata.',profileSearchBtn:'📍 Cerca negozi vicino a te'},
+en:{back:'← Back',headTitle:'📍 One Piece shops',headSub:'Search worldwide for shops with One Piece cards, merchandise, figures and other products, within 50 km of the place you enter or your position. You can also search for a specific shop by name.',
+note:'<strong>⚠️ Note:</strong> we cross-check OpenStreetMap, Photon, Nominatim and DaQuiPiece verified shops to cover the whole chosen radius, but <strong>a shop that is not mapped may be missing</strong>: if you know it, report it with the button at the end of the search and we will add it after checking. Some data may be incomplete or out of date. Before going, always check opening hours and One Piece product availability by phone or on the shop website.',
+city:'City',cityPh:'E.g. Brescia, Tokyo, London…',postcode:'Postcode / ZIP',postcodePh:'E.g. 25121',name:'Specific shop name (optional)',namePh:'E.g. Mana Flask, Forbidden Planet…',country:'Country (optional)',countryPh:'E.g. Italy, Japan, United States',radius:'Search radius',radiusComplete:n=>n+' km (complete)',
+searchBtn:'🔎 Search shops',locateBtn:'📍 Use my position',cancelBtn:'✕ Cancel search',
+privacyNote:'Privacy: your position is requested only if you tap the button, used only for this search and <strong>not saved</strong> by DaQuiPiece. City/postcode and the coordinates of the searched area are sent to OpenStreetMap (Nominatim, Overpass/Photon) to find shops.',
+initialStatus:'Enter a city or postcode and tap “Search shops”.',
+fAll:'All',fOnepiece:'One Piece / cards',fComics:'Comic shops',fGames:'Games',fToys:'Toys',fMedia:'Electronics / media',fNews:'Newsagents / stationery',
+sourceNote:'Free source: © OpenStreetMap contributors (ODbL), via Nominatim, Overpass and Photon, plus DaQuiPiece verified shops. Shops are those mapped by the OpenStreetMap community as card/collectibles sellers, comic shops, game or toy shops: being listed does not guarantee One Piece products are in stock right now.',
+catOnepiece:'One Piece / cards',catComics:'Comic shop',catGames:'Games',catToys:'Toys',catMedia:'Electronics / media',catNews:'Newsagent / stationery',catShop:'Shop',
+evVerified:'DaQuiPiece verified shop',evExplicit:'Cards / collectibles explicit',evChain:'Chain that may sell One Piece',evPotentialComics:'Potential: comic shop, check availability',evPotentialNews:'Potential: newsagent/stationery, check availability',evPotential:'Potential: check One Piece availability',
+verifiedSource:'Verified by DaQuiPiece',
+searching:r=>'Searching One Piece shops within '+r+' km…',
+filterStatus:(a,b,label,shown)=>a+' shops with this filter out of '+b+' found near '+label+(a>shown?' · showing the first '+shown:'')+'.',
+noFilter:'No shop with this filter: try “All” or increase the radius.',
+sourceMeta:(s,d)=>'Source: '+s+(d?' · verified on '+d:''),
+directionsGoogle:'Google Maps directions',appleMaps:'Apple Maps',website:h=>'Website ('+h+')',sourceCheck:'Verification source',
+distTitle:c=>'Straight-line distance from '+c,centerSearched:'searched centre',centerYours:'your position',distUnit:'straight line',
+more:(a,b)=>'Show more shops ('+a+' of '+b+')',
+missingNamedTitle:(q,r,label)=>'We cannot find “'+q+'” within '+r+' km of '+label+'.',
+missingNamedText:'It may not be in our list yet. Report it with name, city and, if you can, address or link: we will check and add it.',
+missingTitle:'Is a One Piece shop missing?',missingText:r=>'Cards, merchandise or figures: if you know a shop within '+r+' km that does not appear, report it and we will add it after checking.',
+reportNamed:'Report this shop',reportShop:'Report a shop',
+feedbackSubject:'One Piece shop to add to DaQuiPiece',
+feedbackBody:(q,label,r)=>'One Piece shop to add to DaQuiPiece:\nShop name: '+(q||'(write the name here)')+'\nCity / area searched: '+(label||'(write the city here)')+'\nRadius searched: '+r+' km\nAddress or link (if you know them): \nWhat it sells: cards / merchandise / figures / other',
+foundNamed:(q,r,label)=>'Found “'+q+'” within '+r+' km of '+label+'. Check One Piece availability before going.',
+notFoundNamed:(q,r,label)=>'“'+q+'” is not in the list within '+r+' km of '+label+': report it and we will add it after checking.',
+foundCount:(n,r,label,slow)=>n+(n===1?' shop found within ':' shops found within ')+r+' km of '+label+(slow?'. Some map servers are slow: showing shops already found, try again shortly to update the list.':'. One Piece cards and merchandise: check availability before going.')+' If a shop is missing, report it below.',
+noneFound:(r,label)=>'No mapped shop within '+r+' km of '+label+'. If you know a One Piece shop here, report it and we will add it after checking.',
+cachedFound:(n,label,r)=>n+(n===1?' shop found near ':' shops found near ')+label+' within '+r+' km (results saved in the last 24 hours). If a shop is missing, report it below.',
+cachedUpdating:label=>'Saved results near '+label+': updating the list…',
+verifiedNear:(n,label)=>n+(n===1?' DaQuiPiece verified shop near ':' DaQuiPiece verified shops near ')+label+': also searching OpenStreetMap…',
+interimFound:(n,r,label)=>n+(n===1?' shop found within ':' shops found within ')+r+' km of '+label+': still updating the list…',
+alreadyFound:(n,label)=>n+' shops already found near '+label+'. Some map servers are slow: try again shortly to update the list.',
+offline:'You are offline: shop search needs internet.',
+searchFailed:'I cannot complete the search now: free map servers are slow or rate-limited. Wait a minute and try again; if you know a One Piece shop here, report it below.',
+needCity:'Enter at least a city or a postcode.',searchingPlace:'Searching for the place…',
+placeNotFound:'Place not found. Check city/postcode or also add the country, e.g. “Brescia Italy”.',
+rateLimit:'Too many searches in a row on the free service: wait a minute and try again.',
+geocodeFailed:'I cannot search for the place now. Check your connection and try again.',
+choosePlace:'I found several places with this name/postcode worldwide: choose the right one.',choosePlaceStatus:'Choose the correct place to continue.',
+noGeo:'This browser does not allow position: search by city or postcode.',askGeo:'Asking permission for your position…',yourPosition:'your position',
+geoDenied:'Position permission denied: you can still search by city or postcode.',geoUnavailable:'Position unavailable now: search by city or postcode.',
+cancelled:'Shop search cancelled.',profileSearchBtn:'📍 Search shops near you'},
+ja:{back:'← 戻る',headTitle:'📍 One Pieceショップ',headSub:'入力した場所または現在地から50km以内で、One Pieceのカード、グッズ、フィギュアなどを扱うショップを世界中で探せます。ショップ名で特定の店舗も検索できます。',
+note:'<strong>⚠️ 注意：</strong>選択した半径全体をカバーするため、OpenStreetMap、Photon、NominatimとDaQuiPiece確認済みショップを照合しますが、<strong>地図に登録されていないショップは表示されない場合があります</strong>。ご存じの場合は検索結果の下のボタンから知らせてください。確認後に追加します。一部のデータは不完全または古い場合があります。行く前に、電話またはショップのサイトで営業時間とOne Piece商品の在庫を必ず確認してください。',
+city:'都市',cityPh:'例：Brescia、Tokyo、London…',postcode:'郵便番号',postcodePh:'例：25121',name:'特定のショップ名（任意）',namePh:'例：Mana Flask、Forbidden Planet…',country:'国（任意）',countryPh:'例：Italia、Japan、United States',radius:'検索半径',radiusComplete:n=>n+' km（全域）',
+searchBtn:'🔎 ショップを検索',locateBtn:'📍 現在地を使う',cancelBtn:'✕ 検索をキャンセル',
+privacyNote:'プライバシー：位置情報はボタンをタップした場合のみ要求され、この検索にのみ使われ、DaQuiPieceには<strong>保存されません</strong>。都市・郵便番号と検索エリアの座標は、ショップを探すためOpenStreetMap（Nominatim、Overpass/Photon）に送信されます。',
+initialStatus:'都市または郵便番号を入力して「ショップを検索」をタップしてください。',
+fAll:'すべて',fOnepiece:'One Piece / カード',fComics:'コミックショップ',fGames:'ゲーム',fToys:'おもちゃ',fMedia:'家電 / メディア',fNews:'新聞・文具店',
+sourceNote:'無料ソース：© OpenStreetMap contributors（ODbL）、Nominatim、Overpass、Photon経由、およびDaQuiPiece確認済みショップ。ショップはOpenStreetMapコミュニティがカード・コレクティブル販売店、コミックショップ、ゲーム店、おもちゃ店として登録したものです。リストにあることが、現在One Piece商品の在庫を保証するものではありません。',
+catOnepiece:'One Piece / カード',catComics:'コミックショップ',catGames:'ゲーム',catToys:'おもちゃ',catMedia:'家電 / メディア',catNews:'新聞・文具店',catShop:'ショップ',
+evVerified:'DaQuiPiece確認済みショップ',evExplicit:'カード / コレクティブル明示',evChain:'One Pieceを扱う可能性のあるチェーン',evPotentialComics:'可能性あり：コミックショップ、在庫確認を',evPotentialNews:'可能性あり：新聞・文具店、在庫確認を',evPotential:'可能性あり：One Pieceの在庫確認を',
+verifiedSource:'DaQuiPiece確認済み',
+searching:r=>r+'km以内のOne Pieceショップを検索中…',
+filterStatus:(a,b,label,shown)=>label+'付近で見つかった'+b+'件中、このフィルターでは'+a+'件'+(a>shown?' · 最初の'+shown+'件を表示':'')+'。',
+noFilter:'このフィルターのショップはありません：「すべて」を試すか半径を広げてください。',
+sourceMeta:(s,d)=>'ソース：'+s+(d?' · '+d+'確認':''),
+directionsGoogle:'Googleマップの経路',appleMaps:'Appleマップ',website:h=>'ウェブサイト（'+h+'）',sourceCheck:'確認ソース',
+distTitle:c=>c+'からの直線距離',centerSearched:'検索した中心',centerYours:'現在地',distUnit:'直線距離',
+more:(a,b)=>'さらに表示（'+a+' / '+b+'）',
+missingNamedTitle:(q,r,label)=>label+'から'+r+'km以内に「'+q+'」が見つかりません。',
+missingNamedText:'まだリストにない可能性があります。名前、都市、可能なら住所やリンクを添えて知らせてください。確認後に追加します。',
+missingTitle:'One Pieceショップが不足していますか？',missingText:r=>'カード、グッズ、フィギュア：'+r+'km以内で表示されないショップをご存じなら知らせてください。確認後に追加します。',
+reportNamed:'このショップを知らせる',reportShop:'ショップを知らせる',
+feedbackSubject:'DaQuiPieceに追加するOne Pieceショップ',
+feedbackBody:(q,label,r)=>'DaQuiPieceに追加するOne Pieceショップ：\nショップ名：'+(q||'（ここに名前を書く）')+'\n検索した都市・エリア：'+(label||'（ここに都市を書く）')+'\n検索半径：'+r+' km\n住所またはリンク（分かれば）：\n取扱い：カード / グッズ / フィギュア / その他',
+foundNamed:(q,r,label)=>label+'から'+r+'km以内に「'+q+'」が見つかりました。行く前にOne Pieceの在庫を確認してください。',
+notFoundNamed:(q,r,label)=>'「'+q+'」は'+label+'から'+r+'km以内のリストにありません。知らせていただければ確認後に追加します。',
+foundCount:(n,r,label,slow)=>label+'から'+r+'km以内に'+n+'件のショップが見つかりました'+(slow?'。一部の地図サーバーが遅いため、見つかったショップを表示しています。しばらくしてから再試行してください。':'。One Pieceのカードとグッズ：行く前に在庫を確認してください。')+'不足しているショップがあれば下から知らせてください。',
+noneFound:(r,label)=>label+'から'+r+'km以内に登録されたショップはありません。ここにOne Pieceショップをご存じなら知らせてください。確認後に追加します。',
+cachedFound:(n,label,r)=>label+'付近'+r+'km以内に'+n+'件のショップが見つかりました（過去24時間に保存された結果）。不足しているショップがあれば下から知らせてください。',
+cachedUpdating:label=>label+'付近の保存結果：リストを更新中…',
+verifiedNear:(n,label)=>label+'付近にDaQuiPiece確認済みショップが'+n+'件あります。OpenStreetMapでも検索中…',
+interimFound:(n,r,label)=>label+'から'+r+'km以内に'+n+'件見つかりました。リストを更新中…',
+alreadyFound:(n,label)=>label+'付近ですでに'+n+'件見つかっています。一部の地図サーバーが遅いため、しばらくしてから再試行してください。',
+offline:'オフラインです：ショップ検索にはインターネットが必要です。',
+searchFailed:'現在検索を完了できません：無料の地図サーバーが遅いか制限されています。1分待って再試行してください。ここにOne Pieceショップをご存じなら下から知らせてください。',
+needCity:'都市または郵便番号を少なくとも1つ入力してください。',searchingPlace:'場所を検索中…',
+placeNotFound:'場所が見つかりません。都市・郵便番号を確認するか、国も追加してください（例：「Brescia Italia」）。',
+rateLimit:'無料サービスへの検索が多すぎます：1分待って再試行してください。',
+geocodeFailed:'現在場所を検索できません。接続を確認して再試行してください。',
+choosePlace:'この名前・郵便番号の場所が世界に複数あります。正しいものを選んでください。',choosePlaceStatus:'続けるには正しい場所を選んでください。',
+noGeo:'このブラウザでは位置情報を使えません。都市または郵便番号で検索してください。',askGeo:'位置情報の許可を求めています…',yourPosition:'現在地',
+geoDenied:'位置情報の許可が拒否されました。都市または郵便番号でも検索できます。',geoUnavailable:'現在位置情報を取得できません。都市または郵便番号で検索してください。',
+cancelled:'ショップ検索をキャンセルしました。',profileSearchBtn:'📍 近くのショップを検索'},
+zh:{back:'← 返回',headTitle:'📍 One Piece 商店',headSub:'在全球搜索你输入地点或你所在位置 50 公里内出售 One Piece 卡牌、周边、模型等产品的商店。也可以按名称搜索特定商店。',
+note:'<strong>⚠️ 注意：</strong>我们交叉核对 OpenStreetMap、Photon、Nominatim 和 DaQuiPiece 已核实商店，以覆盖所选的整个半径，但<strong>未被地图收录的商店可能缺失</strong>：如果你知道它，请用搜索结果下方的按钮告知我们，核实后会添加。部分数据可能不完整或已过期。出发前请务必通过电话或商店网站确认营业时间和 One Piece 产品库存。',
+city:'城市',cityPh:'例如 Brescia、Tokyo、London…',postcode:'邮政编码',postcodePh:'例如 25121',name:'特定商店名称（可选）',namePh:'例如 Mana Flask、Forbidden Planet…',country:'国家（可选）',countryPh:'例如 Italia、Japan、United States',radius:'搜索半径',radiusComplete:n=>n+' 公里（完整）',
+searchBtn:'🔎 搜索商店',locateBtn:'📍 使用我的位置',cancelBtn:'✕ 取消搜索',
+privacyNote:'隐私：只有你点击按钮时才会请求位置，仅用于本次搜索，DaQuiPiece <strong>不会保存</strong>。城市/邮编和搜索区域坐标会发送给 OpenStreetMap（Nominatim、Overpass/Photon）以查找商店。',
+initialStatus:'输入城市或邮编，然后点击“搜索商店”。',
+fAll:'全部',fOnepiece:'One Piece / 卡牌',fComics:'漫画店',fGames:'游戏',fToys:'玩具',fMedia:'电子 / 媒体',fNews:'报刊 / 文具店',
+sourceNote:'免费来源：© OpenStreetMap contributors（ODbL），通过 Nominatim、Overpass 和 Photon，以及 DaQuiPiece 已核实商店。商店是 OpenStreetMap 社区标记为卡牌/收藏品卖家、漫画店、游戏店或玩具店的地点：出现在列表中并不保证目前有 One Piece 产品库存。',
+catOnepiece:'One Piece / 卡牌',catComics:'漫画店',catGames:'游戏',catToys:'玩具',catMedia:'电子 / 媒体',catNews:'报刊 / 文具店',catShop:'商店',
+evVerified:'DaQuiPiece 已核实商店',evExplicit:'明确出售卡牌 / 收藏品',evChain:'可能出售 One Piece 的连锁店',evPotentialComics:'可能：漫画店，请确认库存',evPotentialNews:'可能：报刊/文具店，请确认库存',evPotential:'可能：请确认 One Piece 库存',
+verifiedSource:'DaQuiPiece 已核实',
+searching:r=>'正在搜索 '+r+' 公里内的 One Piece 商店…',
+filterStatus:(a,b,label,shown)=>'在 '+label+' 附近找到的 '+b+' 家中，此筛选有 '+a+' 家'+(a>shown?' · 显示前 '+shown+' 家':'')+'。',
+noFilter:'没有符合此筛选的商店：请试“全部”或扩大半径。',
+sourceMeta:(s,d)=>'来源：'+s+(d?' · 核实于 '+d:''),
+directionsGoogle:'Google 地图路线',appleMaps:'Apple 地图',website:h=>'网站（'+h+'）',sourceCheck:'核实来源',
+distTitle:c=>'距'+c+'的直线距离',centerSearched:'搜索中心',centerYours:'你的位置',distUnit:'直线距离',
+more:(a,b)=>'显示更多商店（'+a+' / '+b+'）',
+missingNamedTitle:(q,r,label)=>'在 '+label+' '+r+' 公里内找不到“'+q+'”。',
+missingNamedText:'它可能还不在我们的列表中。请提供名称、城市，以及如有可能的地址或链接告知我们：核实后会添加。',
+missingTitle:'缺少一家 One Piece 商店吗？',missingText:r=>'卡牌、周边或模型：如果你知道 '+r+' 公里内有一家未显示的商店，请告知我们，核实后会添加。',
+reportNamed:'告知这家商店',reportShop:'告知一家商店',
+feedbackSubject:'要添加到 DaQuiPiece 的 One Piece 商店',
+feedbackBody:(q,label,r)=>'要添加到 DaQuiPiece 的 One Piece 商店：\n商店名称：'+(q||'（在此写名称）')+'\n搜索的城市/区域：'+(label||'（在此写城市）')+'\n搜索半径：'+r+' 公里\n地址或链接（如知道）：\n出售：卡牌 / 周边 / 模型 / 其他',
+foundNamed:(q,r,label)=>'在 '+label+' '+r+' 公里内找到“'+q+'”。出发前请确认 One Piece 库存。',
+notFoundNamed:(q,r,label)=>'“'+q+'”不在 '+label+' '+r+' 公里内的列表中：请告知我们，核实后会添加。',
+foundCount:(n,r,label,slow)=>'在 '+label+' '+r+' 公里内找到 '+n+' 家商店'+(slow?'。部分地图服务器较慢：正在显示已找到的商店，请稍后重试以更新列表。':'。One Piece 卡牌和周边：出发前请确认库存。')+'如果缺少商店，请在下方告知。',
+noneFound:(r,label)=>label+' '+r+' 公里内没有已收录的商店。如果你知道这里有一家 One Piece 商店，请告知我们，核实后会添加。',
+cachedFound:(n,label,r)=>'在 '+label+' 附近 '+r+' 公里内找到 '+n+' 家商店（过去 24 小时保存的结果）。如果缺少商店，请在下方告知。',
+cachedUpdating:label=>label+' 附近的已保存结果：正在更新列表…',
+verifiedNear:(n,label)=>label+' 附近有 '+n+' 家 DaQuiPiece 已核实商店：同时在 OpenStreetMap 搜索…',
+interimFound:(n,r,label)=>'在 '+label+' '+r+' 公里内找到 '+n+' 家：仍在更新列表…',
+alreadyFound:(n,label)=>'已在 '+label+' 附近找到 '+n+' 家。部分地图服务器较慢：请稍后重试以更新列表。',
+offline:'你已离线：商店搜索需要互联网。',
+searchFailed:'现在无法完成搜索：免费地图服务器较慢或受限。请等一分钟后重试；如果你知道这里有一家 One Piece 商店，请在下方告知。',
+needCity:'请至少输入城市或邮编。',searchingPlace:'正在搜索地点…',
+placeNotFound:'找不到地点。请检查城市/邮编，或同时添加国家，例如“Brescia Italia”。',
+rateLimit:'免费服务上的搜索过于频繁：请等一分钟后重试。',
+geocodeFailed:'现在无法搜索地点。请检查连接后重试。',
+choosePlace:'我在全球找到多个同名/同邮编地点：请选择正确的一个。',choosePlaceStatus:'请选择正确地点以继续。',
+noGeo:'此浏览器不允许使用位置：请按城市或邮编搜索。',askGeo:'正在请求位置权限…',yourPosition:'你的位置',
+geoDenied:'位置权限被拒绝：你仍可按城市或邮编搜索。',geoUnavailable:'现在无法获取位置：请按城市或邮编搜索。',
+cancelled:'商店搜索已取消。',profileSearchBtn:'📍 搜索你附近的商店'}};
+
+(()=>{
+(function(){
+'use strict';
+var SHOP_CACHE_KEY='daquipiece_shops_cache_v1',SHOP_CACHE_MS=24*3600*1000;
+var shopState={shops:[],filter:'all',label:'',seq:0,loading:false,shown:30,centerLabel:'centro cercato',radius:50,queryName:'',searched:false,complete:false};
+function st(){return SHOPS_I18N[lang]||SHOPS_I18N.it}
+function applyShopsLang(){var t=st();function set(id,v){var e=$(id);if(e)e.textContent=v}function ph(id,v){var e=$(id);if(e)e.placeholder=v}
+ set('shopsBackBtn',t.back);set('shopsHeadTitle',t.headTitle);set('shopsHeadSub',t.headSub);
+ var note=$('shopsNote');if(note)note.innerHTML=t.note;
+ set('shopsCityLabel',t.city);ph('shops-city',t.cityPh);set('shopsPostcodeLabel',t.postcode);ph('shops-postcode',t.postcodePh);
+ set('shopsNameLabel',t.name);ph('shops-name',t.namePh);set('shopsCountryLabel',t.country);ph('shops-country',t.countryPh);
+ set('shopsRadiusLabel',t.radius);var sel=$('shops-radius');if(sel)[].forEach.call(sel.options,function(o){o.textContent=+o.value===50?t.radiusComplete(50):o.value+' km'});
+ set('shops-search-btn',t.searchBtn);set('shops-locate-btn',t.locateBtn);set('shops-cancel-btn',t.cancelBtn);
+ var priv=$('shopsPrivacy');if(priv)priv.innerHTML=t.privacyNote;
+ var src=$('shopsSourceNote');if(src)src.textContent=t.sourceNote;
+ set('shopsProfileBtn',t.profileSearchBtn);
+ var labels={all:t.fAll,onepiece:t.fOnepiece,comics:t.fComics,games:t.fGames,toys:t.fToys,media:t.fMedia,news:t.fNews};
+ document.querySelectorAll('#shops-filters [data-shop-filter]').forEach(function(b){b.textContent=labels[b.getAttribute('data-shop-filter')]||b.textContent});
+ if(!shopState.searched&&!shopState.loading)setStatus(t.initialStatus);
+ else if(shopState.shops.length||shopState.complete)renderShops();
+}
+var SHOP_NAME_RE=/one ?piece|mugiwara|bandai|mana flask|kodama|cartazzam|progct|hunter games|goathings|planet fun|funside|games academy|fumett|comic|manga|anime|trading card|card shop|card store|tcg|collectib|hobby|giochi|giocattol|toys ?center|toys|gamestop|game stop|media ?world|euronics|unieuro|fnac|smyths|hamleys|toys ?r ?us|nintendo|animate|mandarake|book ?off|suruga|forbidden planet|mondadori|feltrinelli|giunti|waterstones|edicola|cartoleria|lego store|disney store|hot topic|boxlunch|five below|giochi preziosi|clementoni|build a bear|plush|peluche|figure|merchandise|argos|currys|hmv|whsmith|eb games|jb hi fi|big w|kmart|cultura|el corte ingles|muller|thalia|hugendubel|spielzeug|juguetes|jouets|brinquedos|speelgoed|leksaker|legetoj|zabawki|hracky|jatek|oyuncak/;
+
+function $(id){return document.getElementById(id)}
+function esc(v){return typeof escapeHTML==='function'?escapeHTML(v):String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function norm(v){return String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+function distKm(a,b,c,d){var R=6371,p=Math.PI/180,x=(c-a)*p,y=(d-b)*p,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*p)*Math.cos(c*p)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h))}
+function fmtDist(km){return km<1?Math.round(km*1000)+' m':km.toFixed(km<10?1:0).replace('.',',')+' km'}
+function fetchTimeout(url,opts,ms){opts=opts||{};var ctl=('AbortController' in window)?new AbortController():null;
+ var ext=opts.signal;delete opts.signal;
+ if(ctl){opts.signal=ctl.signal;if(ext){if(ext.aborted)ctl.abort();else ext.addEventListener('abort',function(){ctl.abort()},{once:true})}}
+ var t=ctl?setTimeout(function(){ctl.abort()},ms||15000):null;return fetch(url,opts).finally(function(){if(t)clearTimeout(t)})}
+function shopMsLeft(deadline,cap){var left=deadline?deadline-Date.now():cap;return Math.max(0,Math.min(cap,left))}
+function setStatus(msg,isFilter){var el=$('shops-status');if(el)el.textContent=msg;if(!isFilter)shopState.baseStatus=msg}
+function setLoading(on){shopState.loading=on;['shops-search-btn','shops-locate-btn'].forEach(function(id){var b=$(id);if(b)b.disabled=on});var c=$('shops-cancel-btn');if(c)c.hidden=!on}
+function shopCategories(name,shopType,extra){
+ var text=norm(name+' '+(extra||'')),cats=[];
+ function add(c){if(cats.indexOf(c)<0)cats.push(c)}
+ if(/one piece|mugiwara|bandai|mana flask|kodama|cartazzam|progct|hunter games|goathings|planet fun|trading card|card shop|card store|card game|carte collezionabili|oggettistica|plush|peluche|figure|merchandise|tcg|collectib/.test(text)||shopType==='collectibles'||shopType==='collector')add('onepiece');
+ if(/fumett|comic|manga|anime|kodama|forbidden planet|funside|games academy/.test(text)||shopType==='anime')add('comics');
+ if(shopType==='games'||shopType==='hobby'||shopType==='video_games'||shopType==='model'||/giochi|games|game store|board game|gamestop|game stop|mana flask|planet fun|funside|games academy/.test(text))add('games');
+ if(shopType==='toys'||shopType==='gift'||/giocattol|toys|toy store|smyths|hamleys|lego store|disney store|build a bear/.test(text))add('toys');
+ if(shopType==='electronics'||shopType==='department_store'||shopType==='mall'||shopType==='variety_store'||/media ?world|euronics|unieuro|fnac|mondadori|feltrinelli|giunti|waterstones/.test(text))add('media');
+ if(shopType==='newsagent'||shopType==='stationery'||/edicola|cartoleria/.test(text))add('news');
+ if(/gamestop|game stop|animate|mandarake|book ?off|suruga|hot topic|boxlunch|five below|argos|currys|hmv|whsmith|eb games|jb hi fi|big w|kmart|cultura|el corte ingles|muller|thalia|hugendubel/.test(text))add('onepiece');
+ if(shopType==='gift'&&/card|one piece|collectib/.test(text))add('onepiece');
+ return cats;
+}
+function shopEvidence(shop){var n=norm(shop.name+' '+(shop.brand||'')+' '+(shop.operator||''));var t=st();
+ if(shop.evidenceKind==='verified'||shop.verified||shop.curated)return{kind:'verified',label:t.evVerified,rank:90};
+ if(shop.evidenceKind==='explicit')return{kind:'explicit',label:t.evExplicit,rank:80};
+ if(shop.evidenceKind==='chain')return{kind:'chain',label:t.evChain,rank:60};
+ if(shop.evidenceKind==='potential')return{kind:'potential',label:t.evPotentialComics,rank:40};
+ if(/one piece|mugiwara|bandai|mana flask|kodama|cartazzam|progct|hunter games|goathings|planet fun|trading card|card shop|card store|card game|carte collezionabili|oggettistica|plush|peluche|figure|merchandise|tcg|collectib/.test(n)||shop.shopType==='collectibles'||shop.shopType==='collector')return{kind:'explicit',label:t.evExplicit,rank:80};
+ if(/gamestop|game stop|funside|games academy|media ?world|euronics|unieuro|fnac|smyths|hamleys|toys ?r ?us|toys center|target|walmart|best buy|barnes|animate|mandarake|book ?off|suruga|forbidden planet|hot topic|boxlunch|five below|argos|currys|hmv|whsmith|eb games|jb hi fi|big w|kmart|cultura|el corte ingles|muller|thalia|hugendubel/.test(n))return{kind:'chain',label:t.evChain,rank:60};
+ if(shop.shopType==='newsagent'||shop.shopType==='stationery'||(shop.cats&&shop.cats.indexOf('news')>=0))return{kind:'potential',label:t.evPotentialNews,rank:15};
+ if(shop.cats&&shop.cats.indexOf('comics')>=0)return{kind:'potential',label:t.evPotentialComics,rank:40};
+ return{kind:'potential',label:t.evPotential,rank:20}}
+function relevance(shop){var s=shopEvidence(shop).rank;if(shop.phone)s+=2;if(shop.website)s+=2;return s}
+function shopNameMatch(shop,query){
+ var q=norm(query);if(!q)return true;
+ var names=[norm(shop.name),norm(shop.brand||''),norm(shop.operator||'')].concat((shop.aliases||[]).map(norm)).filter(Boolean);
+ var qt=q.split(' ').filter(function(x){return x.length>=2});
+ return names.some(function(n){
+  if(n===q||n.indexOf(q)>=0||q.indexOf(n)>=0)return true;
+  if(!qt.length)return false;
+  var hit=qt.filter(function(t){return n.split(' ').some(function(w){return w===t||w.indexOf(t)===0||t.indexOf(w)===0})}).length;
+  return hit===qt.length||(qt.length>1&&hit/qt.length>=0.7);
+ });
+}
+function cleanUrl(u){u=String(u||'').trim();if(!u||u.length>600)return'';if(!/^https?:\/\//i.test(u))u='https://'+u;try{var x=new URL(u);if(x.protocol==='http:')x.protocol='https:';return x.protocol==='https:'&&!x.username&&!x.password?x.href:''}catch(e){return''}}
+function addressFromTags(t){
+ var street=[t['addr:street'],t['addr:housenumber']].filter(Boolean).join(' ');
+ return [street,t['addr:postcode'],t['addr:city']||t['addr:town']||t['addr:village'],t['addr:country']].filter(Boolean).join(', ');
+}
+function irrelevantShop(name){return /greeting card|party shop|card factory|charity shop|fun ride/.test(norm(name))}
+function parseOverpass(data,lat,lon){
+ return (data&&data.elements||[]).map(function(e){
+  var t=e.tags||{},la=e.lat!=null?e.lat:(e.center&&e.center.lat),lo=e.lon!=null?e.lon:(e.center&&e.center.lon);
+  if(la==null||lo==null||!isFinite(+la)||!isFinite(+lo)||t.disused||t.abandoned||t.access==='private'||!(t.name||t.brand||t.operator)||irrelevantShop(t.name||t.brand||t.operator))return null;
+  var shop={id:'osm-'+e.type+'-'+e.id,name:t.name||t.brand||t.operator,lat:+la,lon:+lo,address:addressFromTags(t),phone:t.phone||t['contact:phone']||'',website:cleanUrl(t.website||t['contact:website']||t['brand:website']||''),hours:t.opening_hours||'',shopType:t.shop||'',brand:t.brand||'',operator:t.operator||'',branch:t.branch||'',source:'OpenStreetMap'};
+  shop.cats=shopCategories(shop.name,shop.shopType,(t.brand||'')+' '+(t.operator||'')+' '+(t.description||'')+' '+(t.sells||'')+' '+(t.product||'')+' '+(t.goods||''));
+  shop.distance=distKm(lat,lon,shop.lat,shop.lon);shop.score=relevance(shop);return shop;
+ }).filter(Boolean);
+}
+function parsePhoton(data,lat,lon,radiusKm,forceName){
+ return (data&&data.features||[]).map(function(f){
+  var p=f.properties||{},c=f.geometry&&f.geometry.coordinates||[];
+  if(!forceName&&(p.osm_key!=='shop'&&p.osm_key!=='leisure'))return null;if(!p.name||c.length<2||irrelevantShop(p.name))return null;
+  var allowed=['toys','games','hobby','anime','collectibles','collector','video_games','model','electronics','department_store','mall','variety_store','gift','stationery','newsagent','books','antiques','second_hand','yes'];
+  var text=norm(p.name);
+  if(!forceName&&allowed.indexOf(p.osm_value)<0&&!SHOP_NAME_RE.test(text))return null;
+  if(!forceName&&['electronics','department_store','mall','variety_store','gift','stationery','newsagent','books','antiques','second_hand','yes'].indexOf(p.osm_value)>=0&&!SHOP_NAME_RE.test(text))return null;
+  var shop={id:'osm-'+(p.osm_type||'N')+'-'+(p.osm_id||norm(p.name)),name:p.name,lat:+c[1],lon:+c[0],
+   address:[[(p.street||''),(p.housenumber||'')].join(' ').trim(),p.postcode,p.city||p.town||p.village,p.country].filter(Boolean).join(', '),
+   phone:'',website:'',hours:'',shopType:p.osm_value||'',source:'OpenStreetMap / Photon'};
+  shop.cats=shopCategories(shop.name,shop.shopType,'');if(forceName&&!shop.cats.length)shop.cats=['onepiece'];shop.distance=distKm(lat,lon,shop.lat,shop.lon);shop.score=relevance(shop);
+  return shop.distance<=radiusKm?shop:null;
+ }).filter(Boolean);
+}
+function canonicalOsmId(id){var m=String(id||'').match(/^osm-([a-zA-Z]+)-(.+)$/);if(!m)return'';var t=m[1].toLowerCase();t={n:'node',w:'way',r:'relation'}[t]||t;return t+'-'+m[2]}
+var shopMetaCache=(typeof WeakMap!=='undefined')?new WeakMap():null;
+function shopMeta(x){var m=shopMetaCache&&shopMetaCache.get(x);if(m)return m;
+ m={name:norm(x.name),aliases:[norm(x.name)].concat((x.aliases||[]).map(norm)).filter(Boolean),
+  phone:String(x.phone||'').replace(/[^0-9]/g,''),branch:norm(x.branch||''),address:norm(x.address||'')};
+ if(shopMetaCache)shopMetaCache.set(x,m);return m}
+function sameShop(a,b){
+ var ai=canonicalOsmId(a.id),bi=canonicalOsmId(b.id);if(ai&&ai===bi)return true;
+ /* Reiezione rapida: oltre ~2,2 km non è mai lo stesso negozio. */
+ if(Math.abs(a.lat-b.lat)>0.02||Math.abs(a.lon-b.lon)>0.03)return false;
+ var ma=shopMeta(a),mb=shopMeta(b),d=distKm(a.lat,a.lon,b.lat,b.lon);
+ if(d>=0.5)return false; /* ogni fusione richiede <500 m: filiali lontane mai fuse */
+ var sameName=ma.name&&ma.name===mb.name;
+ var aliasHit=ma.aliases.some(function(x){return x&&mb.aliases.indexOf(x)>=0});
+ var contains=ma.name.length>=5&&mb.name.length>=5&&(ma.name.indexOf(mb.name)>=0||mb.name.indexOf(ma.name)>=0);
+ /* Stesso negozio anche se OSM scrive l'indirizzo in modo diverso
+    (es. "Via Orzinuovi 48" contro "Via Orzinuovi 48/D, 25125 Brescia"). */
+ if(d<0.35&&(sameName||aliasHit||contains))return true;
+ if(d<0.5&&((ma.name.indexOf('funside')>=0&&mb.name.indexOf('games academy')>=0)||(mb.name.indexOf('funside')>=0&&ma.name.indexOf('games academy')>=0)))return true;
+ /* Filiali distinte: branch o indirizzo diversi non si fondono,
+    anche con stesso nome/telefono centrale/sito catena. */
+ if(ma.branch&&mb.branch&&ma.branch!==mb.branch)return false;
+ if(ma.address&&mb.address&&ma.address!==mb.address&&d>0.08)return false;
+ if(ma.phone&&ma.phone===mb.phone&&d<0.5&&(sameName||aliasHit||contains))return true;
+ if(a.website&&b.website&&a.website===b.website&&(sameName||aliasHit)&&d<0.5)return true;
+ return false;
+}
+function dedupe(shops){
+ var out=[],buckets={};
+ function bucketKey(lat,lon){return Math.floor(lat/0.02)+'|'+Math.floor(lon/0.03)}
+ shops.forEach(function(s){
+  if(!s.cats)s.cats=[];
+  var o=null,blat=Math.floor(s.lat/0.02),blon=Math.floor(s.lon/0.03);
+  outer:for(var da=-1;da<=1;da++)for(var db=-1;db<=1;db++){
+   var arr=buckets[(blat+da)+'|'+(blon+db)]||[];
+   for(var i=0;i<arr.length;i++){if(sameShop(arr[i],s)){o=arr[i];break outer}}
+  }
+  if(o){
+   var curated=s.curated||s.verified,oCurated=o.curated||o.verified;
+   if(curated&&!oCurated){var keep={distance:o.distance,cats:o.cats.slice(),phone:o.phone,website:o.website,hours:o.hours,address:o.address};
+    Object.assign(o,s);o.distance=keep.distance;
+    o.phone=o.phone||keep.phone;o.website=o.website||keep.website;o.hours=o.hours||keep.hours;
+    if(!o.address)o.address=keep.address;
+    keep.cats.forEach(function(c){if(o.cats.indexOf(c)<0)o.cats.push(c)});
+    if(shopMetaCache)shopMetaCache.delete(o);
+   }else{
+    o.phone=o.phone||s.phone;o.website=o.website||s.website;o.hours=o.hours||s.hours;
+    if(!o.address)o.address=s.address||o.address;
+    (s.cats||[]).forEach(function(c){if(o.cats.indexOf(c)<0)o.cats.push(c)});
+    if(!o.evidenceKind&&s.evidenceKind)o.evidenceKind=s.evidenceKind;
+    if(!o.sourceUrl&&s.sourceUrl)o.sourceUrl=s.sourceUrl;
+    if(s.curated)o.curated=true;
+    if(s.verified&&!o.verified)o.verified=s.verified;
+   }
+   o.score=relevance(o);return;
+  }
+  out.push(s);var bk=bucketKey(s.lat,s.lon);(buckets[bk]=buckets[bk]||[]).push(s);
+ });
+ out.forEach(function(x){x.score=relevance(x)});return out.sort(function(a,b){return b.score-a.score||a.distance-b.distance});
+}
+function verifiedShops(lat,lon,radiusKm,label){
+ /* Negozi verificati DaQuiPiece (curated-data.json): solo quelli con
+    coordinate verificate e non online; nessun dato inventato. */
+ return (typeof CURATED_SHOPS!=='undefined'?CURATED_SHOPS:[]).filter(function(v){
+  return v&&!v.online&&isFinite(+v.lat)&&isFinite(+v.lon)&&Math.abs(+v.lat)<=90&&Math.abs(+v.lon)<=180&&distKm(lat,lon,+v.lat,+v.lon)<=radiusKm;
+ }).map(function(v){
+  var s={id:'verified-'+norm(v.name).replace(/ /g,'-'),name:v.name,lat:+v.lat,lon:+v.lon,
+   address:v.address||'',phone:'',website:'',hours:'',shopType:'collectibles',
+   cats:['onepiece','games'],evidenceKind:'verified',curated:true,
+   source:st().verifiedSource,sourceUrl:v.source||'',verified:v.verifiedAt||'2026-12-27'};
+  s.distance=distKm(lat,lon,s.lat,s.lon);s.score=relevance(s);return s;
+ });
+}
+async function overpassSearch(lat,lon,radiusKm,seq,deadline,signal,onPartial){
+ /* Una sola query alla volta e per stadi: la vecchia corsa simultanea su
+    4 server con una query 50 km molto pesante faceva limitare l'utente
+    nelle grandi citta (Barcellona/Londra/Parigi: nessun risultato).
+    Prima il centro (risultati progressivi), poi tutto il raggio. */
+ var endpoints=['https://overpass-api.de/api/interpreter','https://lz4.overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
+ var startAt=Math.abs(Math.round(lat*10+lon*10))%endpoints.length;
+ var core='toys|games|hobby|anime|collectibles|collector|video_games|model|antiques|second_hand';
+ var named='one ?piece|mugiwara|bandai|mana flask|kodama|cartazzam|progct|hunter games|goathings|planet fun|funside|games academy|fumett|comic|manga|anime|trading card|card shop|card store|tcg|collectib|hobby|giochi|giocattol|toys ?center|toys|gamestop|game stop|media ?world|euronics|unieuro|fnac|smyths|hamleys|toys ?r ?us|nintendo|animate|mandarake|book ?off|suruga|forbidden planet|mondadori|feltrinelli|giunti|waterstones|edicola|cartoleria|lego store|disney store|hot topic|boxlunch|five below|giochi preziosi|clementoni|argos|currys|hmv|whsmith|eb games|jb hi fi|big w|kmart|cultura|el corte ingles|muller|thalia|hugendubel|spielzeug|juguetes|jouets|brinquedos|speelgoed|leksaker|zabawki|oyuncak|plush|peluche|figure|merchandise';
+ function queryFor(r,includeBroad){
+  var dLat=r/111,dLon=r/(111*Math.max(0.2,Math.cos(lat*Math.PI/180)));
+  var bbox=(lat-dLat)+','+(lon-dLon)+','+(lat+dLat)+','+(lon+dLon);
+  var q='[out:json][timeout:14][maxsize:67108864];'+
+   '(nwr('+bbox+')[shop~"^('+core+')$"];);out center tags 700;'+
+   '(nwr('+bbox+')[shop][~"^(name|brand|operator)$"~"'+named+'",i];);out center tags 500;'+
+   '(nwr('+bbox+')[~"^(sells|product|goods|description)$"~"one ?piece|bandai|trading card|card game|collectib|manga|anime|toys|games|giocattoli|giochi|plush|peluche|figure|merchandise|oggettistica",i];);out center tags 300;';
+  if(includeBroad)q+='(nwr('+bbox+')[shop~"^(newsagent|stationery|gift)$"];);out center tags 350;';
+  return q;
+ }
+ async function runStage(r,includeBroad,stageIndex){
+  var q=queryFor(r,includeBroad),lastErr=null;
+  for(var k=0;k<Math.min(2,endpoints.length);k++){
+   if(seq!==shopState.seq||(signal&&signal.aborted))throw new Error('cancelled');
+   var ms=shopMsLeft(deadline,16000);if(ms<2500)throw lastErr||new Error('deadline');
+   var ep=endpoints[(startAt+stageIndex+k)%endpoints.length];
+   try{
+    var res=await fetchTimeout(ep,{method:'POST',signal:signal,headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(q)},ms);
+    if(res.status===429||res.status===504||res.status===503){lastErr=new Error(res.status===429?'rate-limit':'overpass-busy');continue}
+    if(!res.ok){lastErr=new Error('overpass-'+res.status);continue}
+    var d=await res.json();
+    if(!d||!Array.isArray(d.elements)){lastErr=new Error('overpass-bad');continue}
+    if(d.remark&&/runtime error|timed out|out of memory/i.test(d.remark)&&!d.elements.length){lastErr=new Error('overpass-busy');continue}
+    return parseOverpass(d,lat,lon);
+   }catch(e){
+    if(seq!==shopState.seq||(signal&&signal.aborted))throw new Error('cancelled');
+    lastErr=e;
+   }
+  }
+  throw lastErr||new Error('overpass');
+ }
+ var stages=[];
+ if(radiusKm>22)stages.push({r:Math.min(20,radiusKm),broad:false});
+ stages.push({r:radiusKm,broad:radiusKm<=22});
+ var all=[],ok=0,lastErr=null;
+ for(var i=0;i<stages.length;i++){
+  try{
+   var part=await runStage(stages[i].r,stages[i].broad,i);
+   ok++;all=all.concat(part);
+   if(onPartial)onPartial(part);
+  }catch(e){
+   if(e.message==='cancelled')throw e;
+   lastErr=e;
+   /* Se una fase fallisce del tutto non martellare i server con la fase
+      successiva: restano Photon/cache/risultati progressivi. */
+   break;
+  }
+ }
+ if(!ok)throw lastErr||new Error('overpass');
+ return dedupe(all);
+}
+
+async function photonSearch(lat,lon,radiusKm,label,seq,deadline,signal,onPartial){
+ /* Fallback rapido e indipendente da Overpass: Photon reverse per categoria
+    OSM entro il raggio + poche ricerche per nome multilingua. Cosi anche se
+    Overpass e limitato, nelle grandi citta compaiono negozi reali. */
+ var dLat=radiusKm/111,dLon=radiusKm/(111*Math.max(0.2,Math.cos(lat*Math.PI/180)));
+ var bbox=(lon-dLon)+','+(lat-dLat)+','+(lon+dLon)+','+(lat+dLat);
+ var tags=['shop:toys','shop:games','shop:hobby','shop:anime','shop:collectibles','shop:video_games','shop:model','shop:books','shop:newsagent','shop:stationery','shop:gift'];
+ var terms=['One Piece card game','comic manga anime trading cards','toy store giocattoli jouets juguetes Spielzeug','GameStop Smyths Hamleys Forbidden Planet Animate Mandarake'];
+ var all=[],ok=0,failStreak=0,photonRetried=false;
+ async function one(url,retried){
+  var ms=shopMsLeft(deadline,9000);if(ms<1500)return null;
+  var res=await fetchTimeout(url,{signal:signal},ms);
+  if(!res.ok){
+   if((res.status===429||res.status>=500)&&!ok&&!photonRetried){photonRetried=true;await new Promise(function(r){setTimeout(r,2500)});return one(url,true)}
+   if(res.status===429||res.status>=500)failStreak++;return null}
+  var parsed=parsePhoton(await res.json(),lat,lon,radiusKm);
+  ok++;failStreak=0;if(parsed.length&&onPartial)onPartial(parsed);
+  return parsed;
+ }
+ /* Categorie in piccoli gruppi sequenziali: niente raffiche di richieste. */
+ for(var i=0;i<tags.length;i+=1){
+  if(seq!==shopState.seq)throw new Error('cancelled');
+  setStatus(st().searching(Math.round(shopState.radius||radiusKm)));
+  var batch=tags.slice(i,i+1);
+  var results=await Promise.all(batch.map(function(tag){
+   var u='https://photon.komoot.io/reverse?limit=50&radius='+encodeURIComponent(radiusKm)+'&lat='+encodeURIComponent(lat)+'&lon='+encodeURIComponent(lon)+'&osm_tag='+encodeURIComponent(tag);
+   return one(u).catch(function(){return null});
+  }));
+  results.forEach(function(x){if(x)all=all.concat(x)});
+  if(failStreak>=2)break; /* Photon limitato: non insistere, passa alle altre fonti */
+  await new Promise(function(r){setTimeout(r,350)});
+ }
+ for(var j=0;j<terms.length&&failStreak<4;j++){
+  if(seq!==shopState.seq)throw new Error('cancelled');
+  try{
+   var u2='https://photon.komoot.io/api/?limit=50&lat='+encodeURIComponent(lat)+'&lon='+encodeURIComponent(lon)+'&bbox='+encodeURIComponent(bbox)+'&q='+encodeURIComponent(terms[j]);
+   var got=await one(u2);if(got)all=all.concat(got);
+  }catch(e){}
+  await new Promise(function(r){setTimeout(r,120)});
+ }
+ if(!ok)throw new Error('photon');
+ return dedupe(all);
+}
+
+function parseNominatim(data,lat,lon,radiusKm,forceName){
+ return (data||[]).map(function(p){
+  var t=p.extratags||{},name=p.name||t.name;if(!name||p.lat==null||irrelevantShop(name))return null;var allowed=['toys','games','hobby','books','anime','collectibles','collector','video_games','model','electronics','department_store','mall','variety_store','gift','newsagent','stationery'];if(!forceName&&p.class&&p.class!=='shop'&&!SHOP_NAME_RE.test(norm(name)))return null;if(!forceName&&allowed.indexOf(p.type)<0&&!SHOP_NAME_RE.test(norm(name)))return null;
+  var shop={id:'osm-'+(p.osm_type||'node')+'-'+(p.osm_id||norm(name)),name:name,lat:+p.lat,lon:+p.lon,address:p.display_name||'',phone:t.phone||t['contact:phone']||'',website:cleanUrl(t.website||t['contact:website']||''),hours:t.opening_hours||'',shopType:p.type||'',source:'OpenStreetMap / Nominatim'};
+  shop.cats=shopCategories(shop.name,shop.shopType,(t.brand||'')+' '+(t.operator||''));
+  if(forceName&&!shop.cats.length)shop.cats=['onepiece'];shop.distance=distKm(lat,lon,shop.lat,shop.lon);shop.score=relevance(shop);return (!radiusKm||shop.distance<=radiusKm)&&shop.cats.length?shop:null;
+ }).filter(Boolean);
+}
+async function nominatimShopSearch(lat,lon,radiusKm,seq,deadline,signal){
+ var dLat=radiusKm/111,dLon=radiusKm/(111*Math.max(0.2,Math.cos(lat*Math.PI/180)));
+ var viewbox=(lon-dLon)+','+(lat+dLat)+','+(lon+dLon)+','+(lat-dLat);
+ var terms=['One Piece card game','comic manga anime trading cards','toy store giocattoli jouets juguetes Spielzeug'],all=[],ok=0;
+ for(var i=0;i<terms.length;i++){
+  if(seq!==shopState.seq)throw new Error('cancelled');
+  try{
+   var u='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=50&addressdetails=1&extratags=1&bounded=1&viewbox='+encodeURIComponent(viewbox)+'&q='+encodeURIComponent(terms[i]);
+   var ms=shopMsLeft(deadline,12000);if(ms<1500)break;
+   var res=await fetchTimeout(u,{signal:signal},ms);
+   if(res.status===429)break;
+   if(res.ok){var parsed=parseNominatim(await res.json(),lat,lon,radiusKm);ok++;all=all.concat(parsed)}
+  }catch(e){}
+  await new Promise(function(r){setTimeout(r,1100)});
+ }
+ if(!ok)throw new Error('nominatim-shops');
+ return dedupe(all);
+}
+async function specificShopSearch(lat,lon,radiusKm,name,seq,deadline,signal){
+ var dLat=radiusKm/111,dLon=radiusKm/(111*Math.max(0.2,Math.cos(lat*Math.PI/180)));
+ var bbox=(lon-dLon)+','+(lat-dLat)+','+(lon+dLon)+','+(lat+dLat);
+ var viewbox=(lon-dLon)+','+(lat+dLat)+','+(lon+dLon)+','+(lat-dLat);
+ var jobs=[
+  (async function(){var ms=shopMsLeft(deadline,9000);if(ms<1500)throw new Error('deadline');
+   var u='https://photon.komoot.io/api/?limit=50&lat='+encodeURIComponent(lat)+'&lon='+encodeURIComponent(lon)+'&bbox='+encodeURIComponent(bbox)+'&q='+encodeURIComponent(name);
+   var res=await fetchTimeout(u,{signal:signal},ms);if(!res.ok)throw new Error('photon-name');
+   return parsePhoton(await res.json(),lat,lon,radiusKm,true)})(),
+  (async function(){var ms=shopMsLeft(deadline,12000);if(ms<1500)throw new Error('deadline');
+   var u='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=50&addressdetails=1&extratags=1&bounded=1&viewbox='+encodeURIComponent(viewbox)+'&q='+encodeURIComponent(name);
+   var res=await fetchTimeout(u,{signal:signal},ms);if(!res.ok)throw new Error('nominatim-name');
+   return parseNominatim(await res.json(),lat,lon,radiusKm,true)})()
+ ];
+ var settled=await Promise.allSettled(jobs),all=[],ok=0;
+ settled.forEach(function(x){if(x.status==='fulfilled'){ok++;all=all.concat(x.value)}});
+ if(!ok)throw new Error('specific-shop');
+ return dedupe(all).filter(function(s){return shopNameMatch(s,name)});
+}
+function cacheRead(key){
+ try{var all=JSON.parse(localStorage.getItem(SHOP_CACHE_KEY)||'{}'),hit=all[key];
+  if(hit&&Date.now()-hit.at<30*SHOP_CACHE_MS){hit.stale=Date.now()-hit.at>=SHOP_CACHE_MS||!!hit.partial;return hit;}}catch(e){}
+ return null;
+}
+function cacheWrite(key,label,shops,partial){
+ try{var all=JSON.parse(localStorage.getItem(SHOP_CACHE_KEY)||'{}');var _prev=all[key];all[key]={at:(partial&&_prev&&_prev.at)?_prev.at:Date.now(),attemptAt:Date.now(),label:label,shops:shops,partial:!!partial};
+  var keys=Object.keys(all).sort(function(a,b){return all[b].at-all[a].at});keys.slice(20).forEach(function(k){delete all[k]});
+  localStorage.setItem(SHOP_CACHE_KEY,JSON.stringify(all));}catch(e){}
+}
+function catLabel(c){var t=st();return{onepiece:t.catOnepiece,comics:t.catComics,games:t.catGames,toys:t.catToys,media:t.catMedia,news:t.catNews}[c]||t.catShop}
+function renderMissingShop(){
+ var box=$('shops-missing');if(!box)return;
+ if(!shopState.searched||!shopState.complete||shopState.loading){box.innerHTML='';return}
+ var q=shopState.queryName||'',t=st();
+ if(q&&!shopState.shops.length){
+  box.innerHTML='<div class="shop-missing"><strong>'+esc(t.missingNamedTitle(q,shopState.radius,shopState.label))+'</strong><p>'+esc(t.missingNamedText)+'</p><a class="shop-btn primary shops-feedback-btn" href="'+esc(shopFeedbackHref())+'">'+esc(t.reportNamed)+'</a></div>';
+ }else{
+  box.innerHTML='<div class="shop-missing"><strong>'+esc(t.missingTitle)+'</strong><p>'+esc(t.missingText(shopState.radius))+'</p><a class="shop-btn shops-feedback-btn" href="'+esc(shopFeedbackHref())+'">'+esc(t.reportShop)+'</a></div>';
+ }
+}
+function shopFeedbackHref(){
+ var t=st(),q=shopState.queryName||'';
+ return 'mailto:emanueleraffa@icloud.com?subject='+encodeURIComponent(t.feedbackSubject)+'&body='+encodeURIComponent(t.feedbackBody(q,shopState.label||'',shopState.radius));
+}
+function renderShops(){
+ var list=$('shops-list'),filters=$('shops-filters');if(!list)return;
+ var shownAll=shopState.shops.filter(function(s){return shopState.filter==='all'||s.cats.indexOf(shopState.filter)>=0});var shown=shownAll.slice(0,shopState.shown||30);
+ if(filters)filters.hidden=!shopState.shops.length;
+ if(!shopState.shops.length){list.innerHTML='';renderMissingShop();return}
+ if(shopState.filter!=='all')setStatus(st().filterStatus(shownAll.length,shopState.shops.length,shopState.label,shown.length),true);
+ else if(shopState.baseStatus)setStatus(shopState.baseStatus,true);
+ if(!shown.length){list.innerHTML='<div class="status">'+esc(st().noFilter)+'</div>';return}
+ list.innerHTML=shown.map(function(s){
+  var lat=Number(s.lat),lon=Number(s.lon);if(!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return'';var g='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(lat+','+lon);
+  var a='https://maps.apple.com/?daddr='+encodeURIComponent(lat+','+lon);
+  var meta=[];
+  if(s.address)meta.push('📍 '+esc(s.address));
+  if(s.hours)meta.push('🕒 '+esc(s.hours));
+  if(s.source)meta.push(esc(st().sourceMeta(s.source,(s.curated||s.verified)?String(s.verified||''):'')));
+  var links='<a href="'+g+'" target="_blank" rel="noopener noreferrer">'+esc(st().directionsGoogle)+'</a><a href="'+a+'" target="_blank" rel="noopener noreferrer">'+esc(st().appleMaps)+'</a>';
+  if(s.phone)links+='<a href="tel:'+esc(String(s.phone).replace(/[^+0-9]/g,''))+'">📞 '+esc(s.phone)+'</a>';
+  var website=cleanUrl(s.website);if(website)links+='<a href="'+esc(website)+'" target="_blank" rel="noopener noreferrer">'+esc(st().website(new URL(website).hostname))+'</a>';var sourceUrl=cleanUrl(s.sourceUrl);if(sourceUrl)links+='<a href="'+esc(sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(st().sourceCheck)+'</a>';
+  var ev=shopEvidence(s);return '<article class="shop-card"><span class="shop-kind'+(ev.kind==='potential'?' potential':'')+'">'+esc(ev.label)+'</span><div class="shop-head"><div class="shop-name">'+esc(String(s.name||st().catShop).slice(0,160))+'</div><div class="shop-dist" title="'+esc(st().distTitle(shopState.centerLabel==='yours'?st().centerYours:st().centerSearched))+'">'+fmtDist(Math.max(0,Number(s.distance)||0))+'<br><small>'+esc(st().distUnit)+'</small></div></div>'+
+   (meta.length?'<div class="shop-meta">'+meta.join('<br>')+'</div>':'')+
+   '<div class="shop-tags">'+(Array.isArray(s.cats)?s.cats:[]).filter(function(c){return['onepiece','comics','games','toys','media','news'].includes(c)}).map(function(c){return '<span class="shop-tag'+(c==='onepiece'?' hot':'')+'">'+catLabel(c)+'</span>'}).join('')+'</div>'+
+   '<div class="shop-links">'+links+'</div></article>';
+ }).join('')+(shownAll.length>shown.length?'<button type="button" class="shop-btn shop-more" id="shops-more">'+esc(st().more(shown.length,shownAll.length))+'</button>':'');
+ var more=$('shops-more');if(more)more.addEventListener('click',function(){shopState.shown=(shopState.shown||30)+50;renderShops();var nm=$('shops-more');if(nm)nm.focus({preventScroll:true})});renderMissingShop();
+}
+async function searchCenter(lat,lon,label,radiusKm,cacheKey,queryName,isPosition){queryName=String(queryName||'').trim();
+ var exactLat=lat,exactLon=lon;lat=Math.round(lat*100)/100;lon=Math.round(lon*100)/100; /* API: precisione ridotta per privacy; distanza locale esatta */
+ var queryRadius=radiusKm+1;
+ shopState.centerLabel=isPosition?'yours':'searched';
+ var seq=++shopState.seq;setLoading(true);shopState.shops=[];shopState.shown=30;shopState.label=label;shopState.radius=radiusKm;shopState.queryName=queryName;shopState.searched=true;shopState.complete=false;shopState.filter='all';syncFilterChips();
+ shopState.controller=('AbortController' in window)?new AbortController():null;
+ var deadline=Date.now()+60000;renderShops();
+ var places=$('shops-places');if(places)places.innerHTML='';
+ function finalize(list){
+  return dedupe(list).map(function(s){s.distance=distKm(exactLat,exactLon,s.lat,s.lon);s.score=relevance(s);return s})
+   .filter(function(s){return s.distance<=radiusKm&&s.cats&&s.cats.length&&(!queryName||shopNameMatch(s,queryName))})
+   .sort(function(a,b){return b.score-a.score||a.distance-b.distance});
+ }
+ try{
+  var curated=verifiedShops(exactLat,exactLon,radiusKm,label).filter(function(s){return !queryName||shopNameMatch(s,queryName)});
+  if(cacheKey&&!queryName){
+   var hit=cacheRead(cacheKey)||cacheRead('geo-center|'+lat.toFixed(2)+'|'+lon.toFixed(2)+'|'+radiusKm);
+   if(hit){
+    /* I negozi verificati nuovi entrano subito anche nei risultati salvati;
+       distanza ricalcolata dal centro esatto di questa ricerca. */
+    shopState.shops=finalize((hit.shops||[]).concat(curated));
+    renderShops();
+    if(!hit.stale){
+     shopState.complete=true;renderShops();setStatus(st().cachedFound(shopState.shops.length,label,radiusKm));
+     return;
+    }
+    setStatus(st().cachedUpdating(label));
+   }
+  }
+  if(!shopState.shops.length&&curated.length){
+   /* Progressivo: i verificati DaQuiPiece si vedono subito, senza aspettare le mappe. */
+   shopState.shops=finalize(curated.slice());renderShops();
+   setStatus(st().verifiedNear(curated.length,label));
+  }
+  var previous=shopState.shops.slice();
+  var collected=curated.concat(previous),fallback=false,errors=[];
+  function interim(part){
+   if(seq!==shopState.seq)return;
+   if(part&&part.length)collected=collected.concat(part);
+   var merged=finalize(collected.slice());
+   if(merged.length){
+    shopState.shops=merged;renderShops();
+    setStatus(st().interimFound(shopState.shops.length,radiusKm,label));
+   }
+  }
+  var signal=shopState.controller&&shopState.controller.signal;
+  var shops=curated.concat(previous);
+  /* Sequenziale e progressivo: prima Photon (rapido), poi Overpass a stadi.
+     Se una fonte e limitata, le altre restano visibili. */
+  try{
+   var photon=await photonSearch(lat,lon,queryRadius,label,seq,deadline,signal,interim);
+   shops=shops.concat(photon);interim();
+  }catch(e){if(e.message==='cancelled')throw e;errors.push(e)}
+  if(seq!==shopState.seq)return;
+  try{
+   var over=await overpassSearch(lat,lon,queryRadius,seq,deadline,signal,interim);
+   shops=shops.concat(over);interim();
+  }catch(e){if(e.message==='cancelled')throw e;errors.push(e);fallback=true}
+  if(seq!==shopState.seq)return;
+  if(queryName){
+   try{
+    var specific=await specificShopSearch(lat,lon,queryRadius,queryName,seq,deadline,signal);
+    shops=shops.concat(specific);interim();
+   }catch(e){if(e.message==='cancelled')throw e;errors.push(e)}
+  }else if(finalize(shops.slice()).length<15){
+   try{shops=shops.concat(await nominatimShopSearch(lat,lon,queryRadius,seq,deadline,signal))}catch(e){if(e.message==='cancelled')throw e;errors.push(e)}
+  }
+  if(seq!==shopState.seq)return;
+  shopState.shops=finalize(shops);
+  if(!shopState.shops.length&&errors.length)throw errors[0];
+  shopState.filter='all';syncFilterChips();shopState.complete=true;renderShops();
+  if(cacheKey&&!queryName&&shopState.shops.length){
+   cacheWrite(cacheKey,label,shopState.shops,errors.length>0);
+   var geoKey='geo-center|'+lat.toFixed(2)+'|'+lon.toFixed(2)+'|'+radiusKm;
+   cacheWrite(geoKey,label,shopState.shops,errors.length>0);
+  }
+  setStatus(queryName?(shopState.shops.length?st().foundNamed(queryName,radiusKm,label):st().notFoundNamed(queryName,radiusKm,label)):(shopState.shops.length?st().foundCount(shopState.shops.length,radiusKm,label,errors.length>0):st().noneFound(radiusKm,label)));
+ }catch(e){
+  if(e.message!=='cancelled'){
+   shopState.complete=true;renderShops();
+   if(shopState.shops.length)setStatus(st().alreadyFound(shopState.shops.length,label));
+   else if(queryName)setStatus(st().notFoundNamed(queryName,radiusKm,label));
+   else setStatus(navigator.onLine===false?st().offline:st().searchFailed);
+  }
+ }finally{if(seq===shopState.seq){setLoading(false);renderMissingShop()}}
+}
+function scorePlace(p,city,postcode){
+ var a=p.address||{},score=(+p.importance||0)*10,type=p.addresstype||p.type||'';
+ if(['city','town','village','municipality'].indexOf(type)>=0)score+=50;
+ else if(type==='postcode')score+=45;
+ else if(['suburb','city_district','neighbourhood'].indexOf(type)>=0)score+=25;
+ else if(['county','state','province','region','country'].indexOf(type)>=0)score-=25;
+ if(city&&norm(p.name)===norm(city))score+=35;
+ if(city&&norm(a.city||a.town||a.village||'')===norm(city))score+=25;
+ if(postcode&&norm(a.postcode||p.name)===norm(postcode))score+=35;
+ return score;
+}
+async function geocode(city,postcode,country,signal){
+ var cacheKey='geo|'+norm(city)+'|'+norm(postcode)+'|'+norm(country||'');
+ try{var gc=JSON.parse(localStorage.getItem('daquipiece_geocode_cache_v1')||'{}');if(gc[cacheKey]&&Date.now()-gc[cacheKey].at<30*24*3600*1000)return gc[cacheKey].data}catch(e){}
+ var q=[city,postcode,country].filter(Boolean).join(' ');
+ var CITY_ALIASES={barcellona:'Barcelona',parigi:'Paris',londra:'London',vienna:'Wien',praga:'Praha',varsavia:'Warszawa',lisbona:'Lisboa',atene:'Athina',bruxelles:'Brussels',copenaghen:'Copenhagen',stoccolma:'Stockholm',helsinki:'Helsinki',mosca:'Moscow',pechino:'Beijing',tokyo:'Tokyo',seul:'Seoul',cittaDelMessico:'Mexico City'};
+ var alias=CITY_ALIASES[norm(city).replace(/ /g,'')]||CITY_ALIASES[norm(city)]||'';
+ var COUNTRY_ALIASES={italia:'Italy',francia:'France',spagna:'Spain',germania:'Germany',inghilterra:'United Kingdom',regnoUnito:'United Kingdom',portogallo:'Portugal',olanda:'Netherlands',belgio:'Belgium',svizzera:'Switzerland',austria:'Austria',polonia:'Poland',grecia:'Greece',turchia:'Turkey',giappone:'Japan',cina:'China',corea:'South Korea',statiUniti:'United States',messico:'Mexico',brasile:'Brazil'};
+ var countryAlias=COUNTRY_ALIASES[norm(country).replace(/ /g,'')]||COUNTRY_ALIASES[norm(country)]||country;
+ var data=null;
+ try{
+  var u='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&addressdetails=1&accept-language='+(lang==='zh'?'zh-CN':lang)+'&q='+encodeURIComponent(q);
+  var res=await fetchTimeout(u,{signal:signal},12000);
+  if(res.ok)data=await res.json();
+ }catch(e){}
+ if(!data||!data.length){
+  /* Fallback Photon: se Nominatim e limitato, il luogo si trova lo stesso. */
+  var queries=[[city,postcode,countryAlias].filter(Boolean).join(' ')];if(alias&&norm(alias)!==norm(city))queries.push([alias,postcode,countryAlias].filter(Boolean).join(' '));
+  var features=[];
+  for(var qi=0;qi<queries.length;qi++){
+   var pu='https://photon.komoot.io/api/?limit=20&q='+encodeURIComponent(queries[qi]);
+   var pres=await fetchTimeout(pu,{signal:signal},10000);
+   if(pres.status===429&&!features.length)throw new Error('rate-limit');
+   if(pres.ok){var pj2=await pres.json();features=features.concat(pj2.features||[])}
+  }
+  if(!features.length)throw new Error('geocode');
+  var pj={features:features};
+  data=(pj.features||[]).filter(function(f){
+   var pr=f.properties||{};
+   return pr.osm_key==='place'||['city','town','village','district','locality','county','state','country'].indexOf(pr.type)>=0;
+  }).map(function(f){
+   var pr=f.properties||{},c=f.geometry&&f.geometry.coordinates||[];
+   var name=pr.name||city||postcode;
+   var display=[name,pr.postcode,pr.city,pr.state,pr.country].filter(Boolean).join(', ');
+   var imp=(pr.type==='city'||pr.osm_value==='city')?0.9:(pr.type==='town'||pr.osm_value==='town')?0.7:0.35;
+   return{lat:c[1],lon:c[0],name:name,display_name:display,importance:imp,addresstype:pr.type||pr.osm_value||'city',
+    address:{city:pr.city||'',town:'',village:'',postcode:pr.postcode||'',country:pr.country||'',country_code:(pr.countrycode||'').toLowerCase()}};
+  }).filter(function(x){return isFinite(+x.lat)&&isFinite(+x.lon)});
+ }
+ var seen={},out=[];
+ (data||[]).forEach(function(p){var a=p.address||{};var k=norm(p.name)+'|'+norm(a.country||a.country_code||'')+'|'+norm(a.city||a.town||a.village||'');var ck=(+p.lat).toFixed(2)+'|'+(+p.lon).toFixed(2);if(seen[k]||seen[ck])return;seen[k]=1;seen[ck]=1;p._score=scorePlace(p,city,postcode)+(alias&&norm(p.name)===norm(alias)?35:0);out.push(p)});
+ out=out.sort(function(a,b){return b._score-a._score});
+ try{var gc2=JSON.parse(localStorage.getItem('daquipiece_geocode_cache_v1')||'{}');gc2[cacheKey]={at:Date.now(),data:out};var ks=Object.keys(gc2).sort(function(a,b){return gc2[b].at-gc2[a].at});ks.slice(30).forEach(function(k){delete gc2[k]});localStorage.setItem('daquipiece_geocode_cache_v1',JSON.stringify(gc2))}catch(e){}
+ return out;
+}
+function showPlaceChoices(candidates,radiusKm,cacheBase,queryName){
+ var box=$('shops-places');if(!box)return;
+ box.innerHTML='<div class="status">'+esc(st().choosePlace)+'</div>'+candidates.slice(0,6).map(function(p,i){
+  return '<button type="button" class="shop-place" data-shop-place="'+i+'">📍 '+esc(p.display_name)+'</button>'}).join('');
+ box.querySelectorAll('[data-shop-place]').forEach(function(b){b.addEventListener('click',function(){
+  var p=candidates[+b.getAttribute('data-shop-place')];
+  searchCenter(+p.lat,+p.lon,p.display_name,radiusKm,cacheBase+'|'+norm(p.display_name),queryName);
+ })});
+ setStatus(st().choosePlaceStatus);
+}
+function syncFilterChips(){document.querySelectorAll('#shops-filters [data-shop-filter]').forEach(function(b){var on=b.getAttribute('data-shop-filter')===shopState.filter;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false')})}
+var form=$('shops-form');
+if(form)form.addEventListener('submit',async function(e){
+ e.preventDefault();if(shopState.loading)return;
+ var city=($('shops-city').value||'').trim(),postcode=($('shops-postcode').value||'').trim(),country=($('shops-country')?.value||'').trim(),queryName=($('shops-name')?.value||'').trim(),radius=+$('shops-radius').value||50;shopState.shops=[];shopState.searched=false;shopState.complete=false;renderShops();
+ if(!city&&!postcode){setStatus(st().needCity);($('shops-city')).focus();return}
+ var seq=++shopState.seq;setLoading(true);setStatus(st().searchingPlace);var places=$('shops-places');if(places)places.innerHTML='';
+ try{
+  shopState.controller=('AbortController' in window)?new AbortController():null;
+  var candidates=await geocode(city,postcode,country,shopState.controller&&shopState.controller.signal);
+  if(seq!==shopState.seq)return;
+  if(!candidates.length){setStatus(st().placeNotFound);return}
+  var cacheBase=norm(city+' '+postcode+' '+country)+'|'+radius;
+  var ambiguous=false;
+  if(candidates.length>1){
+   var a=candidates[0],b=candidates[1];
+   var aCountry=(a.address&&a.address.country_code)||'',bCountry=(b.address&&b.address.country_code)||'';
+   if((!city&&postcode&&!country)||(Math.abs(a._score-b._score)<18&&distKm(+a.lat,+a.lon,+b.lat,+b.lon)>10))ambiguous=true;
+   if(!country&&candidates.some(function(p){var pc=(p.address&&p.address.country_code)||'';return pc&&aCountry&&pc!==aCountry&&Math.abs(a._score-p._score)<28&&distKm(+a.lat,+a.lon,+p.lat,+p.lon)>50}))ambiguous=true;
+  }
+  setLoading(false);
+  if(ambiguous)showPlaceChoices(candidates,radius,cacheBase,queryName);
+  else searchCenter(+candidates[0].lat,+candidates[0].lon,candidates[0].display_name,radius,cacheBase+'|'+norm(candidates[0].display_name),queryName);
+ }catch(err){if(seq===shopState.seq)setStatus(err.message==='rate-limit'?st().rateLimit:st().geocodeFailed)}
+ finally{if(seq===shopState.seq&&shopState.loading&&!shopState.shops.length)setLoading(false)}
+});
+var locate=$('shops-locate-btn');
+if(locate)locate.addEventListener('click',function(){
+ if(shopState.loading)return;
+ if(!navigator.geolocation){setStatus(st().noGeo);return}
+ setLoading(true);setStatus(st().askGeo);var _pl=$('shops-places');if(_pl)_pl.innerHTML='';shopState.shops=[];renderShops();var _geoSeq=++shopState.seq;
+ navigator.geolocation.getCurrentPosition(function(pos){if(_geoSeq!==shopState.seq)return;
+  setLoading(false);
+  var radius=+$('shops-radius').value||50,queryName=($('shops-name')?.value||'').trim();
+  /* Coordinate usate solo in memoria per questa ricerca: nessun salvataggio/cache. */
+  searchCenter(pos.coords.latitude,pos.coords.longitude,st().yourPosition,radius,null,queryName,true);
+ },function(err){if(_geoSeq!==shopState.seq)return;
+  setLoading(false);
+  setStatus(err&&err.code===1?st().geoDenied:st().geoUnavailable);
+ },{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
+});
+var cancelBtn=$('shops-cancel-btn');
+if(cancelBtn)cancelBtn.addEventListener('click',function(){
+ shopState.seq++;if(shopState.controller)try{shopState.controller.abort()}catch(e){}
+ shopState.complete=false;renderMissingShop();setLoading(false);setStatus(st().cancelled);
+});
+var filters=$('shops-filters');
+if(filters)filters.addEventListener('click',function(e){var b=e.target.closest('[data-shop-filter]');if(!b)return;shopState.filter=b.getAttribute('data-shop-filter');shopState.shown=30;syncFilterChips();renderShops()});
+window.__dpShopsTest={shopNameMatch:shopNameMatch,shopCategories:shopCategories,distKm:distKm,scorePlace:scorePlace,parseOverpass:parseOverpass,parsePhoton:parsePhoton,parseNominatim:parseNominatim,dedupe:dedupe,sameShop:sameShop,verifiedShops:verifiedShops,shopEvidence:shopEvidence,shopState:shopState};
+window.__dpShopsLang=applyShopsLang;
+applyShopsLang();
+})();
+
+})();
 (()=>{const clean=normalizeAccountState({collection,wishlist:[...wishlist],sealed,graded,shops,fairs,lang,cardLang});collection=clean.collection;wishlist=new Set(clean.wishlist);sealed=clean.sealed;graded=clean.graded;shops=clean.shops;fairs=clean.fairs})();applyLang();labelControls();renderView('home');initOnboarding();idle(()=>loadFx(),1200);loadCatalog();
 let lastDataRefresh=Date.now();function refreshDataIfStale(force=false,minAge=6*3600*1000){const now=Date.now();if(!force&&now-lastDataRefresh<minAge)return;lastDataRefresh=now;loadFx();loadCatalog(true);loadLatestReel();loadCuratedData();if(cardLang==='ja'){if(cardMochiMeta&&!cardMochiLoading)cardMochiPromise=null;ensureCardMochi().catch(()=>{})}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDataIfStale(false)});window.addEventListener('online',()=>refreshDataIfStale(!catalogReady,30*60*1000));window.addEventListener('pageshow',e=>{if(e.persisted)refreshDataIfStale(false)});setInterval(()=>{if(!document.hidden)refreshDataIfStale(false)},30*60*1000);
