@@ -20,7 +20,7 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.31.28';
+const SW_VERSION = '2026.12.31.29';
 const CACHE_NAME = 'daquipiece-shell-' + SW_VERSION;
 const IMAGE_CACHE = 'daquipiece-images-v1';
 const API_CACHE = 'daquipiece-api-v1';
@@ -263,7 +263,11 @@ self.addEventListener('fetch', (event) => {
   }
 
   const cleanUrl = url.origin + url.pathname;
-  if (cleanUrl === CURATED_DATA_URL) {
+  if (url.pathname.includes('/sealed-img/')) {
+    /* Immagini ufficiali prodotti sigillati incluse nell'app (.29):
+       cache-first nella cache immagini, niente precache di tutte. */
+    event.respondWith(handlePublicImage(request, event));
+  } else if (cleanUrl === CURATED_DATA_URL) {
     event.respondWith(networkFirst(request, CURATED_DATA_URL, event, 3500));
   } else if (cleanUrl === LATEST_REEL_URL || cleanUrl === LATEST_REEL_COVER_URL) {
     event.respondWith(handleLatestReel(request, cleanUrl, event));
